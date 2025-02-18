@@ -18,7 +18,7 @@ Route::middleware('auth')->group(function () {
         Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
         Route::prefix('main-category')->group(function () {
-            Route::get('/', [MainCategoryController::class, 'index'])->name('main-category');
+            Route::get('/', [MainCategoryController::class, 'index'])->name('main_category');
             Route::get('/view/{main_category_id}', [MainCategoryController::class, 'view'])->name('main_category.view');
             Route::get('/add', [MainCategoryController::class, 'add'])->name('main_category.add');
             Route::get('/edit/{main_category_id}', [MainCategoryController::class, 'edit'])->name('main_category.edit');
@@ -28,7 +28,7 @@ Route::middleware('auth')->group(function () {
         });
 
         Route::prefix('sub-category')->group(function () {
-            Route::get('/', [SubCategoryController::class, 'index'])->name('sub-category');
+            Route::get('/', [SubCategoryController::class, 'index'])->name('sub_category');
             Route::get('/view/{sub_category_id}', [SubCategoryController::class, 'view'])->name('sub_category.view');
             Route::get('/add', [SubCategoryController::class, 'add'])->name('sub_category.add');
             Route::get('/edit/{sub_category_id}', [SubCategoryController::class, 'edit'])->name('sub_category.edit');

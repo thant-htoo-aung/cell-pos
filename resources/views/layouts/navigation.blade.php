@@ -15,10 +15,10 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('main-category')" :active="request()->routeIs('main-category')">
+                    <x-nav-link :href="route('main_category')" :active="request()->routeIs('main_category')">
                         {{ __('Main Category') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('sub-category')" :active="request()->routeIs('sub-category')">
+                    <x-nav-link :href="route('sub_category')" :active="request()->routeIs('sub_category')">
                         {{ __('Sub Category') }}
                     </x-nav-link>
                     <x-nav-link :href="route('product')" :active="request()->routeIs('product')">
@@ -84,6 +84,21 @@
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('main_category')" :active="request()->routeIs('main_category')">
+                {{ __('Main Category') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('sub_category')" :active="request()->routeIs('sub_category')">
+                {{ __('Sub Category') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('product')" :active="request()->routeIs('product')">
+                {{ __('Product') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('report')" :active="request()->routeIs('report')">
+                {{ __('Report') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('system')" :active="request()->routeIs('system')">
+                {{ __('System') }}
             </x-responsive-nav-link>
         </div>
 
