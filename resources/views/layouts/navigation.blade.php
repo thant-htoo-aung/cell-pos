@@ -15,6 +15,21 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('main-category')" :active="request()->routeIs('main-category')">
+                        {{ __('Main Category') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('sub-category')" :active="request()->routeIs('sub-category')">
+                        {{ __('Sub Category') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('product')" :active="request()->routeIs('product')">
+                        {{ __('Product') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('report')" :active="request()->routeIs('report')">
+                        {{ __('Report') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('system')" :active="request()->routeIs('system')">
+                        {{ __('Setting') }}
+                    </x-nav-link>
                 </div>
             </div>
 
