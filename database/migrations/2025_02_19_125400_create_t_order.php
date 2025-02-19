@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('t_order', function (Blueprint $table) {
+            $table->integer('order_id');
+            $table->string('order_code')->unique();
+            $table->text('cart_data');
+            $table->decimal('total_amount', 10, 2)->nullable();
+            $table->timestamps();
+            $table->softDeletes();
+            $table->primary(['order_id']);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('t_order');
+    }
+};

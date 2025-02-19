@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MainCategoryController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
@@ -53,6 +54,11 @@ Route::middleware('auth')->group(function () {
 
         Route::prefix('system')->group(function () {
             Route::get('/', [SystemController::class, 'index'])->name('system');
+        });
+
+        Route::prefix('order')->group(function () {
+            Route::get('/view/{order_id}', [OrderController::class, 'view'])->name('order.view');
+            Route::post('/create', [OrderController::class, 'create'])->name('order.create');
         });
     });
 });
