@@ -17,7 +17,7 @@
             <x-input-label for="main_category_id" :value="__('Select Main Category')" />
             <x-select-input id="main_category_id" name="main_category_id">
                 <option value="" selected>------</option>
-                @foreach($product_categories as $main_category)
+                @foreach($main_categories as $main_category)
                     <option value="{{ $main_category->main_category_id }}" {{ $product->main_category_id  == $main_category->main_category_id ? 'selected' : '' }}>{{ $main_category->main_category_name }}</option>
                 @endforeach
             </x-select-input>
@@ -46,8 +46,44 @@
         </div>
 
         <div>
-            <x-input-label for="product_price" :value="__('Product Price')" />
-            <x-text-input id="product_price" name="product_price" type="text" class="mt-1 block w-full" :value="old('product_price', $product->product_price)"  required autofocus autocomplete="product_price" placeholder="Enter price" />
+            <x-input-label for="product_brand" :value="__('Brand')" />
+            <x-text-input id="product_brand" name="product_brand" type="text" class="mt-1 block w-full" :value="old('product_brand', $product->product_brand)"  required autofocus autocomplete="product_brand" placeholder="Enter brand" />
+            <x-input-error class="mt-2" :messages="$errors->get('product_brand')" />
+        </div>
+
+        <div>
+            <x-input-label for="product_model" :value="__('Model')" />
+            <x-text-input id="product_model" name="product_model" type="text" class="mt-1 block w-full" :value="old('product_model', $product->product_model)"  required autofocus autocomplete="product_model" placeholder="Enter model" />
+            <x-input-error class="mt-2" :messages="$errors->get('product_model')" />
+        </div>
+
+        <div>
+            <x-input-label for="product_color" :value="__('Color')" />
+            <x-text-input id="product_color" name="product_color" type="text" class="mt-1 block w-full" :value="old('product_color', $product->product_color)"  required autofocus autocomplete="product_color" placeholder="Enter color" />
+            <x-input-error class="mt-2" :messages="$errors->get('product_color')" />
+        </div>
+
+        <div>
+            <x-input-label for="product_ram" :value="__('Select Ram')" />
+            <x-select-input id="product_ram" name="product_ram">
+                @foreach ($rams as $ram)
+                <option value="{{ $ram }}" {{ $product->product_ram  == $ram ? 'selected' : $ram }}>{{ $ram }}</option>
+                @endforeach
+            </x-select-input>
+        </div>
+
+        <div>
+            <x-input-label for="product_rom" :value="__('Select Rom')" />
+            <x-select-input id="product_rom" name="product_rom">
+                @foreach ($roms as $rom)
+                <option value="{{ $rom }}" {{ $product->product_rom  == $rom ? 'selected' : $rom }}>{{ $rom }}</option>
+                @endforeach
+            </x-select-input>
+        </div>
+
+        <div>
+            <x-input-label for="product_price" :value="__('Price')" />
+            <x-text-input id="product_price" name="product_price" type="number" class="mt-1 block w-full" :value="old('product_price', $product->product_price)"  required autofocus autocomplete="product_price" placeholder="Enter price" />
             <x-input-error class="mt-2" :messages="$errors->get('product_price')" />
         </div>
 

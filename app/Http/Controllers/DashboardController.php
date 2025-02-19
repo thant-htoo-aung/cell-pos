@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\MainCategory;
+use App\Models\Product;
+use App\Models\SubCategory;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -10,9 +13,41 @@ class DashboardController extends Controller
     public function index(Request $request): View
     {
         $user = $request->user();
+        $mainCategoryModel = new MainCategory();
+        $main_categories = $mainCategoryModel->getAllMainCategories();
+        $subCategoryModel = new SubCategory();
+        $sub_categories = $subCategoryModel->getAllSubCategories();
+
+        $filteredProducts = Product::query()
+            ->leftJoin('t_main_category', 't_product.main_category_id', '=', 't_main_category.main_category_id')
+            ->leftJoin('t_sub_category', 't_product.sub_category_id', '=', 't_sub_category.sub_category_id')
+            ->select('t_product.*');
+
+        // Filter by main category ID
+        if ($request->has('main_category_id') && $request->main_category_id) {
+            $filteredProducts->where('t_main_category.main_category_id', $request->main_category_id);
+        }
+
+        // Filter by subcategory ID
+        if ($request->has('sub_category_id') && $request->sub_category_id) {
+            $filteredProducts->where('t_sub_category.sub_category_id', $request->sub_category_id);
+        }
+
+        // Filter by search term in product_code
+        if ($request->has('search_word') && $request->search_word) {
+            $search_word = strtolower($request->search_word);
+            $filteredProducts->where(function ($query) use ($search_word) {
+                $query->whereRaw('LOWER(t_product.product_code) LIKE ?', ['%' . $search_word . '%']);
+            });
+        }
+
+        $filteredProducts = $filteredProducts->paginate(10)->appends($request->query());
 
         return view('dashboard', [
             'user' => $user,
+            'main_categories' => $main_categories,
+            'sub_categories' => $sub_categories,
+            'filteredProducts' => $filteredProducts,
         ]);
     }
 }

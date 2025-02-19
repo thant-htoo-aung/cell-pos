@@ -46,8 +46,46 @@
         </div>
 
         <div>
+            <x-input-label for="product_brand" :value="__('Brand')" />
+            <x-text-input id="product_brand" name="product_brand" type="text" class="mt-1 block w-full" required autofocus autocomplete="product_brand" placeholder="Enter brand" />
+            <x-input-error class="mt-2" :messages="$errors->get('product_brand')" />
+        </div>
+
+        <div>
+            <x-input-label for="product_model" :value="__('Model')" />
+            <x-text-input id="product_model" name="product_model" type="text" class="mt-1 block w-full" required autofocus autocomplete="product_model" placeholder="Enter model" />
+            <x-input-error class="mt-2" :messages="$errors->get('product_model')" />
+        </div>
+
+        <div>
+            <x-input-label for="product_color" :value="__('Color')" />
+            <x-text-input id="product_color" name="product_color" type="text" class="mt-1 block w-full" required autofocus autocomplete="product_color" placeholder="Enter color" />
+            <x-input-error class="mt-2" :messages="$errors->get('product_color')" />
+        </div>
+
+        <div>
+            <x-input-label for="product_ram" :value="__('Select Ram')" />
+            <x-select-input id="product_ram" name="product_ram">
+                <option value="" selected>------</option>
+                @foreach ($rams as $key => $ram)
+                    <option value="{{ $key }}">{{ $ram }}</option>
+                @endforeach
+            </x-select-input>
+        </div>
+
+        <div>
+            <x-input-label for="product_rom" :value="__('Select Rom')" />
+            <x-select-input id="product_rom" name="product_rom">
+                <option value="" selected>------</option>
+                @foreach ($roms as $key => $rom)
+                    <option value="{{ $key }}">{{ $rom }}</option>
+                @endforeach
+            </x-select-input>
+        </div>
+
+        <div>
             <x-input-label for="product_price" :value="__('Product Price')" />
-            <x-text-input id="product_price" name="product_price" type="text" class="mt-1 block w-full" required autofocus autocomplete="product_price" placeholder="Enter price" />
+            <x-text-input id="product_price" name="product_price" type="number" class="mt-1 block w-full" required autofocus autocomplete="product_price" placeholder="Enter price" />
             <x-input-error class="mt-2" :messages="$errors->get('product_price')" />
         </div>
 

@@ -39,7 +39,6 @@ Route::middleware('auth')->group(function () {
 
         Route::prefix('product')->group(function () {
             Route::get('/', [ProductController::class, 'index'])->name('product');
-            Route::get('/product-list', [ProductController::class, 'productList'])->name('product.list');
             Route::get('/view/{product_id}', [ProductController::class, 'view'])->name('product.view');
             Route::get('/add', [ProductController::class, 'add'])->name('product.add');
             Route::get('/edit/{product_id}', [ProductController::class, 'edit'])->name('product.edit');

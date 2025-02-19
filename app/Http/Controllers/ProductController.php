@@ -24,36 +24,6 @@ class ProductController extends Controller
         ]);
     }
 
-    public function productList(Request $request): View
-    {
-        $mainCategoryModel = new MainCategory();
-        $main_categories = $mainCategoryModel->getAllMainCategories();
-
-        $filteredProducts = Product::query()
-            ->leftJoin('t_product_category', 't_product.main_category_id', '=', 't_product_category.main_category_id')
-            ->select('t_product.*');
-
-        // Filter by product category ID
-        if ($request->has('main_category_id') && $request->main_category_id) {
-            $filteredProducts->where('t_product_category.main_category_id', $request->main_category_id);
-        }
-
-        // Filter by search term in product_name
-        if ($request->has('search_word') && $request->search_word) {
-            $search_word = strtolower($request->search_word);
-            $filteredProducts->where(function ($query) use ($search_word) {
-                $query->whereRaw('LOWER(t_product.product_name) LIKE ?', ['%' . $search_word . '%']);
-            });
-        }
-
-        $filteredProducts = $filteredProducts->paginate(10)->appends($request->query());
-
-        return view('product.product_list', [
-            'main_categories' => $main_categories,
-            'filteredProducts' => $filteredProducts,
-        ]);
-    }
-
     public function view(Request $request, $product_id): View
     {
         $user_id = $request->user()->id;
@@ -69,9 +39,13 @@ class ProductController extends Controller
         $main_categories = $mainCategoryModel->getAllMainCategories();
         $subCategoryModel =  new SubCategory();
         $sub_categories = $subCategoryModel->getAllSubCategories();
+        $rams = $this->getRams();
+        $roms = $this->getRoms();
         return view('product.product_add', [
             'main_categories' => $main_categories,
             'sub_categories' => $sub_categories,
+            'rams' => $rams,
+            'roms' => $roms,
         ]);
     }
 
@@ -83,10 +57,14 @@ class ProductController extends Controller
         $main_categories = $mainCategoryModel->getAllMainCategories();
         $subCategoryModel =  new SubCategory();
         $sub_categories = $subCategoryModel->getAllSubCategories();
+        $rams = $this->getRams();
+        $roms = $this->getRoms();
         return view('product.product_edit', [
             'product' => $product,
             'main_categories' => $main_categories,
             'sub_categories' => $sub_categories,
+            'rams' => $rams,
+            'roms' => $roms,
         ]);
     }
 
@@ -120,10 +98,13 @@ class ProductController extends Controller
         $up_data['product_id'] = $product['product_id'];
         $up_data['product_name'] = $arr_data['product_name'];
         $up_data['product_code'] = $arr_data['product_code'];
+        $up_data['product_brand'] = $arr_data['product_brand'];
+        $up_data['product_model'] = $arr_data['product_model'];
+        $up_data['product_color'] = $arr_data['product_color'];
+        $up_data['product_ram'] = $arr_data['product_ram'];
+        $up_data['product_rom'] = $arr_data['product_rom'];
         $up_data['product_price'] = $arr_data['product_price'];
         $up_data['product_qty'] = $arr_data['product_qty'];
-        $up_data['display_flg'] = $arr_data['display_flg'];
-        $up_data['product_description'] = $arr_data['product_description'];
         $result = $productModel->updateProduct($up_data);
 
         if (isset($result['error'])) {
@@ -157,5 +138,32 @@ class ProductController extends Controller
         }
 
         return Redirect::route('product');
+    }
+
+    public function getRams()
+    {
+        $rams = [
+            '0' => '2 GB',
+            '1' => '4 GB',
+            '2' => '6 GB',
+            '3' => '8 GB',
+            '4' => '12 GB',
+        ];
+
+        return $rams;
+    }
+
+    public function getRoms()
+    {
+        $roms = [
+            '0' => '32 GB',
+            '1' => '64 GB',
+            '2' => '128 GB',
+            '3' => '256 GB',
+            '4' => '512 GB',
+            '5' => '1 TB',
+        ];
+
+        return $roms;
     }
 }
