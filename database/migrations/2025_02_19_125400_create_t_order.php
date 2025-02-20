@@ -12,13 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('t_order', function (Blueprint $table) {
+            $table->integer('user_id');
             $table->integer('order_id');
             $table->string('order_code')->unique();
             $table->text('cart_data');
             $table->decimal('total_amount', 10, 2)->nullable();
             $table->timestamps();
             $table->softDeletes();
-            $table->primary(['order_id']);
+            $table->primary(['user_id','order_id']);
         });
     }
 

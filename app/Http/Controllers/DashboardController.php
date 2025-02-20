@@ -23,6 +23,8 @@ class DashboardController extends Controller
             ->leftJoin('t_sub_category', 't_product.sub_category_id', '=', 't_sub_category.sub_category_id')
             ->select('t_product.*');
 
+        $filteredProducts->where('t_product.product_qty', '!=' , 0);
+
         // Filter by main category ID
         if ($request->has('main_category_id') && $request->main_category_id) {
             $filteredProducts->where('t_main_category.main_category_id', $request->main_category_id);

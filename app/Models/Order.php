@@ -12,13 +12,13 @@ class Order extends Model
     use SoftDeletes;
     public $incrementing  = FALSE;
     protected $table      = 't_order';
-    protected $primaryKey = ['order_id'];
+    protected $primaryKey = ['user_id','order_id'];
     protected $fillable = [
+        'user_id',
         'order_id',
         'order_code',
-        'cart_data', // JSON field storing products in the order
+        'cart_data',
         'total_amount',
-        'status',
     ];
 
     protected $casts = [
@@ -34,6 +34,7 @@ class Order extends Model
     {
         try {
             $order = new Order([
+                'user_id' => $arr_data['user_id'],
                 'order_id' => $this->getNextOrderId(),
                 'order_code' => 'ORD-' . strtoupper(Str::random(8)), // Unique order code
                 'cart_data' => $arr_data['cart_data'],

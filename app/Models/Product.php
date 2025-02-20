@@ -55,6 +55,7 @@ class Product extends Model
                 'product_color' => $arr_data['product_color'] ?? null,
                 'product_ram' => $arr_data['product_ram'] ?? null,
                 'product_rom' => $arr_data['product_rom'] ?? null,
+                'product_cost' => $arr_data['product_cost'] ?? null,
                 'product_price' => $arr_data['product_price'] ?? null,
                 'product_qty' => $arr_data['product_qty'] ?? 1,
                 'created_at' => Carbon::now(),

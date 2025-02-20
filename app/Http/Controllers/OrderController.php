@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
@@ -51,6 +53,7 @@ class OrderController extends Controller
                 $productModel->updateProduct($updata);
             }
 
+            $arr_data['user_id'] = Auth::id();
             $arr_data['cart_data'] = json_encode($orderItems);
             $arr_data['total_amount'] = $total_amount;
             $order = $orderModel->createOrder($arr_data);
@@ -71,9 +74,11 @@ class OrderController extends Controller
         $user_id = $request->user()->id;
         $orderModel = new Order();
         $order = $orderModel->getInfoByOrderId($order_id);
+        $user = User::find($order->user_id);
         $order->cart_data = json_decode(trim($order->cart_data, '"')); 
         return view('order.order', [
             'order' => $order,
+            'user' => $user,
         ]);
     }
 

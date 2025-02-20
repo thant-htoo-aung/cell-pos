@@ -12,26 +12,27 @@
 
                 <!-- Order Details -->
                 <div class="border p-4 mb-4 rounded-lg">
-                    <p><strong>Order ID:</strong> {{ $order->order_id }}</p>
                     <p><strong>Order Code:</strong> {{ $order->order_code }}</p>
-                    <p><strong>Total Amount:</strong> {{ number_format($order->total_amount, 2) }} THB</p>
                     <p><strong>Order Date:</strong> {{ $order->created_at->format('d M Y, H:i A') }}</p>
+                    <p><strong>Cashier:</strong> {{ $user->name }}</p>
                 </div>
 
                 <!-- Products Table -->
                 <table class="w-full border-collapse border border-gray-300 mt-4">
                     <thead>
                         <tr class="bg-gray-200">
-                            <th class="border border-gray-300 px-4 py-2 text-left">Product Name</th>
+                            <th class="border border-gray-300 px-4 py-2 text-left">Product</th>
                             <th class="border border-gray-300 px-4 py-2 text-center">Quantity</th>
                             <th class="border border-gray-300 px-4 py-2 text-right">Price</th>
-                            <th class="border border-gray-300 px-4 py-2 text-right">Total</th>
+                            <th class="border border-gray-300 px-4 py-2 text-right">Total Amount</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($order->cart_data as $item)
                         <tr>
-                            <td class="border border-gray-300 px-4 py-2">{{ $item['product_name'] }}</td>
+                            <td class="border border-gray-300 px-4 py-2">
+                                {{ $item['product_name'] }}
+                            </td>
                             <td class="border border-gray-300 px-4 py-2 text-center">{{ $item['product_quantity'] }}</td>
                             <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item['product_price'], 2) }} THB</td>
                             <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item['total'], 2) }} THB</td>
@@ -39,6 +40,7 @@
                         @endforeach
                     </tbody>
                 </table>
+                <p class="mt-2 flex justify-end"><strong>Net Amount:</strong> {{ number_format($order->total_amount, 2) }} THB</p>
 
                 <!-- Print Button -->
                 <div class="mt-6 text-center">
