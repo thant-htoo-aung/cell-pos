@@ -1,4 +1,4 @@
-<section x-data="{ productType: '{{ $product->product_type }}' }">
+<section">
     <header>
         <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
             {{ __('Product Information') }}
@@ -35,10 +35,10 @@
 
         <div>
             <x-input-label for="product_type" :value="__('Select Type')" />
-            <x-select-input id="product_type" name="product_type" x-model="productType">
-                    <option value="0" @if($product->product_type == 0) selected @endif>Phone Type</option>
-                    <option value="1" @if($product->product_type == 1) selected @endif>Accessories Type</option>
-                    <option value="2" @if($product->product_type == 2) selected @endif>Other Type</option>
+            <x-select-input id="product_type" name="product_type">
+                <option value="0" {{ $product->product_type  == 0 ? 'selected' : '' }}>{{ __('Phone Type') }}</option>
+                <option value="1" {{ $product->product_type  == 1 ? 'selected' : '' }}>{{ __('Accessories Type') }}</option>
+                <option value="2" {{ $product->product_type  == 2 ? 'selected' : '' }}>{{ __('Other Type') }}</option>
             </x-select-input>
         </div>
 
@@ -48,73 +48,73 @@
             <x-input-error class="mt-2" :messages="$errors->get('product_name')" />
         </div>
 
-        <div x-show="productType == 0">
+        <div id="product_code_div">
             <x-input-label for="product_code" :value="__('Product Code')" />
             <x-text-input id="product_code" name="product_code" type="text" class="mt-1 block w-full" :value="old('product_code', $product->product_code)"  required autofocus autocomplete="product_code" placeholder="Enter code" />
             <x-input-error class="mt-2" :messages="$errors->get('product_code')" />
         </div>
 
-        <div x-show="productType == 0">
+        <div id="product_brand_div">
             <x-input-label for="product_brand" :value="__('Brand')" />
             <x-text-input id="product_brand" name="product_brand" type="text" class="mt-1 block w-full" :value="old('product_brand', $product->product_brand)"  required autofocus autocomplete="product_brand" placeholder="Enter brand" />
             <x-input-error class="mt-2" :messages="$errors->get('product_brand')" />
         </div>
 
-        <div x-show="productType == 0">
+        <div id="product_model_div">
             <x-input-label for="product_model" :value="__('Model')" />
             <x-text-input id="product_model" name="product_model" type="text" class="mt-1 block w-full" :value="old('product_model', $product->product_model)"  required autofocus autocomplete="product_model" placeholder="Enter model" />
             <x-input-error class="mt-2" :messages="$errors->get('product_model')" />
         </div>
 
-        <div x-show="productType == 0">
+        <div id="product_color_div">
             <x-input-label for="product_color" :value="__('Color')" />
             <x-text-input id="product_color" name="product_color" type="text" class="mt-1 block w-full" :value="old('product_color', $product->product_color)"  required autofocus autocomplete="product_color" placeholder="Enter color" />
             <x-input-error class="mt-2" :messages="$errors->get('product_color')" />
         </div>
 
-        <div x-show="productType == 0">
+        <div id="product_ram_div">
             <x-input-label for="product_ram" :value="__('Select Ram')" />
             <x-select-input id="product_ram" name="product_ram">
                 @foreach ($rams as $ram)
-                <option value="{{ $ram }}" {{ $product->product_ram  == $ram ? 'selected' : $ram }}>{{ $ram }}</option>
+                <option value="{{ $ram }}" {{ $product->product_ram  == $ram ? 'selected' : '' }}>{{ $ram }}</option>
                 @endforeach
             </x-select-input>
         </div>
 
-        <div x-show="productType == 0">
+        <div id="product_rom_div">
             <x-input-label for="product_rom" :value="__('Select Rom')" />
             <x-select-input id="product_rom" name="product_rom">
                 @foreach ($roms as $rom)
-                <option value="{{ $rom }}" {{ $product->product_rom  == $rom ? 'selected' : $rom }}>{{ $rom }}</option>
+                <option value="{{ $rom }}" {{ $product->product_rom  == $rom ? 'selected' : '' }}>{{ $rom }}</option>
                 @endforeach
             </x-select-input>
         </div>
 
-        <div>
+        <div id="currency_type_div">
             <x-input-label for="currency_type" :value="__('Select Currency Type')" />
             <x-select-input id="currency_type" name="currency_type" x-model="currency_type">
-                    <option value="0" @if($product->currency_type == 0) selected @endif>THB</option>
-                    <option value="1" @if($product->currency_type == 1) selected @endif>MMK</option>
+                <option value="0" {{ $product->currency_type  == 0 ? 'selected' : '' }}>{{ __('THB') }}</option>
+                <option value="1" {{ $product->currency_type  == 1 ? 'selected' : '' }}>{{ __('MMK') }}</option>
             </x-select-input>
         </div>
 
-        <div>
+        <div id="product_cost_div">
             <x-input-label for="product_cost" :value="__('Cost')" />
             <x-text-input id="product_cost" name="product_cost" type="number" class="mt-1 block w-full" :value="old('product_cost', $product->product_cost)"  required autofocus autocomplete="product_cost" placeholder="Enter cost" />
             <x-input-error class="mt-2" :messages="$errors->get('product_cost')" />
         </div>
 
-        <div>
+        <div id="product_price_div">
             <x-input-label for="product_price" :value="__('Sell Price')" />
             <x-text-input id="product_price" name="product_price" type="number" class="mt-1 block w-full" :value="old('product_price', $product->product_price)"  required autofocus autocomplete="product_price" placeholder="Enter price" />
             <x-input-error class="mt-2" :messages="$errors->get('product_price')" />
         </div>
 
-        <div x-show="productType != 0">
+        <div id="product_qty_div">
             <x-input-label for="product_qty" :value="__('Quantity')" />
-            <x-select-input id="product_qty" x-bind:name="productType != '0' ? 'product_qty' : ''">
-                @for ($i = 0; $i <= 9; $i++)
-                <option value="{{ $i }}" {{ $product->product_qty  == $i ? 'selected' : $i }}>{{ $i }}</option>
+            <x-select-input id="product_qty" name="product_qty">
+                @for ($i = 1; $i <= 9; $i++)
+                <option value="{{ $i }}" {{ $product->product_qty  == $i ? 'selected' : '' }}>{{ $i }}</option>
                 @endfor
             </x-select-input>
         </div>
@@ -129,3 +129,33 @@
         </div>
     </form>
 </section>
+<script>
+    $(document).ready(function() {
+        function togglePhoneFields() {
+            var productType = $("#product_type").val();
+            if (productType == "0") {
+                $("#product_code_div").show();
+                $("#product_brand_div").show();
+                $("#product_model_div").show();
+                $("#product_color_div").show();
+                $("#product_ram_div").show();
+                $("#product_rom_div").show();
+                $("#product_qty_div").hide();
+            } else {
+                $("#product_code_div").hide();
+                $("#product_brand_div").hide();
+                $("#product_model_div").hide();
+                $("#product_color_div").hide();
+                $("#product_ram_div").hide();
+                $("#product_rom_div").hide();
+                $("#product_qty_div").show();
+            }
+        }
+
+        togglePhoneFields();
+
+        $("#product_type").change(function() {
+            togglePhoneFields();
+        });
+    });
+</script>
