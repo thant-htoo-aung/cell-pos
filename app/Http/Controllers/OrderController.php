@@ -24,12 +24,13 @@ class OrderController extends Controller
         }
 
         DB::beginTransaction();
-    
-        try {
-            $total_amount = 0;
-            $orderItems = [];
-            foreach ($cart as $product_id => $item) {
 
+        try {
+            $total_thb_amount = 0;
+            $total_mmk_amount = 0;
+            $orderItems = [];
+
+            foreach ($cart as $product_id => $item) {
                 $qty = $item['qty'];
                 $stock = $item['stock'];
                 $product = $productModel->getInfoByProductId($product_id);
@@ -38,16 +39,25 @@ class OrderController extends Controller
                     return response()->json(['success' => false, 'message' => 'Invalid product or quantity'], 400);
                 }
 
+                $total_price = $product->product_price * $qty;
+
                 $orderItems[] = [
                     'product_id' => $product_id,
                     'product_name' => $item['name'],
                     'product_quantity' => $qty,
                     'product_price' => $product->product_price,
-                    'total' => $product->product_price * $qty,
+                    'total' => $total_price,
+                    'currency_type' => $product->currency_type,
                 ];
 
-                $total_amount += $product->product_price * $qty;
+                // Separate total amount calculation based on currency type
+                if ($product->currency_type == 0) { // THB
+                    $total_thb_amount += $total_price;
+                } else { // MMK
+                    $total_mmk_amount += $total_price;
+                }
 
+                // Update product stock
                 $updata['product_id'] = $product_id;
                 $updata['product_qty'] = $stock - $qty;
                 $productModel->updateProduct($updata);
@@ -55,13 +65,13 @@ class OrderController extends Controller
 
             $arr_data['user_id'] = Auth::id();
             $arr_data['cart_data'] = json_encode($orderItems);
-            $arr_data['total_amount'] = $total_amount;
+            $arr_data['total_thb_amount'] = $total_thb_amount;
+            $arr_data['total_mmk_amount'] = $total_mmk_amount;
             $order = $orderModel->createOrder($arr_data);
 
             DB::commit();
-            Log::info('Sucessful Order Log: ' . $order);
+            Log::info('Successful Order Log: ' . $order);
             return response()->json(['success' => true, 'message' => 'Order placed successfully', 'order' => $order]);
-
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Order creation failed:', ['error' => $e->getMessage()]);
@@ -75,11 +85,10 @@ class OrderController extends Controller
         $orderModel = new Order();
         $order = $orderModel->getInfoByOrderId($order_id);
         $user = User::find($order->user_id);
-        $order->cart_data = json_decode(trim($order->cart_data, '"')); 
+        $order->cart_data = json_decode($order->cart_data, true);
         return view('order.order', [
             'order' => $order,
             'user' => $user,
         ]);
     }
-
 }

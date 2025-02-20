@@ -104,6 +104,7 @@ class ProductController extends Controller
         $up_data['product_color'] = $arr_data['product_color'] ?? null;
         $up_data['product_ram'] = $arr_data['product_ram'] ?? null;
         $up_data['product_rom'] = $arr_data['product_rom'] ?? null;
+        $up_data['currency_type'] = $arr_data['currency_type'] ?? 1;
         $up_data['product_cost'] = $arr_data['product_cost'] ?? null;
         $up_data['product_price'] = $arr_data['product_price'] ?? null;
         $up_data['product_qty'] = $arr_data['product_qty'] ?? 1;

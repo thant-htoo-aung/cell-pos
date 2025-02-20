@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('product_color', 255)->nullable();
             $table->string('product_ram', 255)->nullable();
             $table->string('product_rom', 255)->nullable();
+            $table->char('currency_type', 1)->default(0)->nullable(); //0=>THB, 1=>MMK
             $table->decimal('product_cost', 20, 2)->nullable();
             $table->decimal('product_price', 20, 2)->nullable();
             $table->char('product_qty', 1)->default(1)->nullable();

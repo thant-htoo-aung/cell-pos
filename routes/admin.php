@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CurrencyRateController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MainCategoryController;
 use App\Http\Controllers\OrderController;
@@ -59,6 +60,11 @@ Route::middleware('auth')->group(function () {
         Route::prefix('order')->group(function () {
             Route::get('/view/{order_id}', [OrderController::class, 'view'])->name('order.view');
             Route::post('/create', [OrderController::class, 'create'])->name('order.create');
+        });
+
+        Route::prefix('currency-rate')->group(function () {
+            Route::get('/', [CurrencyRateController::class, 'index'])->name('currency_rate');
+            Route::patch('/update', [CurrencyRateController::class, 'update'])->name('currency_rate.update');
         });
     });
 });

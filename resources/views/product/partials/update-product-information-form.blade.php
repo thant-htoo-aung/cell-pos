@@ -91,6 +91,14 @@
         </div>
 
         <div>
+            <x-input-label for="currency_type" :value="__('Select Currency Type')" />
+            <x-select-input id="currency_type" name="currency_type" x-model="currency_type">
+                    <option value="0" @if($product->currency_type == 0) selected @endif>THB</option>
+                    <option value="1" @if($product->currency_type == 1) selected @endif>MMK</option>
+            </x-select-input>
+        </div>
+
+        <div>
             <x-input-label for="product_cost" :value="__('Cost')" />
             <x-text-input id="product_cost" name="product_cost" type="number" class="mt-1 block w-full" :value="old('product_cost', $product->product_cost)"  required autofocus autocomplete="product_cost" placeholder="Enter cost" />
             <x-input-error class="mt-2" :messages="$errors->get('product_cost')" />

@@ -16,7 +16,8 @@ return new class extends Migration
             $table->integer('order_id');
             $table->string('order_code')->unique();
             $table->text('cart_data');
-            $table->decimal('total_amount', 10, 2)->nullable();
+            $table->decimal('total_thb_amount', 10, 2)->nullable();
+            $table->decimal('total_mmk_amount', 10, 2)->nullable();
             $table->timestamps();
             $table->softDeletes();
             $table->primary(['user_id','order_id']);

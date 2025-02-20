@@ -24,6 +24,9 @@
                     <x-nav-link :href="route('product')" :active="request()->routeIs('product')">
                         {{ __('Product') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('currency_rate')" :active="request()->routeIs('currency_rate')">
+                        {{ __('Currency Rate') }}
+                    </x-nav-link>
                     <x-nav-link :href="route('report')" :active="request()->routeIs('report')">
                         {{ __('Report') }}
                     </x-nav-link>

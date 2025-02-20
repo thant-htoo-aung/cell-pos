@@ -18,7 +18,8 @@ class Order extends Model
         'order_id',
         'order_code',
         'cart_data',
-        'total_amount',
+        'total_thb_amount',
+        'total_mmk_amount',
     ];
 
     protected $casts = [
@@ -38,7 +39,8 @@ class Order extends Model
                 'order_id' => $this->getNextOrderId(),
                 'order_code' => 'ORD-' . strtoupper(Str::random(8)), // Unique order code
                 'cart_data' => $arr_data['cart_data'],
-                'total_amount' => $arr_data['total_amount'] ?? null,
+                'total_thb_amount' => $arr_data['total_thb_amount'] ?? null,
+                'total_mmk_amount' => $arr_data['total_mmk_amount'] ?? null,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
             ]);

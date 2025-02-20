@@ -17,22 +17,26 @@
                     <p><strong>Cashier:</strong> {{ $user->name }}</p>
                 </div>
 
-                <!-- Products Table -->
-                <table class="w-full border-collapse border border-gray-300 mt-4">
+                <!-- THB Products Table -->
+                @php
+                    $thbItems = array_filter($order->cart_data, fn($item) => $item['currency_type'] == 0);
+                @endphp
+
+                @if(count($thbItems) > 0)
+                <h3 class="text-xl font-bold mt-4">THB Products</h3>
+                <table class="w-full border-collapse border border-gray-300 mt-2">
                     <thead>
                         <tr class="bg-gray-200">
                             <th class="border border-gray-300 px-4 py-2 text-left">Product</th>
                             <th class="border border-gray-300 px-4 py-2 text-center">Quantity</th>
-                            <th class="border border-gray-300 px-4 py-2 text-right">Price</th>
-                            <th class="border border-gray-300 px-4 py-2 text-right">Total Amount</th>
+                            <th class="border border-gray-300 px-4 py-2 text-right">Price (THB)</th>
+                            <th class="border border-gray-300 px-4 py-2 text-right">Total Amount (THB)</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach($order->cart_data as $item)
+                        @foreach($thbItems as $item)
                         <tr>
-                            <td class="border border-gray-300 px-4 py-2">
-                                {{ $item['product_name'] }}
-                            </td>
+                            <td class="border border-gray-300 px-4 py-2">{{ $item['product_name'] }}</td>
                             <td class="border border-gray-300 px-4 py-2 text-center">{{ $item['product_quantity'] }}</td>
                             <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item['product_price'], 2) }} THB</td>
                             <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item['total'], 2) }} THB</td>
@@ -40,7 +44,38 @@
                         @endforeach
                     </tbody>
                 </table>
-                <p class="mt-2 flex justify-end"><strong>Net Amount:</strong> {{ number_format($order->total_amount, 2) }} THB</p>
+                <p class="mt-2 flex justify-end"><strong>Net THB Amount:</strong> {{ number_format($order->total_thb_amount, 2) }} THB</p>
+                @endif
+
+                <!-- MMK Products Table -->
+                @php
+                    $mmkItems = array_filter($order->cart_data, fn($item) => $item['currency_type'] == 1);
+                @endphp
+
+                @if(count($mmkItems) > 0)
+                <h3 class="text-xl font-bold mt-6">MMK Products</h3>
+                <table class="w-full border-collapse border border-gray-300 mt-2">
+                    <thead>
+                        <tr class="bg-gray-200">
+                            <th class="border border-gray-300 px-4 py-2 text-left">Product</th>
+                            <th class="border border-gray-300 px-4 py-2 text-center">Quantity</th>
+                            <th class="border border-gray-300 px-4 py-2 text-right">Price (MMK)</th>
+                            <th class="border border-gray-300 px-4 py-2 text-right">Total Amount (MMK)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($mmkItems as $item)
+                        <tr>
+                            <td class="border border-gray-300 px-4 py-2">{{ $item['product_name'] }}</td>
+                            <td class="border border-gray-300 px-4 py-2 text-center">{{ $item['product_quantity'] }}</td>
+                            <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item['product_price'], 2) }} MMK</td>
+                            <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item['total'], 2) }} MMK</td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+                <p class="mt-2 flex justify-end"><strong>Net MMK Amount:</strong> {{ number_format($order->total_mmk_amount, 2) }} MMK</p>
+                @endif
 
                 <!-- Print Button -->
                 <div class="mt-6 text-center">
