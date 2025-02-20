@@ -1,4 +1,4 @@
-<section>
+<section x-data="{ productType: '0' }">
     <header>
         <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
             {{ __('Product Information') }}
@@ -34,36 +34,45 @@
         </div>
 
         <div>
+            <x-input-label for="product_type" :value="__('Select Type')" />
+            <x-select-input id="product_type" name="product_type" x-model="productType">
+                    <option value="0" selected>Phone Type</option>
+                    <option value="1">Accessories Type</option>
+                    <option value="2">Other Type</option>
+            </x-select-input>
+        </div>
+
+        <div>
             <x-input-label for="product_name" :value="__('Product Name')" />
             <x-text-input id="product_name" name="product_name" type="text" class="mt-1 block w-full" required autofocus autocomplete="product_name" placeholder="Enter product" />
             <x-input-error class="mt-2" :messages="$errors->get('product_name')" />
         </div>
 
-        <div>
+        <div x-show="productType == '0'">
             <x-input-label for="product_code" :value="__('Product Code')" />
             <x-text-input id="product_code" name="product_code" type="text" class="mt-1 block w-full" required autofocus autocomplete="product_code" placeholder="Enter code" />
             <x-input-error class="mt-2" :messages="$errors->get('product_code')" />
         </div>
 
-        <div>
+        <div x-show="productType == '0'">
             <x-input-label for="product_brand" :value="__('Brand')" />
             <x-text-input id="product_brand" name="product_brand" type="text" class="mt-1 block w-full" required autofocus autocomplete="product_brand" placeholder="Enter brand" />
             <x-input-error class="mt-2" :messages="$errors->get('product_brand')" />
         </div>
 
-        <div>
+        <div x-show="productType == '0'">
             <x-input-label for="product_model" :value="__('Model')" />
             <x-text-input id="product_model" name="product_model" type="text" class="mt-1 block w-full" required autofocus autocomplete="product_model" placeholder="Enter model" />
             <x-input-error class="mt-2" :messages="$errors->get('product_model')" />
         </div>
 
-        <div>
+        <div x-show="productType == '0'">
             <x-input-label for="product_color" :value="__('Color')" />
             <x-text-input id="product_color" name="product_color" type="text" class="mt-1 block w-full" required autofocus autocomplete="product_color" placeholder="Enter color" />
             <x-input-error class="mt-2" :messages="$errors->get('product_color')" />
         </div>
 
-        <div>
+        <div x-show="productType == '0'">
             <x-input-label for="product_ram" :value="__('Select Ram')" />
             <x-select-input id="product_ram" name="product_ram">
                 <option value="" selected>------</option>
@@ -73,7 +82,7 @@
             </x-select-input>
         </div>
 
-        <div>
+        <div x-show="productType == '0'">
             <x-input-label for="product_rom" :value="__('Select Rom')" />
             <x-select-input id="product_rom" name="product_rom">
                 <option value="" selected>------</option>
@@ -84,14 +93,20 @@
         </div>
 
         <div>
-            <x-input-label for="product_price" :value="__('Product Price')" />
+            <x-input-label for="product_cost" :value="__('Cost')" />
+            <x-text-input id="product_cost" name="product_cost" type="number" class="mt-1 block w-full" required autofocus autocomplete="product_cost" placeholder="Enter cost" />
+            <x-input-error class="mt-2" :messages="$errors->get('product_cost')" />
+        </div>
+
+        <div>
+            <x-input-label for="product_price" :value="__('Sell Price')" />
             <x-text-input id="product_price" name="product_price" type="number" class="mt-1 block w-full" required autofocus autocomplete="product_price" placeholder="Enter price" />
             <x-input-error class="mt-2" :messages="$errors->get('product_price')" />
         </div>
 
-        <div>
+        <div x-show="productType != '0'">
             <x-input-label for="product_qty" :value="__('Quantity')" />
-            <x-select-input id="product_qty" name="product_qty">
+            <x-select-input id="product_qty" x-bind:name="productType != '0' ? 'product_qty' : ''">
                 @for ($i = 0; $i <= 9; $i++)
                 <option value="{{ $i }}">{{ $i }}</option>
                 @endfor

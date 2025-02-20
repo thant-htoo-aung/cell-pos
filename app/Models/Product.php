@@ -16,6 +16,7 @@ class Product extends Model
         'main_category_id',
         'sub_category_id',
         'product_id',
+        'product_type',
         'product_name',
         'product_code',
         'product_brand',
@@ -23,6 +24,7 @@ class Product extends Model
         'product_color',
         'product_ram',
         'product_rom',
+        'product_cost',
         'product_price',
         'product_qty',
     ];
@@ -45,6 +47,7 @@ class Product extends Model
                 'main_category_id' => $arr_data['main_category_id'],
                 'sub_category_id' => $arr_data['sub_category_id'],
                 'product_id' => $this->getNextProductId(),
+                'product_type' => $arr_data['product_type'] ?? 0,
                 'product_name' => $arr_data['product_name'] ?? null,
                 'product_code' => $arr_data['product_code'] ?? null,
                 'product_brand' => $arr_data['product_brand'] ?? null,
@@ -53,7 +56,7 @@ class Product extends Model
                 'product_ram' => $arr_data['product_ram'] ?? null,
                 'product_rom' => $arr_data['product_rom'] ?? null,
                 'product_price' => $arr_data['product_price'] ?? null,
-                'product_qty' => $arr_data['product_qty'] ?? 0,
+                'product_qty' => $arr_data['product_qty'] ?? 1,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
             ]);
