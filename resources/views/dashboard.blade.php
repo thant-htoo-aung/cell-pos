@@ -10,7 +10,6 @@
             <div class="flex">
                 <!-- Left Section (Product Table) -->
                 <div class="w-2/3 pr-4">
-
                     <form method="GET" action="{{ route('dashboard') }}" id="searchForm" class="mb-6 p-4 bg-white shadow-sm sm:rounded-lg">
                         <h3 class="text-lg font-bold mb-4">Filter Products</h3>
                         <div class="space-y-4">
@@ -133,7 +132,7 @@
 
     function cartHandler() {
         return {
-            cart: {},
+            cart: JSON.parse(localStorage.getItem('cart')) || {}, // Load cart from localStorage
 
             addToCart(id, name, stock) {
                 if (!this.cart[id]) {
@@ -146,6 +145,7 @@
                 if (this.cart[id].qty < stock) {
                     this.cart[id].qty++;
                 }
+                this.saveCart(); // Save updated cart to localStorage
             },
 
             removeFromCart(id) {
@@ -155,6 +155,11 @@
                         delete this.cart[id];
                     }
                 }
+                this.saveCart(); // Save updated cart to localStorage
+            },
+
+            saveCart() {
+                localStorage.setItem('cart', JSON.stringify(this.cart)); // Save cart to localStorage
             },
 
             submitOrder() {
@@ -174,6 +179,7 @@
                     .then(data => {
                         if (data.success) {
                             this.cart = {};
+                            localStorage.removeItem('cart'); // Clear cart from localStorage
                             window.location.href = orderSummaryUrl.replace('__ORDER_ID__', data.order.order_id);
                         } else {
                             alert('Something went wrong.');
