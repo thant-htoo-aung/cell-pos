@@ -45,9 +45,15 @@ class OrderController extends Controller
                     'product_id' => $product_id,
                     'product_name' => $item['name'],
                     'product_quantity' => $qty,
+                    'product_brand' => $product->product_brand,
+                    'product_model' => $product->product_model,
+                    'product_color' => $product->product_color,
+                    'product_ram' => $product->product_ram,
+                    'product_rom' => $product->product_rom,
+                    'product_type' => $product->product_type,
                     'product_price' => $product->product_price,
-                    'total' => $total_price,
                     'currency_type' => $product->currency_type,
+                    'total' => $total_price,
                 ];
 
                 // Separate total amount calculation based on currency type

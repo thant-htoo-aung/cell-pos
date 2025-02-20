@@ -77,7 +77,7 @@
             <x-select-input id="product_ram" name="product_ram">
                 <option value="" selected>------</option>
                 @foreach ($rams as $key => $ram)
-                    <option value="{{ $key }}">{{ $ram }}</option>
+                    <option value="{{ $ram }}">{{ $ram }}</option>
                 @endforeach
             </x-select-input>
         </div>
@@ -87,7 +87,7 @@
             <x-select-input id="product_rom" name="product_rom">
                 <option value="" selected>------</option>
                 @foreach ($roms as $key => $rom)
-                    <option value="{{ $key }}">{{ $rom }}</option>
+                    <option value="{{ $rom }}">{{ $rom }}</option>
                 @endforeach
             </x-select-input>
         </div>
