@@ -6,7 +6,7 @@
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8" x-data="cartHandler()">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8" x-data="cartHandler()" x-init="init()">
             <div class="flex">
                 <!-- Left Section (Product Table) -->
                 <div class="w-2/3 pr-4">
@@ -76,8 +76,8 @@
                                         <button
                                             class="px-3 py-2 bg-blue-500 text-white rounded"
                                             @click="addToCart({{ $product->product_id }}, '{{ $product->product_name }}', {{ $product->product_qty }})"
-                                            :disabled="cart[{{ $product->product_id }}] >= {{ $product->product_qty }}"
-                                            :class="cart[{{ $product->product_id }}] >= {{ $product->product_qty }} ? 'opacity-50 cursor-not-allowed' : ''">
+                                            :disabled="cart[{{ $product->product_id }}]?.qty >= {{ $product->product_qty }}"
+                                            :class="cart[{{ $product->product_id }}]?.qty >= {{ $product->product_qty }} ? 'opacity-50 cursor-not-allowed' : ''">
                                             +
                                         </button>
                                     </td>
@@ -132,34 +132,57 @@
 
     function cartHandler() {
         return {
-            cart: JSON.parse(localStorage.getItem('cart')) || {}, // Load cart from localStorage
+            cart: {},
 
-            addToCart(id, name, stock) {
-                if (!this.cart[id]) {
-                    this.cart[id] = {
-                        name: name,
-                        qty: 0,
-                        stock: stock
-                    };
-                }
-                if (this.cart[id].qty < stock) {
-                    this.cart[id].qty++;
-                }
-                this.saveCart(); // Save updated cart to localStorage
+            addToCart(productId, productName, stock) {
+                fetch("{{ route('cart.add') }}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        body: JSON.stringify({
+                            product_id: productId,
+                            quantity: 1,
+                            stock: stock,
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            this.fetchCart(); // Refresh cart
+                        }
+                    })
+                    .catch(error => console.error(error));
             },
 
-            removeFromCart(id) {
-                if (this.cart[id]) {
-                    this.cart[id].qty--;
-                    if (this.cart[id].qty <= 0) {
-                        delete this.cart[id];
-                    }
-                }
-                this.saveCart(); // Save updated cart to localStorage
+            removeFromCart(productId) {
+                fetch("{{ route('cart.remove') }}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        body: JSON.stringify({
+                            product_id: productId
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            this.fetchCart(); // Refresh cart
+                        }
+                    })
+                    .catch(error => console.error(error));
             },
 
-            saveCart() {
-                localStorage.setItem('cart', JSON.stringify(this.cart)); // Save cart to localStorage
+            fetchCart() {
+                fetch("{{ route('cart.get') }}")
+                    .then(response => response.json())
+                    .then(data => {
+                        this.cart = data.cart;
+                    })
+                    .catch(error => console.error(error));
             },
 
             submitOrder() {
@@ -179,13 +202,16 @@
                     .then(data => {
                         if (data.success) {
                             this.cart = {};
-                            localStorage.removeItem('cart'); // Clear cart from localStorage
                             window.location.href = orderSummaryUrl.replace('__ORDER_ID__', data.order.order_id);
                         } else {
                             alert('Something went wrong.');
                         }
                     })
                     .catch(error => console.error(error));
+            },
+
+            init() {
+                this.fetchCart();
             }
         };
     }

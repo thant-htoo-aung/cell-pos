@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cart;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
@@ -18,6 +19,7 @@ class OrderController extends Controller
         $cart = $request->input('cart');
         $orderModel = new Order();
         $productModel = new Product();
+        $cartModel = new Cart();
 
         if (!$cart || count($cart) == 0) {
             return response()->json(['success' => false, 'message' => 'Cart is empty'], 400);
@@ -45,6 +47,7 @@ class OrderController extends Controller
                     'product_id' => $product_id,
                     'product_name' => $item['name'],
                     'product_quantity' => $qty,
+                    'product_code' => $product->product_code,
                     'product_brand' => $product->product_brand,
                     'product_model' => $product->product_model,
                     'product_color' => $product->product_color,
@@ -67,10 +70,12 @@ class OrderController extends Controller
                 $updata['product_id'] = $product_id;
                 $updata['product_qty'] = $stock - $qty;
                 $productModel->updateProduct($updata);
+
+                $cartModel->deleteCart(Auth::id(), $product_id);
             }
 
             $arr_data['user_id'] = Auth::id();
-            $arr_data['cart_data'] = json_encode($orderItems);
+            $arr_data['cart_data'] = json_encode($orderItems, true);
             $arr_data['total_thb_amount'] = $total_thb_amount;
             $arr_data['total_mmk_amount'] = $total_mmk_amount;
             $order = $orderModel->createOrder($arr_data);

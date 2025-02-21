@@ -30,6 +30,11 @@
                                 <p class="font-bold">Name</p>
                                 <p class="text-right">{{ $item['product_name'] }}</p>
                             </div>
+                            @if($item['product_type'] == 0)
+                            <div class="flex justify-between">
+                                <p class="font-bold">IMEI</p>
+                                <p>{{ $item['product_code'] }}</p>
+                            </div>
                             <div class="flex justify-between">
                                 <p class="font-bold">Brand</p>
                                 <p>{{ $item['product_brand'] }}</p>
@@ -39,6 +44,10 @@
                                 <p>{{ $item['product_model'] }}</p>
                             </div>
                             <div class="flex justify-between">
+                                <p class="font-bold">Color</p>
+                                <p>{{ $item['product_color'] }}</p>
+                            </div>
+                            <div class="flex justify-between">
                                 <p class="font-bold">Ram</p>
                                 <p>{{ $item['product_ram'] }}</p>
                             </div>
@@ -46,6 +55,7 @@
                                 <p class="font-bold">Storage</p>
                                 <p>{{ $item['product_rom'] }}</p>
                             </div>
+                            @endif
                             <div class="flex justify-between">
                                 <p class="font-bold">Quantity</p>
                                 <p class="text-right">{{ $item['product_quantity'] }}</p>
@@ -79,6 +89,7 @@
                                 <p class="font-bold">Name</p>
                                 <p class="text-right">{{ $item['product_name'] }}</p>
                             </div>
+                            @if($item['product_type'] == 0)
                             <div class="flex justify-between">
                                 <p class="font-bold">Brand</p>
                                 <p>{{ $item['product_brand'] }}</p>
@@ -95,6 +106,7 @@
                                 <p class="font-bold">Storage</p>
                                 <p>{{ $item['product_rom'] }}</p>
                             </div>
+                            @endif
                             <div class="flex justify-between">
                                 <p class="font-bold">Quantity</p>
                                 <p class="text-right">{{ $item['product_quantity'] }}</p>
@@ -111,7 +123,7 @@
                     @endforeach
                     <div class="flex justify-between">
                         <p class="font-bold">Net Total Amount (MMK)</p>
-                        <p class="font-bold text-right">{{ number_format($order->total_thb_amount, 2) }} MMK</p>
+                        <p class="font-bold text-right">{{ number_format($order->total_mmk_amount, 2) }} MMK</p>
                     </div>
                 @endif
 

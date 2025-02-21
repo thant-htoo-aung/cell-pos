@@ -21,9 +21,7 @@ class DashboardController extends Controller
         $filteredProducts = Product::query()
             ->leftJoin('t_main_category', 't_product.main_category_id', '=', 't_main_category.main_category_id')
             ->leftJoin('t_sub_category', 't_product.sub_category_id', '=', 't_sub_category.sub_category_id')
-            ->select('t_product.*');
-
-        $filteredProducts->where('t_product.product_qty', '!=' , 0);
+            ->select('t_product.*')->where('t_product.product_qty', '!=' , 0)->orderBy('t_product.product_id', 'asc');
 
         // Filter by main category ID
         if ($request->has('main_category_id') && $request->main_category_id) {

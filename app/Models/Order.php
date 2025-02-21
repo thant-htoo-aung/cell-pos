@@ -37,7 +37,7 @@ class Order extends Model
             $order = new Order([
                 'user_id' => $arr_data['user_id'],
                 'order_id' => $this->getNextOrderId(),
-                'order_code' => 'ORD-' . strtoupper(Str::random(8)), // Unique order code
+                'order_code' => 'ORD-' . strtoupper(Str::random(8)),
                 'cart_data' => $arr_data['cart_data'],
                 'total_thb_amount' => $arr_data['total_thb_amount'] ?? null,
                 'total_mmk_amount' => $arr_data['total_mmk_amount'] ?? null,

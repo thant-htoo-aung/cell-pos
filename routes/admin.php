@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\CurrencyRateController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MainCategoryController;
@@ -66,5 +67,9 @@ Route::middleware('auth')->group(function () {
             Route::get('/', [CurrencyRateController::class, 'index'])->name('currency_rate');
             Route::patch('/update', [CurrencyRateController::class, 'update'])->name('currency_rate.update');
         });
+
+        Route::post('/cart/add', [CartController::class, 'addToCart'])->name('cart.add');
+        Route::post('/cart/remove', [CartController::class, 'removeFromCart'])->name('cart.remove');
+        Route::get('/cart/get', [CartController::class, 'getCart'])->name('cart.get');
     });
 });

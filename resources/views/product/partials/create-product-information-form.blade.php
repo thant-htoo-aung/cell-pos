@@ -18,7 +18,7 @@
             <x-select-input id="main_category_id" name="main_category_id">
                 <option value="" selected>------</option>
                 @foreach($main_categories as $main_category)
-                    <option value="{{ $main_category->main_category_id }}">{{ $main_category->main_category_name }}</option>
+                <option value="{{ $main_category->main_category_id }}">{{ $main_category->main_category_name }}</option>
                 @endforeach
             </x-select-input>
         </div>
@@ -28,7 +28,7 @@
             <x-select-input id="sub_category_id" name="sub_category_id">
                 <option value="" selected>------</option>
                 @foreach($sub_categories as $sub_category)
-                    <option value="{{ $sub_category->sub_category_id }}">{{ $sub_category->sub_category_name }}</option>
+                <option value="{{ $sub_category->sub_category_id }}">{{ $sub_category->sub_category_name }}</option>
                 @endforeach
             </x-select-input>
         </div>
@@ -36,9 +36,9 @@
         <div>
             <x-input-label for="product_type" :value="__('Select Type')" />
             <x-select-input id="product_type" name="product_type">
-                    <option value="0" selected>Phone Type</option>
-                    <option value="1">Accessories Type</option>
-                    <option value="2">Other Type</option>
+                <option value="0" selected>Phone Type</option>
+                <option value="1">Accessories Type</option>
+                <option value="2">Other Type</option>
             </x-select-input>
         </div>
 
@@ -77,7 +77,7 @@
             <x-select-input id="product_ram" name="product_ram">
                 <option value="" selected>------</option>
                 @foreach ($rams as $key => $ram)
-                    <option value="{{ $ram }}">{{ $ram }}</option>
+                <option value="{{ $ram }}">{{ $ram }}</option>
                 @endforeach
             </x-select-input>
         </div>
@@ -87,7 +87,7 @@
             <x-select-input id="product_rom" name="product_rom">
                 <option value="" selected>------</option>
                 @foreach ($roms as $key => $rom)
-                    <option value="{{ $rom }}">{{ $rom }}</option>
+                <option value="{{ $rom }}">{{ $rom }}</option>
                 @endforeach
             </x-select-input>
         </div>
@@ -95,8 +95,8 @@
         <div id="currency_type_div">
             <x-input-label for="currency_type" :value="__('Select Currency Type')" />
             <x-select-input id="currency_type" name="currency_type" x-model="currency_type">
-                    <option value="0" selected>THB</option>
-                    <option value="1">MMK</option>
+                <option value="0" selected>THB</option>
+                <option value="1">MMK</option>
             </x-select-input>
         </div>
 
@@ -116,8 +116,8 @@
             <x-input-label for="product_qty" :value="__('Quantity')" />
             <x-select-input id="product_qty" name="product_qty">
                 @for ($i = 1; $i <= 9; $i++)
-                <option value="{{ $i }}">{{ $i }}</option>
-                @endfor
+                    <option value="{{ $i }}">{{ $i }}</option>
+                    @endfor
             </x-select-input>
         </div>
 
@@ -136,21 +136,18 @@
         function togglePhoneFields() {
             var productType = $("#product_type").val();
             if (productType == "0") {
-                $("#product_code_div").show();
-                $("#product_brand_div").show();
-                $("#product_model_div").show();
-                $("#product_color_div").show();
-                $("#product_ram_div").show();
-                $("#product_rom_div").show();
+                $("#product_code_div, #product_brand_div, #product_model_div, #product_color_div, #product_ram_div, #product_rom_div").show();
                 $("#product_qty_div").hide();
+
+                $("#product_code, #product_brand, #product_model, #product_color, #product_ram, #product_rom").attr("required", true);
+                $("#product_qty").removeAttr("required").val(null);
+
             } else {
-                $("#product_code_div").hide();
-                $("#product_brand_div").hide();
-                $("#product_model_div").hide();
-                $("#product_color_div").hide();
-                $("#product_ram_div").hide();
-                $("#product_rom_div").hide();
+                $("#product_code_div, #product_brand_div, #product_model_div, #product_color_div, #product_ram_div, #product_rom_div").hide();
                 $("#product_qty_div").show();
+
+                $("#product_code, #product_brand, #product_model, #product_color, #product_ram, #product_rom").removeAttr("required");
+                $("#product_qty").attr("required", true);
             }
         }
 
