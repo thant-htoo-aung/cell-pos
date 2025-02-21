@@ -12,19 +12,27 @@
                     <!-- Date Picker -->
                     <div>
                         <label for="date" class="block font-medium text-gray-700">Select Date</label>
-                        <input type="date" id="date" name="date" class="w-full mt-1 p-2 border rounded-md">
+                        <input type="date" id="date" name="date" class="w-full mt-1 p-2 border rounded-md"
+                               value="{{ request('date') ?? now()->toDateString() }}">
                     </div>
 
                     <!-- Month Picker -->
                     <div>
                         <label for="month" class="block font-medium text-gray-700">Select Month</label>
-                        <input type="month" id="month" name="month" class="w-full mt-1 p-2 border rounded-md">
+                        <input type="month" id="month" name="month" class="w-full mt-1 p-2 border rounded-md"
+                               value="{{ request('month') ?? now()->format('Y-m') }}">
                     </div>
 
                     <!-- Year Picker -->
                     <div>
                         <label for="year" class="block font-medium text-gray-700">Select Year</label>
-                        <input type="number" id="year" name="year" class="w-full mt-1 p-2 border rounded-md" min="2000" max="2099" step="1">
+                        <select id="year" name="year" class="w-full mt-1 p-2 border rounded-md">
+                            @foreach (range(now()->year - 1, now()->year + 10) as $year)
+                                <option value="{{ $year }}" {{ (request('year') == $year) ? 'selected' : (now()->year == $year ? 'selected' : '') }}>
+                                    {{ $year }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
 
@@ -36,12 +44,14 @@
                 <div class="mt-6 bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6">
                         <h3 class="text-lg font-semibold">Profit Report</h3>
-                        <table class="w-full border-collapse border border-gray-300 mt-4">
+                        {{ $reportData->appends(request()->query())->links() }}
+                        <table class="w-full border-collapse border border-gray-300 mt-4 mb-4">
                             <thead>
                                 <tr class="bg-gray-100">
                                     <th class="border border-gray-300 p-2">Name</th>
-                                    <th class="border border-gray-300 p-2">Total Sales</th>
+                                    <th class="border border-gray-300 p-2">Quantity</th>
                                     <th class="border border-gray-300 p-2">Total Cost</th>
+                                    <th class="border border-gray-300 p-2">Total Sales</th>
                                     <th class="border border-gray-300 p-2">Total Profit</th>
                                 </tr>
                             </thead>
@@ -49,13 +59,15 @@
                                 @foreach ($reportData as $report)
                                     <tr>
                                         <td class="border border-gray-300 p-2">{{ $report['product_name'] }}</td>
-                                        <td class="border border-gray-300 p-2">{{ $report['total_sales'] }}</td>
+                                        <td class="border border-gray-300 p-2">{{ $report['product_qty'] }}</td>
                                         <td class="border border-gray-300 p-2">{{ $report['total_cost'] }}</td>
+                                        <td class="border border-gray-300 p-2">{{ $report['total_sales'] }}</td>
                                         <td class="border border-gray-300 p-2">{{ $report['total_profit'] }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
                         </table>
+                        {{ $reportData->appends(request()->query())->links() }}
                     </div>
                 </div>
             @endif

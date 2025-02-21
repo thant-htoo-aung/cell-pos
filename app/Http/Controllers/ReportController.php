@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use App\Models\Product;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\View\View;
 
 class ReportController extends Controller
@@ -26,30 +26,38 @@ class ReportController extends Controller
         // Fetch all orders with filters
         $query = Order::query();
 
-        if ($request->has('date') && $request->date) {
-            $query->whereDate('created_at', $request->date);
+        // Get current date, month, and year
+        $currentDate = Carbon::now();
+        $currentYear = $currentDate->year;
+        $currentMonth = $currentDate->month;
+
+        // Set filters based on user input or defaults
+        $date = $request->input('date', $currentDate->toDateString());
+        $month = $request->input('month', $currentDate->format('Y-m'));
+        $year = $request->input('year', $currentYear);
+
+        if ($date) {
+            $query->whereDate('created_at', $date);
         }
 
-        if ($request->has('month') && $request->month) {
-            $monthYear = explode('-', $request->month);
-            $query->whereMonth('created_at', $monthYear[1])->whereYear('created_at', $monthYear[0]);
+        if ($month) {
+            [$yearFromMonth, $monthFromMonth] = explode('-', $month);
+            $query->whereMonth('created_at', $monthFromMonth)->whereYear('created_at', $yearFromMonth);
         }
 
-        if ($request->has('year') && $request->year) {
-            $query->whereYear('created_at', $request->year);
+        if ($year) {
+            $query->whereYear('created_at', $year);
         }
 
         $orders = $query->get();
         $reportData = [];
 
         foreach ($orders as $order) {
-            $orderDate = $order->created_at->toDateString();
-
             foreach ($order->orderDetail() as $item) {
                 $productId = $item->product_id;
                 $productName = $item->product_name ?? 'Unknown Product';
                 $productCost = $item->product_cost;
-                $productQuantity = $item->product_qty; // Make sure this matches your column name
+                $productQuantity = $item->product_qty; // Ensure this matches your column name
                 $productPrice = $item->product_price;
 
                 // Calculate sales, cost, and profit
@@ -62,20 +70,39 @@ class ReportController extends Controller
                     $reportData[$productId] = [
                         'product_id' => $productId,
                         'product_name' => $productName,
+                        'quantity' => 0,
                         'total_sales' => 0,
                         'total_cost' => 0,
                         'total_profit' => 0,
                     ];
                 }
-
+                $reportData[$productId]['product_qty'] = $productQuantity;
                 $reportData[$productId]['total_sales'] += $totalSales;
                 $reportData[$productId]['total_cost'] += $totalCost;
                 $reportData[$productId]['total_profit'] += $totalProfit;
             }
         }
 
+        // Paginate the report data (assuming 10 items per page)
+        $perPage = 10;
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $currentItems = array_slice($reportData, ($currentPage - 1) * $perPage, $perPage);
+        $paginatedData = new LengthAwarePaginator($currentItems, count($reportData), $perPage, $currentPage, [
+            'path' => LengthAwarePaginator::resolveCurrentPath(),
+            'query' => $request->query(),
+        ]);
+
         return view('report.profit_report', [
-            'reportData' => $reportData,
+            'reportData' => $paginatedData,
+        ]);
+    }
+
+    public function inventoryReport(Request $request): View
+    {
+        $productModel = new Product();
+        $products = $productModel->getAllProducts();
+        return view('report.inventory_report', [
+            'products' => $products,
         ]);
     }
 }

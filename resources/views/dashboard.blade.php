@@ -56,8 +56,9 @@
                     </form>
 
                     <div class="bg-white shadow-sm sm:rounded-lg p-4">
-                        <h3 class="text-lg font-bold mb-4">Product List</h3>
-                        <table class="w-full text-sm text-left text-gray-500">
+                        <h3 class="text-lg font-bold">Product List</h3>
+                        {{ $filteredProducts->appends(request()->query())->links() }}
+                        <table class="w-full text-sm text-left text-gray-500 mt-4 mb-4">
                             <thead class="bg-gray-50 font-medium text-gray-900 uppercase">
                                 <tr>
                                     <th class="px-6 py-4">Name</th>
@@ -85,6 +86,7 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        {{ $filteredProducts->appends(request()->query())->links() }}
                     </div>
                 </div>
 
