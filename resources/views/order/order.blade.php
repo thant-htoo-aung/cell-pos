@@ -19,54 +19,54 @@
 
                 <!-- THB Products -->
                 @php
-                    $thbItems = array_filter($order->cart_data, fn($item) => $item['currency_type'] == 0);
+                    $thbItems = $order->order_detail->where('currency_type', 0);
                 @endphp
 
-                @if(count($thbItems) > 0)
+                @if($thbItems->isNotEmpty())
                     <h3 class="text-xl font-bold mt-4">THB Products</h3>
                     @foreach($thbItems as $item)
                         <div class="border-b-2 border-dashed">
                             <div class="flex justify-between">
                                 <p class="font-bold">Name</p>
-                                <p class="text-right">{{ $item['product_name'] }}</p>
+                                <p class="text-right">{{ $item->product_name }}</p>
                             </div>
-                            @if($item['product_type'] == 0)
+                            @if($item->product_type == 0)
                             <div class="flex justify-between">
                                 <p class="font-bold">IMEI</p>
-                                <p>{{ $item['product_code'] }}</p>
+                                <p>{{ $item->product_code }}</p>
                             </div>
                             <div class="flex justify-between">
                                 <p class="font-bold">Brand</p>
-                                <p>{{ $item['product_brand'] }}</p>
+                                <p>{{ $item->product_brand }}</p>
                             </div>
                             <div class="flex justify-between">
                                 <p class="font-bold">Model</p>
-                                <p>{{ $item['product_model'] }}</p>
+                                <p>{{ $item->product_model }}</p>
                             </div>
                             <div class="flex justify-between">
                                 <p class="font-bold">Color</p>
-                                <p>{{ $item['product_color'] }}</p>
+                                <p>{{ $item->product_color }}</p>
                             </div>
                             <div class="flex justify-between">
                                 <p class="font-bold">Ram</p>
-                                <p>{{ $item['product_ram'] }}</p>
+                                <p>{{ $item->product_ram }}</p>
                             </div>
                             <div class="flex justify-between">
                                 <p class="font-bold">Storage</p>
-                                <p>{{ $item['product_rom'] }}</p>
+                                <p>{{ $item->product_rom }}</p>
                             </div>
                             @endif
                             <div class="flex justify-between">
                                 <p class="font-bold">Quantity</p>
-                                <p class="text-right">{{ $item['product_quantity'] }}</p>
+                                <p class="text-right">{{ $item->product_qty }}</p>
                             </div>
                             <div class="flex justify-between">
                                 <p class="font-bold">Price (THB)</p>
-                                <p class="text-right">{{ number_format($item['product_price'], 2) }} THB</p>
+                                <p class="text-right">{{ number_format($item->product_price, 2) }} THB</p>
                             </div>
                             <div class="flex justify-between">
                                 <p class="font-bold">Total Amount (THB)</p>
-                                <p class="text-right">{{ number_format($item['total'], 2) }} THB</p>
+                                <p class="text-right">{{ number_format($item->total, 2) }} THB</p>
                             </div>
                         </div>
                     @endforeach
@@ -78,46 +78,46 @@
 
                 <!-- MMK Products -->
                 @php
-                    $mmkItems = array_filter($order->cart_data, fn($item) => $item['currency_type'] == 1);
+                    $mmkItems = $order->order_detail->where('currency_type', 1);
                 @endphp
 
-                @if(count($mmkItems) > 0)
+                @if($mmkItems->isNotEmpty())
                     <h3 class="text-xl font-bold mt-6">MMK Products</h3>
                     @foreach($mmkItems as $item)
                         <div class="border-b-2 border-dashed">
                             <div class="flex justify-between">
                                 <p class="font-bold">Name</p>
-                                <p class="text-right">{{ $item['product_name'] }}</p>
+                                <p class="text-right">{{ $item->product_name }}</p>
                             </div>
-                            @if($item['product_type'] == 0)
+                            @if($item->product_type == 0)
                             <div class="flex justify-between">
                                 <p class="font-bold">Brand</p>
-                                <p>{{ $item['product_brand'] }}</p>
+                                <p>{{ $item->product_brand }}</p>
                             </div>
                             <div class="flex justify-between">
                                 <p class="font-bold">Model</p>
-                                <p>{{ $item['product_model'] }}</p>
+                                <p>{{ $item->product_model }}</p>
                             </div>
                             <div class="flex justify-between">
                                 <p class="font-bold">Ram</p>
-                                <p>{{ $item['product_ram'] }}</p>
+                                <p>{{ $item->product_ram }}</p>
                             </div>
                             <div class="flex justify-between">
                                 <p class="font-bold">Storage</p>
-                                <p>{{ $item['product_rom'] }}</p>
+                                <p>{{ $item->product_rom }}</p>
                             </div>
                             @endif
                             <div class="flex justify-between">
                                 <p class="font-bold">Quantity</p>
-                                <p class="text-right">{{ $item['product_quantity'] }}</p>
+                                <p class="text-right">{{ $item->product_qty }}</p>
                             </div>
                             <div class="flex justify-between">
                                 <p class="font-bold">Price (MMK)</p>
-                                <p class="text-right">{{ number_format($item['product_price'], 2) }} MMK</p>
+                                <p class="text-right">{{ number_format($item->product_price, 2) }} MMK</p>
                             </div>
                             <div class="flex justify-between">
                                 <p class="font-bold">Total Amount (MMK)</p>
-                                <p class="text-right">{{ number_format($item['total'], 2) }} MMK</p>
+                                <p class="text-right">{{ number_format($item->total, 2) }} MMK</p>
                             </div>
                         </div>
                     @endforeach

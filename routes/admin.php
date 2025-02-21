@@ -52,6 +52,7 @@ Route::middleware('auth')->group(function () {
 
         Route::prefix('report')->group(function () {
             Route::get('/', [ReportController::class, 'index'])->name('report');
+            Route::get('/profit', [ReportController::class, 'profitReport'])->name('report.profit');
         });
 
         Route::prefix('system')->group(function () {
@@ -68,8 +69,10 @@ Route::middleware('auth')->group(function () {
             Route::patch('/update', [CurrencyRateController::class, 'update'])->name('currency_rate.update');
         });
 
-        Route::post('/cart/add', [CartController::class, 'addToCart'])->name('cart.add');
-        Route::post('/cart/remove', [CartController::class, 'removeFromCart'])->name('cart.remove');
-        Route::get('/cart/get', [CartController::class, 'getCart'])->name('cart.get');
+        Route::prefix('cart')->group(function () {
+            Route::post('/add', [CartController::class, 'addToCart'])->name('cart.add');
+            Route::post('/remove', [CartController::class, 'removeFromCart'])->name('cart.remove');
+            Route::get('/get', [CartController::class, 'getCart'])->name('cart.get');
+        });
     });
 });

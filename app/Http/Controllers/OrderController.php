@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Cart;
 use App\Models\Order;
+use App\Models\OrderDetail;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -20,6 +21,7 @@ class OrderController extends Controller
         $orderModel = new Order();
         $productModel = new Product();
         $cartModel = new Cart();
+        $orderDetailModel = new OrderDetail();
 
         if (!$cart || count($cart) == 0) {
             return response()->json(['success' => false, 'message' => 'Cart is empty'], 400);
@@ -54,6 +56,7 @@ class OrderController extends Controller
                     'product_ram' => $product->product_ram,
                     'product_rom' => $product->product_rom,
                     'product_type' => $product->product_type,
+                    'product_cost' => $product->product_cost,
                     'product_price' => $product->product_price,
                     'currency_type' => $product->currency_type,
                     'total' => $total_price,
@@ -75,10 +78,15 @@ class OrderController extends Controller
             }
 
             $arr_data['user_id'] = Auth::id();
-            $arr_data['cart_data'] = json_encode($orderItems, true);
             $arr_data['total_thb_amount'] = $total_thb_amount;
             $arr_data['total_mmk_amount'] = $total_mmk_amount;
             $order = $orderModel->createOrder($arr_data);
+
+            // Save order details
+            foreach ($orderItems as $item) {
+                $item['order_id'] = $order->order_id;
+                $orderDetailModel->createOrderDetail($item);
+            }
 
             DB::commit();
             Log::info('Successful Order Log: ' . $order);
@@ -92,11 +100,10 @@ class OrderController extends Controller
 
     public function view(Request $request, $order_id): View
     {
-        $user_id = $request->user()->id;
         $orderModel = new Order();
         $order = $orderModel->getInfoByOrderId($order_id);
         $user = User::find($order->user_id);
-        $order->cart_data = json_decode($order->cart_data, true);
+        $order->order_detail = $order->orderDetail();
         return view('order.order', [
             'order' => $order,
             'user' => $user,

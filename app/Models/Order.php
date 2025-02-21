@@ -17,14 +17,14 @@ class Order extends Model
         'user_id',
         'order_id',
         'order_code',
-        'cart_data',
         'total_thb_amount',
         'total_mmk_amount',
     ];
 
-    protected $casts = [
-        'cart_data' => 'array', // Automatically convert JSON to array
-    ];
+    public function orderDetail()
+    {
+        return $this->belongsTo(OrderDetail::class, 'order_id', 'order_id')->get();
+    }
 
     public function getInfoByOrderId($order_id)
     {
@@ -38,7 +38,6 @@ class Order extends Model
                 'user_id' => $arr_data['user_id'],
                 'order_id' => $this->getNextOrderId(),
                 'order_code' => 'ORD-' . strtoupper(Str::random(8)),
-                'cart_data' => $arr_data['cart_data'],
                 'total_thb_amount' => $arr_data['total_thb_amount'] ?? null,
                 'total_mmk_amount' => $arr_data['total_mmk_amount'] ?? null,
                 'created_at' => Carbon::now(),
