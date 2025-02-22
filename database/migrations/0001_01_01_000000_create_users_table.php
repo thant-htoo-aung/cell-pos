@@ -14,7 +14,9 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('email')->unique();
+            $table->string('user_name')->unique()->nullable();
+            $table->char('authority_level', 1)->default(0)->nullable(); //0=>Cashier, 3=>Supervisor, 9=>owner
+            $table->string('email')->unique()->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
