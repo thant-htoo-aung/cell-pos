@@ -16,7 +16,7 @@ class MainCategoryController extends Controller
     {
         $user = $request->user();
         $mainCategoryModel = new MainCategory();
-        $main_categories = $mainCategoryModel->getAllMainCategories();
+        $main_categories = $mainCategoryModel->getAllMainCategories()->paginate(10);
         return view('main_category.main_category', [
             'main_categories' => $main_categories,
         ]);

@@ -16,7 +16,7 @@ class SubCategoryController extends Controller
     {
         $user = $request->user();
         $subCategoryModel = new SubCategory();
-        $sub_categories = $subCategoryModel->getAllSubCategories();
+        $sub_categories = $subCategoryModel->getAllSubCategories()->paginate(10);
         return view('sub_category.sub_category', [
             'sub_categories' => $sub_categories,
         ]);

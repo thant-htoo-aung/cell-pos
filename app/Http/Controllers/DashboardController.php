@@ -14,14 +14,16 @@ class DashboardController extends Controller
     {
         $user = $request->user();
         $mainCategoryModel = new MainCategory();
-        $main_categories = $mainCategoryModel->getAllMainCategories();
+        $main_categories = $mainCategoryModel->getAllMainCategories()->get();
         $subCategoryModel = new SubCategory();
-        $sub_categories = $subCategoryModel->getAllSubCategories();
+        $sub_categories = $subCategoryModel->getAllSubCategories()->get();
 
         $filteredProducts = Product::query()
             ->leftJoin('t_main_category', 't_product.main_category_id', '=', 't_main_category.main_category_id')
             ->leftJoin('t_sub_category', 't_product.sub_category_id', '=', 't_sub_category.sub_category_id')
-            ->select('t_product.*')->where('t_product.product_qty', '!=' , 0)->orderBy('t_product.product_id', 'asc');
+            ->select('t_main_category.*','t_sub_category.*','t_product.*')
+            ->where('t_product.product_qty', '!=' , 0)
+            ->orderBy('t_product.product_id', 'asc');
 
         // Filter by main category ID
         if ($request->has('main_category_id') && $request->main_category_id) {

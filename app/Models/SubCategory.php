@@ -19,7 +19,7 @@ class SubCategory extends Model
 
     public function getAllSubCategories()
     {
-        return SubCategory::orderBy('sub_category_id', 'asc')->paginate(10);
+        return SubCategory::orderBy('sub_category_id', 'asc');
     }
 
     public function getInfoBySubCategoryId($sub_category_id)

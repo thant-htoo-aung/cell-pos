@@ -36,9 +36,9 @@ class ProductController extends Controller
     public function add(Request $request): View
     {
         $mainCategoryModel =  new MainCategory();
-        $main_categories = $mainCategoryModel->getAllMainCategories();
+        $main_categories = $mainCategoryModel->getAllMainCategories()->get();
         $subCategoryModel =  new SubCategory();
-        $sub_categories = $subCategoryModel->getAllSubCategories();
+        $sub_categories = $subCategoryModel->getAllSubCategories()->get();
         $rams = $this->getRams();
         $roms = $this->getRoms();
         return view('product.product_add', [
@@ -54,9 +54,9 @@ class ProductController extends Controller
         $user_id = $request->user()->id;
         $product = $this->getProductInfo($product_id);
         $mainCategoryModel =  new MainCategory();
-        $main_categories = $mainCategoryModel->getAllMainCategories();
+        $main_categories = $mainCategoryModel->getAllMainCategories()->get();
         $subCategoryModel =  new SubCategory();
-        $sub_categories = $subCategoryModel->getAllSubCategories();
+        $sub_categories = $subCategoryModel->getAllSubCategories()->get();
         $rams = $this->getRams();
         $roms = $this->getRoms();
         return view('product.product_edit', [

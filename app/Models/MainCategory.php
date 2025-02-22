@@ -19,7 +19,7 @@ class MainCategory extends Model
 
     public function getAllMainCategories()
     {
-        return MainCategory::orderBy('main_category_id', 'asc')->paginate(10);
+        return MainCategory::orderBy('main_category_id', 'asc');
     }
 
     public function getInfoByMainCategoryId($main_category_id)
