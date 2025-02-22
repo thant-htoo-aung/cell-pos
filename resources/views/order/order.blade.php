@@ -19,112 +19,82 @@
 
                 <!-- THB Products -->
                 @php
-                    $thbItems = $order->order_detail->where('currency_type', 0);
+                $thbItems = $order->order_detail->where('currency_type', 0);
                 @endphp
 
                 @if($thbItems->isNotEmpty())
-                    <h3 class="text-xl font-bold mt-4">THB Products</h3>
-                    @foreach($thbItems as $item)
-                        <div class="border-b-2 border-dashed">
-                            <div class="flex justify-between">
-                                <p class="font-bold">Name</p>
-                                <p class="text-right">{{ $item->product_name }}</p>
-                            </div>
-                            @if($item->product_type == 0)
-                            <div class="flex justify-between">
-                                <p class="font-bold">IMEI</p>
-                                <p>{{ $item->product_code }}</p>
-                            </div>
-                            <div class="flex justify-between">
-                                <p class="font-bold">Brand</p>
-                                <p>{{ $item->product_brand }}</p>
-                            </div>
-                            <div class="flex justify-between">
-                                <p class="font-bold">Model</p>
-                                <p>{{ $item->product_model }}</p>
-                            </div>
-                            <div class="flex justify-between">
-                                <p class="font-bold">Color</p>
-                                <p>{{ $item->product_color }}</p>
-                            </div>
-                            <div class="flex justify-between">
-                                <p class="font-bold">Ram</p>
-                                <p>{{ $item->product_ram }}</p>
-                            </div>
-                            <div class="flex justify-between">
-                                <p class="font-bold">Storage</p>
-                                <p>{{ $item->product_rom }}</p>
-                            </div>
-                            @endif
-                            <div class="flex justify-between">
-                                <p class="font-bold">Quantity</p>
-                                <p class="text-right">{{ $item->product_qty }}</p>
-                            </div>
-                            <div class="flex justify-between">
-                                <p class="font-bold">Price (THB)</p>
-                                <p class="text-right">{{ number_format($item->product_price, 2) }} THB</p>
-                            </div>
-                            <div class="flex justify-between">
-                                <p class="font-bold">Total Amount (THB)</p>
-                                <p class="text-right">{{ number_format($item->total, 2) }} THB</p>
-                            </div>
-                        </div>
-                    @endforeach
-                    <div class="flex justify-between">
-                        <p class="font-bold">Net Total Amount (THB)</p>
-                        <p class="font-bold text-right">{{ number_format($order->total_thb_amount, 2) }} THB</p>
-                    </div>
+                <h3 class="text-xl font-bold mt-4">THB Products</h3>
+                <table class="w-full border-collapse border border-gray-300 mt-2">
+                    <thead>
+                        <tr class="bg-gray-200">
+                            <th class="border border-gray-300 px-4 py-2 text-left">Product</th>
+                            <th class="border border-gray-300 px-4 py-2 text-center">Quantity</th>
+                            <th class="border border-gray-300 px-4 py-2 text-right">Price (THB)</th>
+                            <th class="border border-gray-300 px-4 py-2 text-right">Total Amount (THB)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($thbItems as $item)
+                        <tr>
+                            <td class="border border-gray-300 px-4 py-2">
+                                <p><strong>Name:</strong> {{ $item->product_name }}</p>
+                                @if($item->product_type == 0)
+                                <p><strong>IMEI:</strong> {{ $item->product_code }}</p>
+                                <p><strong>Brand:</strong> {{ $item->product_brand }}</p>
+                                <p><strong>Model:</strong> {{ $item->product_model }}</p>
+                                <p><strong>Color:</strong> {{ $item->product_color }}</p>
+                                <p><strong>Ram:</strong> {{ $item->product_ram }}</p>
+                                <p><strong>Storage:</strong> {{ $item->product_rom }}</p>
+                                @endif
+                            </td>
+                            <td class="border border-gray-300 px-4 py-2 text-center">{{ $item->product_qty }}</td>
+                            <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item->product_price, 2) }} THB</td>
+                            <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item->total, 2) }} THB</td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+                <p class="mt-2 flex justify-end"><strong>Net THB Amount:</strong> {{ number_format($order->total_thb_amount, 2) }} THB</p>
                 @endif
 
                 <!-- MMK Products -->
                 @php
-                    $mmkItems = $order->order_detail->where('currency_type', 1);
+                $mmkItems = $order->order_detail->where('currency_type', 1);
                 @endphp
 
                 @if($mmkItems->isNotEmpty())
-                    <h3 class="text-xl font-bold mt-6">MMK Products</h3>
-                    @foreach($mmkItems as $item)
-                        <div class="border-b-2 border-dashed">
-                            <div class="flex justify-between">
-                                <p class="font-bold">Name</p>
-                                <p class="text-right">{{ $item->product_name }}</p>
-                            </div>
-                            @if($item->product_type == 0)
-                            <div class="flex justify-between">
-                                <p class="font-bold">Brand</p>
-                                <p>{{ $item->product_brand }}</p>
-                            </div>
-                            <div class="flex justify-between">
-                                <p class="font-bold">Model</p>
-                                <p>{{ $item->product_model }}</p>
-                            </div>
-                            <div class="flex justify-between">
-                                <p class="font-bold">Ram</p>
-                                <p>{{ $item->product_ram }}</p>
-                            </div>
-                            <div class="flex justify-between">
-                                <p class="font-bold">Storage</p>
-                                <p>{{ $item->product_rom }}</p>
-                            </div>
-                            @endif
-                            <div class="flex justify-between">
-                                <p class="font-bold">Quantity</p>
-                                <p class="text-right">{{ $item->product_qty }}</p>
-                            </div>
-                            <div class="flex justify-between">
-                                <p class="font-bold">Price (MMK)</p>
-                                <p class="text-right">{{ number_format($item->product_price, 2) }} MMK</p>
-                            </div>
-                            <div class="flex justify-between">
-                                <p class="font-bold">Total Amount (MMK)</p>
-                                <p class="text-right">{{ number_format($item->total, 2) }} MMK</p>
-                            </div>
-                        </div>
-                    @endforeach
-                    <div class="flex justify-between">
-                        <p class="font-bold">Net Total Amount (MMK)</p>
-                        <p class="font-bold text-right">{{ number_format($order->total_mmk_amount, 2) }} MMK</p>
-                    </div>
+                <h3 class="text-xl font-bold mt-6">MMK Products</h3>
+                <table class="w-full border-collapse border border-gray-300 mt-2">
+                    <thead>
+                        <tr class="bg-gray-200">
+                            <th class="border border-gray-300 px-4 py-2 text-left">Product</th>
+                            <th class="border border-gray-300 px-4 py-2 text-center">Quantity</th>
+                            <th class="border border-gray-300 px-4 py-2 text-right">Price (MMK)</th>
+                            <th class="border border-gray-300 px-4 py-2 text-right">Total Amount (MMK)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($mmkItems as $item)
+                        <tr>
+                            <td class="border border-gray-300 px-4 py-2">
+                                <p><strong>Name:</strong> {{ $item->product_name }}</p>
+                                @if($item->product_type == 0)
+                                <p><strong>IMEI:</strong> {{ $item->product_code }}</p>
+                                <p><strong>Brand:</strong> {{ $item->product_brand }}</p>
+                                <p><strong>Model:</strong> {{ $item->product_model }}</p>
+                                <p><strong>Color:</strong> {{ $item->product_color }}</p>
+                                <p><strong>Ram:</strong> {{ $item->product_ram }}</p>
+                                <p><strong>Storage:</strong> {{ $item->product_rom }}</p>
+                                @endif
+                            </td>
+                            <td class="border border-gray-300 px-4 py-2 text-center">{{ $item->product_qty }}</td>
+                            <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item->product_price, 2) }} MMK</td>
+                            <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item->total, 2) }} THB</td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+                <p class="mt-2 flex justify-end"><strong>Net MMK Amount:</strong> {{ number_format($order->total_thb_amount, 2) }} MMK</p>
                 @endif
 
                 <!-- Print Button -->
