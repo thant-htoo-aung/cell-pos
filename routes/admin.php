@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\ConfigController;
 use App\Http\Controllers\CurrencyRateController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MainCategoryController;
@@ -57,8 +58,8 @@ Route::middleware('auth')->group(function () {
             Route::get('/top-selling', [ReportController::class, 'topSellingReport'])->name('report.top_selling');
         });
 
-        Route::prefix('system')->group(function () {
-            Route::get('/', [SystemController::class, 'index'])->name('system');
+        Route::prefix('config')->group(function () {
+            Route::get('/', [ConfigController::class, 'index'])->name('config');
         });
 
         Route::prefix('order')->group(function () {
