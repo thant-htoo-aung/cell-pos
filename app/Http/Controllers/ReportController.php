@@ -28,26 +28,11 @@ class ReportController extends Controller
 
         // Get current date, month, and year
         $currentDate = Carbon::now();
-        $currentYear = $currentDate->year;
-        $currentMonth = $currentDate->month;
 
-        // Set filters based on user input or defaults
-        $date = $request->input('date', $currentDate->toDateString());
-        $month = $request->input('month', $currentDate->format('Y-m'));
-        $year = $request->input('year', $currentYear);
-
-        if ($date) {
-            $query->whereDate('created_at', $date);
-        }
-
-        if ($month) {
-            [$yearFromMonth, $monthFromMonth] = explode('-', $month);
-            $query->whereMonth('created_at', $monthFromMonth)->whereYear('created_at', $yearFromMonth);
-        }
-
-        if ($year) {
-            $query->whereYear('created_at', $year);
-        }
+        $start_date = $request->input('start_date', $currentDate->toDateString());
+        $end_date = $request->input('end_date', $currentDate->toDateString());
+    
+        $query->whereBetween('created_at', [$start_date, $end_date]);
 
         $orders = $query->get();
         $reportData = [];
@@ -94,6 +79,53 @@ class ReportController extends Controller
 
         return view('report.profit_report', [
             'reportData' => $paginatedData,
+        ]);
+    }
+
+    public function topSellingReport(Request $request): View
+    {
+        // Fetch all orders with filters
+        $query = Order::query();
+
+        // Get current date, month, and year
+        $currentDate = Carbon::now();
+
+        $start_date = $request->input('start_date', $currentDate->toDateString());
+        $end_date = $request->input('end_date', $currentDate->toDateString());
+    
+        $query->whereBetween('created_at', [$start_date, $end_date]);
+
+        $orders = $query->get();
+        $reportData = [];
+    
+        foreach ($orders as $order) {
+            foreach ($order->orderDetail() as $item) {
+                $productId = $item->product_id;
+                $productName = $item->product_name ?? 'Unknown Product';
+                $productQuantity = $item->product_qty;
+    
+                if (!isset($reportData[$productId])) {
+                    $reportData[$productId] = [
+                        'product_id' => $productId,
+                        'product_name' => $productName,
+                        'total_quantity' => 0,
+                    ];
+                }
+    
+                $reportData[$productId]['total_quantity'] += $productQuantity;
+            }
+        }
+    
+        // Sort products by total quantity (highest to lowest)
+        usort($reportData, function ($a, $b) {
+            return $b['total_quantity'] <=> $a['total_quantity'];
+        });
+    
+        // Get top 10 selling products based on quantity
+        $topSellingProducts = array_slice($reportData, 0, 10);
+    
+        return view('report.top_selling_report', [
+            'topSellingProducts' => $topSellingProducts,
         ]);
     }
 

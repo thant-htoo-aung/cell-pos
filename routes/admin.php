@@ -54,6 +54,7 @@ Route::middleware('auth')->group(function () {
             Route::get('/', [ReportController::class, 'index'])->name('report');
             Route::get('/profit', [ReportController::class, 'profitReport'])->name('report.profit');
             Route::get('/inventory', [ReportController::class, 'inventoryReport'])->name('report.inventory');
+            Route::get('/top-selling', [ReportController::class, 'topSellingReport'])->name('report.top_selling');
         });
 
         Route::prefix('system')->group(function () {

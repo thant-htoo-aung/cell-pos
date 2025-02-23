@@ -22,6 +22,14 @@
                     </div>
                 </div>
             </a>
+
+            <a href="{{ route('report.top_selling') }}">
+                <div class="mt-2 bg-white overflow-hidden shadow-sm sm:rounded-lg ring-1 ring-white/[0.05] transition duration-300 hover:ring-black/20">
+                    <div class="p-6">
+                        {{ __('Top Selling Report') }}
+                    </div>
+                </div>
+            </a>
         </div>
     </div>
 </x-app-layout>

@@ -9,30 +9,18 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <form method="GET" action="{{ route('report.profit') }}">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <!-- Date Picker -->
+                    <!-- Start Picker -->
                     <div>
-                        <label for="date" class="block font-medium text-gray-700">Select Date</label>
-                        <input type="date" id="date" name="date" class="w-full mt-1 p-2 border rounded-md"
-                               value="{{ request('date') ?? now()->toDateString() }}">
+                        <label for="start_date" class="block font-medium text-gray-700">Select Start Date</label>
+                        <input type="date" id="start_date" name="start_date" class="w-full mt-1 p-2 border rounded-md"
+                               value="{{ request('start_date') ?? now()->toDateString() }}">
                     </div>
 
-                    <!-- Month Picker -->
+                    <!-- End Picker -->
                     <div>
-                        <label for="month" class="block font-medium text-gray-700">Select Month</label>
-                        <input type="month" id="month" name="month" class="w-full mt-1 p-2 border rounded-md"
-                               value="{{ request('month') ?? now()->format('Y-m') }}">
-                    </div>
-
-                    <!-- Year Picker -->
-                    <div>
-                        <label for="year" class="block font-medium text-gray-700">Select Year</label>
-                        <select id="year" name="year" class="w-full mt-1 p-2 border rounded-md">
-                            @foreach (range(now()->year - 1, now()->year + 10) as $year)
-                                <option value="{{ $year }}" {{ (request('year') == $year) ? 'selected' : (now()->year == $year ? 'selected' : '') }}>
-                                    {{ $year }}
-                                </option>
-                            @endforeach
-                        </select>
+                        <label for="end_date" class="block font-medium text-gray-700">Select End Date</label>
+                        <input type="date" id="end_date" name="end_date" class="w-full mt-1 p-2 border rounded-md"
+                               value="{{ request('end_date') ?? now()->toDateString() }}">
                     </div>
                 </div>
 

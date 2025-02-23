@@ -13,3 +13,6 @@
 @if(Route::currentRouteName() == 'report.inventory')
 <x-redirect-button class="mt-2" :route="route('report')">{{ __('Back') }}</x-redirect-button>
 @endif
+@if(Route::currentRouteName() == 'report.top_selling')
+<x-redirect-button class="mt-2" :route="route('report')">{{ __('Back') }}</x-redirect-button>
+@endif
