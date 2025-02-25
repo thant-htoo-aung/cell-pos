@@ -66,7 +66,7 @@ class CartController extends Controller
                 'model' => $product->product_model,
                 'color' => $product->product_color,
                 'ram' => $product->product_ram,
-                'romm' => $product->product_rom,
+                'rom' => $product->product_rom,
                 'currency_type' => $product->currency_type,
             ];
 

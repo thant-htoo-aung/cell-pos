@@ -37,14 +37,15 @@
                         @foreach($thbItems as $item)
                         <tr>
                             <td class="border border-gray-300 px-4 py-2">
-                                <p><strong>Name:</strong> {{ $item->product_name }}</p>
                                 @if($item->product_type == 0)
-                                <p><strong>IMEI:</strong> {{ $item->product_code }}</p>
-                                <p><strong>Brand:</strong> {{ $item->product_brand }}</p>
-                                <p><strong>Model:</strong> {{ $item->product_model }}</p>
-                                <p><strong>Color:</strong> {{ $item->product_color }}</p>
-                                <p><strong>Ram:</strong> {{ $item->product_ram }}</p>
-                                <p><strong>Storage:</strong> {{ $item->product_rom }}</p>
+                                {{ $item->product_brand }}, 
+                                {{ $item->product_model }}, 
+                                {{ $item->product_color }}, 
+                                {{ $item->product_ram }}, 
+                                {{ $item->product_rom }}<br>
+                                {{ $item->product_code }}
+                                @else
+                                {{ $item->product_name }}
                                 @endif
                             </td>
                             <td class="border border-gray-300 px-4 py-2 text-center">{{ $item->product_qty }}</td>

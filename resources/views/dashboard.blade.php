@@ -173,15 +173,16 @@
                                         <template x-for="(item, id) in cart" :key="id">
                                             <tr>
                                                 <td class="border px-4 py-2">
-                                                    <p>Name: <span x-text="item.name"></span></p>
-                                                    <div x-show="item.type == 0">
-                                                        <p>IMEI: <span x-text="item.code"></span></p>
-                                                        <p>Brand: <span x-text="item.brand"></span></p>
-                                                        <p>Model: <span x-text="item.model"></span></p>
-                                                        <p>color: <span x-text="item.color"></span></p>
-                                                        <p>ram: <span x-text="item.ram"></span></p>
-                                                        <p>rom: <span x-text="item.rom"></span></p>
-                                                    </div>
+                                                    <p x-show="item.type != 0"><span x-text="item.name"></span></p>
+                                                    <p x-show="item.type == 0">
+                                                        <span x-text="item.brand"></span>,
+                                                        <span x-text="item.model"></span>,
+                                                        <span x-text="item.color"></span>,
+                                                        <span x-text="item.ram"></span>,
+                                                        <span x-text="item.rom"></span>
+                                                        <br>
+                                                        <span x-text="item.code"></span>
+                                                    </p>
                                                 </td>
                                                 <td class="border px-4 py-2" x-text="item.qty"></td>
                                                 <td class="border px-4 py-2">
