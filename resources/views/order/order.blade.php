@@ -94,7 +94,7 @@
                         @endforeach
                     </tbody>
                 </table>
-                <p class="mt-2 flex justify-end"><strong>Net MMK Amount:</strong> {{ number_format($order->total_thb_amount, 2) }} MMK</p>
+                <p class="mt-2 flex justify-end"><strong>Net MMK Amount:</strong> {{ number_format($order->total_mmk_amount, 2) }} MMK</p>
                 @endif
 
                 <!-- Print Button -->
