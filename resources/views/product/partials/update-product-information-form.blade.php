@@ -112,11 +112,8 @@
 
         <div id="product_qty_div">
             <x-input-label for="product_qty" :value="__('Quantity')" />
-            <x-select-input id="product_qty" name="product_qty">
-                @for ($i = 1; $i <= 9; $i++)
-                <option value="{{ $i }}" {{ $product->product_qty  == $i ? 'selected' : '' }}>{{ $i }}</option>
-                @endfor
-            </x-select-input>
+            <x-text-input id="product_qty" name="product_qty" type="number" class="mt-1 block w-full" :value="old('product_qty', $product->product_qty)"  required autofocus autocomplete="product_qty" placeholder="Enter quality" />
+            <x-input-error class="mt-2" :messages="$errors->get('product_qty')" />
         </div>
 
         <div class="flex items-center gap-4">

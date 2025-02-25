@@ -200,8 +200,8 @@
                                     <p x-show="totalMMK > 0" class="font-bold text-blue-500">Total: <span x-text="totalMMK"></span> MMK</p>
                                     <p x-show="discountTHB > 0" class="text-red-500">Discount: <span x-text="applyDiscountTHB ? discountTHB : 0"></span> THB</p>
                                     <p x-show="discountMMK > 0" class="text-red-500">Discount: <span x-text="applyDiscountMMK ? discountMMK : 0"></span> MMK</p>
-                                    <p x-show="finalTotalTHB > 0" class="font-bold">Final Total: <span x-text="finalTotalTHB"></span> THB</p>
-                                    <p x-show="finalTotalMMK > 0" class="font-bold">Final Total: <span x-text="finalTotalMMK"></span> MMK</p>
+                                    <p x-show="finalTotalTHB > 0" class="font-bold">Final Amount: <span x-text="finalTotalTHB"></span> THB</p>
+                                    <p x-show="finalTotalMMK > 0" class="font-bold">Final Amount: <span x-text="finalTotalMMK"></span> MMK</p>
                                 </div>
 
                                 <div class="mt-4 flex justify-end">

@@ -55,8 +55,8 @@
                         @endforeach
                     </tbody>
                 </table>
-                <p class="mt-2 flex justify-end text-red-500"><strong>Discount THB Amount:</strong> {{ number_format($order->discount_thb_amount, 2) }} THB</p>
-                <p class="mt-2 flex justify-end"><strong>Net THB Amount:</strong> {{ number_format($order->total_thb_amount, 2) }} THB</p>
+                <p class="mt-2 flex justify-end text-red-500"><strong>Discount Amount (THB):</strong> {{ number_format($order->discount_thb_amount, 2) }} THB</p>
+                <p class="mt-2 flex justify-end"><strong>Net Amount (THB):</strong> {{ number_format($order->total_thb_amount, 2) }} THB</p>
                 @endif
 
                 <!-- MMK Products -->
@@ -96,8 +96,8 @@
                         @endforeach
                     </tbody>
                 </table>
-                <p class="mt-2 flex justify-end text-red-500"><strong>Discount MMK Amount:</strong> {{ number_format($order->discount_mmk_amount, 2) }} MMK</p>
-                <p class="mt-2 flex justify-end"><strong>Net MMK Amount:</strong> {{ number_format($order->total_mmk_amount, 2) }} MMK</p>
+                <p class="mt-2 flex justify-end text-red-500"><strong>Discount Amount (MMK):</strong> {{ number_format($order->discount_mmk_amount, 2) }} MMK</p>
+                <p class="mt-2 flex justify-end"><strong>Net Amount (MMK):</strong> {{ number_format($order->total_mmk_amount, 2) }} MMK</p>
                 @endif
 
                 <!-- Print Button -->
