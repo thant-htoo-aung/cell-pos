@@ -121,6 +121,12 @@
                     </template>
                     <p x-show="Object.keys(cart).length === 0" class="text-gray-500 text-center">Cart is empty.</p>
 
+                    <template x-if="errorMessage">
+                        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+                            <span class="block sm:inline" x-text="errorMessage"></span>
+                        </div>
+                    </template>
+
                     <!-- Total Amount Preview -->
                     <template x-if="Object.keys(cart).length > 0">
                         <div class="mt-4">
@@ -134,7 +140,8 @@
                                     Apply THB Discount
                                 </label>
                                 <input type="number" x-show="applyDiscountTHB" x-model="discountTHB"
-                                    class="border p-2 mt-1 w-full" placeholder="Enter discount in THB">
+                                    class="border p-2 mt-1 w-full" placeholder="Enter discount in THB"
+                                    @input="validateDiscount">
                             </div>
 
                             <div x-show="totalMMK > 0" class="mt-2">
@@ -143,7 +150,8 @@
                                     Apply MMK Discount
                                 </label>
                                 <input type="number" x-show="applyDiscountMMK" x-model="discountMMK"
-                                    class="border p-2 mt-1 w-full" placeholder="Enter discount in MMK">
+                                    class="border p-2 mt-1 w-full" placeholder="Enter discount in MMK"
+                                    @input="validateDiscount">
                             </div>
                         </div>
                     </template>
@@ -205,7 +213,11 @@
 
                     <!-- Open Preview Modal -->
                     <template x-if="Object.keys(cart).length > 0">
-                        <button @click="showOrderPreview = true" class="w-full mt-4 px-4 py-2 bg-blue-500 text-white rounded">
+                        <button 
+                            @click="showOrderPreview = true" 
+                            :disabled="isPreviewButtonDisabled" 
+                            class="w-full mt-4 px-4 py-2 bg-blue-500 text-white rounded"
+                            :class="isPreviewButtonDisabled ? 'opacity-50 cursor-not-allowed' : ''">
                             Preview Order
                         </button>
                     </template>
@@ -228,6 +240,7 @@
             applyDiscountTHB: false,
             applyDiscountMMK: false,
             showOrderPreview: false,
+            errorMessage: '',
 
             get finalTotalTHB() {
                 return this.totalTHB - (this.applyDiscountTHB ? this.discountTHB : 0);
@@ -235,6 +248,29 @@
 
             get finalTotalMMK() {
                 return this.totalMMK - (this.applyDiscountMMK ? this.discountMMK : 0);
+            },
+
+            get isPreviewButtonDisabled() {
+                return (
+                    (this.applyDiscountTHB && this.discountTHB > this.totalTHB) ||
+                    (this.applyDiscountMMK && this.discountMMK > this.totalMMK)
+                );
+            },
+
+            validateDiscount() {
+                this.errorMessage = ''; // Clear any previous error message
+
+                if (this.applyDiscountTHB && this.discountTHB > this.totalTHB) {
+                    this.errorMessage = 'Discount amount cannot be greater than the total amount in THB.';
+                    return false;
+                }
+
+                if (this.applyDiscountMMK && this.discountMMK > this.totalMMK) {
+                    this.errorMessage = 'Discount amount cannot be greater than the total amount in MMK.';
+                    return false;
+                }
+
+                return true;
             },
 
             addToCart(productId, productName, stock) {
@@ -292,6 +328,11 @@
 
             submitOrder() {
                 if (Object.keys(this.cart).length === 0) return;
+
+                // Validate discount before submitting
+                if (!this.validateDiscount()) {
+                    return; // Stop if validation fails
+                }
 
                 fetch(orderCreateUrl, {
                         method: 'post',
