@@ -20,7 +20,7 @@
                         </thead>
                         <tbody>
                             @foreach ($products as $product)
-                            <tr>
+                            <tr class="hover:bg-gray-100 cursor-pointer">
                                 <td class="border border-gray-300 p-2">{{ $product->product_name }}</td>
                                 <td class="border border-gray-300 p-2">{{ $product->product_qty }}</td>
                             </tr>

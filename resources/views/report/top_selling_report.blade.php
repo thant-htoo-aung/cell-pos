@@ -41,7 +41,7 @@
                         </thead>
                         <tbody>
                             @foreach ($topSellingProducts as $index => $product)
-                            <tr>
+                            <tr class="hover:bg-gray-100 cursor-pointer">
                                 <td class="border border-gray-300 p-2">{{ $index + 1 }}</td>
                                 <td class="border border-gray-300 p-2">{{ $product['product_name'] }}</td>
                                 <td class="border border-gray-300 p-2">{{ $product['total_quantity'] }}</td>

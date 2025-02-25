@@ -45,7 +45,7 @@
                             </thead>
                             <tbody>
                                 @foreach ($reportData as $report)
-                                    <tr>
+                                    <tr class="hover:bg-gray-100 cursor-pointer">
                                         <td class="border border-gray-300 p-2">{{ $report['product_name'] }}</td>
                                         <td class="border border-gray-300 p-2">{{ $report['product_qty'] }}</td>
                                         <td class="border border-gray-300 p-2">{{ $report['total_cost'] }}</td>

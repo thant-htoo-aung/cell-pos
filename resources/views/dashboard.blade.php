@@ -69,7 +69,7 @@
                             </thead>
                             <tbody>
                                 @foreach($filteredProducts as $product)
-                                <tr class="border-b border-gray-200">
+                                <tr class="border-b border-gray-200 hover:bg-gray-100 cursor-pointer">
                                     <td class="px-6 py-4">{{ $product->product_name }}</td>
                                     <td class="px-6 py-4">{{ $product->product_code }}</td>
                                     <td class="px-6 py-4">{{ $product->product_qty }}</td>
