@@ -122,15 +122,91 @@
                     <p x-show="Object.keys(cart).length === 0" class="text-gray-500 text-center">Cart is empty.</p>
 
                     <!-- Total Amount Preview -->
-                    <div x-show="Object.keys(cart).length !== 0" class="mt-4">
-                        <p>Total THB: <span x-text="totalTHB"></span></p>
-                        <p >Total MMK: <span x-text="totalMMK"></span></p>
-                    </div>
-
-                    <!-- Order Confirm Button -->
                     <template x-if="Object.keys(cart).length > 0">
-                        <button @click="submitOrder()" class="w-full mt-4 px-4 py-2 bg-green-500 text-white rounded">
-                            Confirm Order
+                        <div class="mt-4">
+                            <p x-show="totalTHB > 0">Total THB: <span x-text="totalTHB"></span></p>
+                            <p x-show="totalMMK > 0">Total MMK: <span x-text="totalMMK"></span></p>
+
+                            <!-- Discount Checkboxes -->
+                            <div x-show="totalTHB > 0" class="mt-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" x-model="applyDiscountTHB" class="mr-2">
+                                    Apply THB Discount
+                                </label>
+                                <input type="number" x-show="applyDiscountTHB" x-model="discountTHB"
+                                    class="border p-2 mt-1 w-full" placeholder="Enter discount in THB">
+                            </div>
+
+                            <div x-show="totalMMK > 0" class="mt-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" x-model="applyDiscountMMK" class="mr-2">
+                                    Apply MMK Discount
+                                </label>
+                                <input type="number" x-show="applyDiscountMMK" x-model="discountMMK"
+                                    class="border p-2 mt-1 w-full" placeholder="Enter discount in MMK">
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Order Preview Modal -->
+                    <template x-if="Object.keys(cart).length > 0">
+                        <div x-show="showOrderPreview" class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center">
+                            <div class="bg-white p-6 rounded shadow-lg w-5/6">
+                                <h2 class="text-xl font-bold mb-4">Order Preview</h2>
+                                <table class="w-full text-left">
+                                    <thead>
+                                        <tr>
+                                            <th class="border px-4 py-2">Product</th>
+                                            <th class="border px-4 py-2">Qty</th>
+                                            <th class="border px-4 py-2">Price</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template x-for="(item, id) in cart" :key="id">
+                                            <tr>
+                                                <td class="border px-4 py-2">
+                                                    <p>Name: <span x-text="item.name"></span></p>
+                                                    <div x-show="item.type == 0">
+                                                        <p>IMEI: <span x-text="item.code"></span></p>
+                                                        <p>Brand: <span x-text="item.brand"></span></p>
+                                                        <p>Model: <span x-text="item.model"></span></p>
+                                                        <p>color: <span x-text="item.color"></span></p>
+                                                        <p>ram: <span x-text="item.ram"></span></p>
+                                                        <p>rom: <span x-text="item.rom"></span></p>
+                                                    </div>
+                                                </td>
+                                                <td class="border px-4 py-2" x-text="item.qty"></td>
+                                                <td class="border px-4 py-2">
+                                                    <span x-text="item.price * item.qty"></span>
+                                                    <span x-text="item.currency_type == 0 ? 'THB' : 'MMK'"></span>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+
+                                <!-- Total and Discounts -->
+                                <div class="mt-4">
+                                    <p x-show="totalTHB > 0" class="font-bold text-blue-500">Total: <span x-text="totalTHB"></span> THB</p>
+                                    <p x-show="totalMMK > 0" class="font-bold text-blue-500">Total: <span x-text="totalMMK"></span> MMK</p>
+                                    <p x-show="discountTHB > 0" class="text-red-500">Discount: <span x-text="applyDiscountTHB ? discountTHB : 0"></span> THB</p>
+                                    <p x-show="discountMMK > 0" class="text-red-500">Discount: <span x-text="applyDiscountMMK ? discountMMK : 0"></span> MMK</p>
+                                    <p x-show="finalTotalTHB > 0" class="font-bold">Final Total: <span x-text="finalTotalTHB"></span> THB</p>
+                                    <p x-show="finalTotalMMK > 0" class="font-bold">Final Total: <span x-text="finalTotalMMK"></span> MMK</p>
+                                </div>
+
+                                <div class="mt-4 flex justify-end">
+                                    <button @click="showOrderPreview = false" class="px-4 py-2 bg-gray-500 text-white rounded mr-2">Cancel</button>
+                                    <button @click="submitOrder()" class="px-4 py-2 bg-green-500 text-white rounded">Confirm Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Open Preview Modal -->
+                    <template x-if="Object.keys(cart).length > 0">
+                        <button @click="showOrderPreview = true" class="w-full mt-4 px-4 py-2 bg-blue-500 text-white rounded">
+                            Preview Order
                         </button>
                     </template>
                 </div>
@@ -145,6 +221,21 @@
     function cartHandler() {
         return {
             cart: {},
+            totalTHB: 0,
+            totalMMK: 0,
+            discountTHB: 0,
+            discountMMK: 0,
+            applyDiscountTHB: false,
+            applyDiscountMMK: false,
+            showOrderPreview: false,
+
+            get finalTotalTHB() {
+                return this.totalTHB - (this.applyDiscountTHB ? this.discountTHB : 0);
+            },
+
+            get finalTotalMMK() {
+                return this.totalMMK - (this.applyDiscountMMK ? this.discountMMK : 0);
+            },
 
             addToCart(productId, productName, stock) {
                 fetch("{{ route('cart.add') }}", {
@@ -209,7 +300,9 @@
                             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
                         },
                         body: JSON.stringify({
-                            cart: this.cart
+                            cart: this.cart,
+                            discount_thb_amount: this.applyDiscountTHB ? this.discountTHB : 0,
+                            discount_mmk_amount: this.applyDiscountMMK ? this.discountMMK : 0,
                         })
                     })
                     .then(response => response.json())

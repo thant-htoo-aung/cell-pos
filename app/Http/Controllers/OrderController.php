@@ -18,6 +18,9 @@ class OrderController extends Controller
     public function create(Request $request)
     {
         $cart = $request->input('cart');
+        $discount_thb_amount = $request->input('discount_thb_amount');
+        $discount_mmk_amount = $request->input('discount_mmk_amount');
+
         $orderModel = new Order();
         $productModel = new Product();
         $cartModel = new Cart();
@@ -78,8 +81,10 @@ class OrderController extends Controller
             }
 
             $arr_data['user_id'] = Auth::id();
-            $arr_data['total_thb_amount'] = $total_thb_amount;
-            $arr_data['total_mmk_amount'] = $total_mmk_amount;
+            $arr_data['discount_thb_amount'] = $discount_thb_amount;
+            $arr_data['discount_mmk_amount'] = $discount_mmk_amount;
+            $arr_data['total_thb_amount'] = $total_thb_amount - $discount_thb_amount;
+            $arr_data['total_mmk_amount'] = $total_mmk_amount - $discount_mmk_amount;
             $order = $orderModel->createOrder($arr_data);
 
             // Save order details

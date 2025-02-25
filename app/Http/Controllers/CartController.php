@@ -54,14 +54,24 @@ class CartController extends Controller
         $totalTHB = 0;
     
         foreach ($cartItems as $item) {
+            $product = $productModel->getInfoByProductId($item->product_id);
             $cart[$item->product_id] = [
                 'name' => $item->product_name,
                 'qty' => $item->quantity,
                 'stock' => $item->stock,
+                'price' => $product->product_price,
+                'type' => $product->product_type,
+                'code' => $product->product_code,
+                'brand' => $product->product_brand,
+                'model' => $product->product_model,
+                'color' => $product->product_color,
+                'ram' => $product->product_ram,
+                'romm' => $product->product_rom,
+                'currency_type' => $product->currency_type,
             ];
 
-            $currency_type = $productModel->getInfoByProductId($item->product_id)->currency_type;
-            $product_price = $productModel->getInfoByProductId($item->product_id)->product_price;
+            $currency_type = $product->currency_type;
+            $product_price = $product->product_price;
             if($currency_type == 0){
                 $totalTHB += $item->quantity * $product_price;
             }else{

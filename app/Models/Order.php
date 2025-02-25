@@ -17,6 +17,8 @@ class Order extends Model
         'user_id',
         'order_id',
         'order_code',
+        'discount_thb_amount',
+        'discount_mmk_amount',
         'total_thb_amount',
         'total_mmk_amount',
     ];
@@ -38,6 +40,8 @@ class Order extends Model
                 'user_id' => $arr_data['user_id'],
                 'order_id' => $this->getNextOrderId(),
                 'order_code' => 'ORD-' . strtoupper(Str::random(8)),
+                'discount_thb_amount' => $arr_data['discount_thb_amount'] ?? null,
+                'discount_mmk_amount' => $arr_data['discount_mmk_amount'] ?? null,
                 'total_thb_amount' => $arr_data['total_thb_amount'] ?? null,
                 'total_mmk_amount' => $arr_data['total_mmk_amount'] ?? null,
                 'created_at' => Carbon::now(),

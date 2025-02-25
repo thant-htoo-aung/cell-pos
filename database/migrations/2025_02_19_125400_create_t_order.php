@@ -15,6 +15,8 @@ return new class extends Migration
             $table->integer('user_id');
             $table->integer('order_id');
             $table->string('order_code')->unique();
+            $table->decimal('discount_thb_amount', 20, 2)->nullable();
+            $table->decimal('discount_mmk_amount', 20, 2)->nullable();
             $table->decimal('total_thb_amount', 20, 2)->nullable();
             $table->decimal('total_mmk_amount', 20, 2)->nullable();
             $table->timestamps();
