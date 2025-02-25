@@ -77,9 +77,9 @@
                                         <button
                                             class="px-3 py-2 bg-blue-500 text-white rounded"
                                             @click="addToCart({{ $product->product_id }}, '{{ $product->product_name }}', {{ $product->product_qty }})"
-                                            :disabled="cart[{{ $product->product_id }}]?.qty >= {{ $product->product_qty }}"
-                                            :class="cart[{{ $product->product_id }}]?.qty >= {{ $product->product_qty }} ? 'opacity-50 cursor-not-allowed' : ''">
-                                            +
+                                            :disabled="cart[{{ $product->product_id }}]?.qty >= 1"
+                                            :class="cart[{{ $product->product_id }}]?.qty >= 1 ? 'opacity-50 cursor-not-allowed' : ''">
+                                            Add
                                         </button>
                                     </td>
                                 </tr>
@@ -109,6 +109,10 @@
                                         <td class="px-6 py-4" x-text="item.qty"></td>
                                         <td class="px-6 py-4">
                                             <button class="px-3 py-2 bg-red-500 text-white rounded" @click="removeFromCart(id)">-</button>
+                                            <button class="px-3 py-2 bg-blue-500 text-white rounded ml-2"
+                                                @click="addToCart(id, item.name, item.stock)"
+                                                :disabled="item.qty >= item.stock"
+                                                :class="item.qty >= item.stock ? 'opacity-50 cursor-not-allowed' : ''">+</button>
                                         </td>
                                     </tr>
                                 </template>
