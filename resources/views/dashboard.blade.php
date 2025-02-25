@@ -121,6 +121,12 @@
                     </template>
                     <p x-show="Object.keys(cart).length === 0" class="text-gray-500 text-center">Cart is empty.</p>
 
+                    <!-- Total Amount Preview -->
+                    <div x-show="Object.keys(cart).length !== 0" class="mt-4">
+                        <p>Total THB: <span x-text="totalTHB"></span></p>
+                        <p >Total MMK: <span x-text="totalMMK"></span></p>
+                    </div>
+
                     <!-- Order Confirm Button -->
                     <template x-if="Object.keys(cart).length > 0">
                         <button @click="submitOrder()" class="w-full mt-4 px-4 py-2 bg-green-500 text-white rounded">
@@ -187,6 +193,8 @@
                     .then(response => response.json())
                     .then(data => {
                         this.cart = data.cart;
+                        this.totalMMK = data.total_mmk;
+                        this.totalTHB = data.total_thb;
                     })
                     .catch(error => console.error(error));
             },

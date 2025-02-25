@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cart;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -47,7 +48,10 @@ class CartController extends Controller
     {
         $cartModel = new Cart();
         $cartItems = $cartModel->getCartInfoByuserId(Auth::id());
+        $productModel = new Product();
         $cart = [];
+        $totalMMK = 0;
+        $totalTHB = 0;
     
         foreach ($cartItems as $item) {
             $cart[$item->product_id] = [
@@ -55,8 +59,20 @@ class CartController extends Controller
                 'qty' => $item->quantity,
                 'stock' => $item->stock,
             ];
-        }
 
-        return response()->json(['cart' => $cart]);
+            $currency_type = $productModel->getInfoByProductId($item->product_id)->currency_type;
+            $product_price = $productModel->getInfoByProductId($item->product_id)->product_price;
+            if($currency_type == 0){
+                $totalTHB += $item->quantity * $product_price;
+            }else{
+                $totalMMK += $item->quantity * $product_price;
+            }
+        }
+    
+        return response()->json([
+            'cart' => $cart,
+            'total_mmk' => $totalMMK,
+            'total_thb' => $totalTHB
+        ]);
     }
 }
