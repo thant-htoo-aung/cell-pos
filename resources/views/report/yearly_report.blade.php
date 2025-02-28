@@ -8,11 +8,11 @@
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <!-- Year Selection Form -->
-            <form method="GET" action="{{ route('report.yearly') }}" class="mb-6">
+            <form method="GET" action="{{ route('report.yearly') }}" class="mb-6" id="searchForm">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                         <label for="year" class="block font-medium text-gray-700">Select Year</label>
-                        <select id="year" name="year" class="w-full mt-1 p-2 border rounded-md">
+                        <select id="year" name="year" class="w-full mt-1 p-2 border rounded-md" onchange="document.getElementById('searchForm').submit();">
                             @foreach (range(now()->year - 5, now()->year + 5) as $y)
                                 <option value="{{ $y }}" {{ $year == $y ? 'selected' : '' }}>
                                     {{ $y }}
@@ -21,9 +21,6 @@
                         </select>
                     </div>
                 </div>
-                <button type="submit" class="mt-4 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
-                    Generate Report
-                </button>
             </form>
 
             <!-- Yearly Report Table -->

@@ -102,10 +102,9 @@ class ReportController extends Controller
     {
         $query = Order::with('orderDetail');
 
-        if ($request->has('month') && $request->month) {
-            $monthYear = explode('-', $request->month);
-            $query->whereMonth('created_at', $monthYear[1])->whereYear('created_at', $monthYear[0]);
-        }
+        $monthYear = $request->month ? explode('-', $request->month) : [Carbon::now()->year, Carbon::now()->format('m')];
+    
+        $query->whereMonth('created_at', $monthYear[1])->whereYear('created_at', $monthYear[0]);
 
         $orders = $query->get();
         $groupedReportData = [];
@@ -169,7 +168,7 @@ class ReportController extends Controller
     {
         $query = Order::with('orderDetail');
 
-        $year = $request->year ?? Carbon::now()->year; // Default to current year
+        $year = $request->year ?? Carbon::now()->year;
         $query->whereYear('created_at', $year);
 
         $orders = $query->get();
