@@ -114,7 +114,7 @@
 
         <div id="product_qty_div">
             <x-input-label for="product_qty" :value="__('Quantity')" />
-            <x-text-input id="product_qty" name="product_price" type="number" class="mt-1 block w-full" required autofocus autocomplete="product_qty" placeholder="Enter quality" />
+            <x-text-input id="product_qty" name="product_qty" type="number" class="mt-1 block w-full" required autofocus autocomplete="product_qty" placeholder="Enter quality" />
             <x-input-error class="mt-2" :messages="$errors->get('product_qty')" />
         </div>
 

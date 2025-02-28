@@ -29,6 +29,8 @@ class OrderDetail extends Model
         'product_price',
         'product_qty',
         'total',
+        'updated_currency_type',
+        'converted_total',
     ];
 
     public function createOrderDetail($arr_data)
@@ -51,6 +53,8 @@ class OrderDetail extends Model
                 'product_cost' => $arr_data['product_cost'],
                 'product_price' => $arr_data['product_price'],
                 'total' => $arr_data['total'],
+                'updated_currency_type' => $arr_data['updated_currency_type'] ?? null,
+                'converted_total' => $arr_data['converted_total'] ?? null,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
             ]);

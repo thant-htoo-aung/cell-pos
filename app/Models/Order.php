@@ -25,7 +25,7 @@ class Order extends Model
 
     public function orderDetail()
     {
-        return $this->belongsTo(OrderDetail::class, 'order_id', 'order_id')->get();
+        return $this->hasMany(OrderDetail::class, 'order_id','order_id');
     }
 
     public function getInfoByOrderId($order_id)

@@ -50,7 +50,11 @@
                             </td>
                             <td class="border border-gray-300 px-4 py-2 text-center">{{ $item->product_qty }}</td>
                             <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item->product_price, 2) }} THB</td>
-                            <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item->total, 2) }} THB</td>
+                            <td class="border border-gray-300 px-4 py-2 text-right">
+                                {{ number_format($item->total, 2) }} THB
+                                <br>
+                                <span class="text-red-500">{{ number_format($item->converted_total, 2) }} MMK</span>
+                            </td>
                         </tr>
                         @endforeach
                     </tbody>
@@ -91,7 +95,7 @@
                             </td>
                             <td class="border border-gray-300 px-4 py-2 text-center">{{ $item->product_qty }}</td>
                             <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item->product_price, 2) }} MMK</td>
-                            <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item->total, 2) }} THB</td>
+                            <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item->total, 2) }} MMK</td>
                         </tr>
                         @endforeach
                     </tbody>

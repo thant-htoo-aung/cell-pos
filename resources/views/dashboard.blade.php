@@ -9,7 +9,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8" x-data="cartHandler()" x-init="init()">
             <div class="flex">
                 <!-- Left Section (Product Table) -->
-                <div class="w-2/3 pr-4">
+                <div class="w-3/5 pr-4">
                     <form method="GET" action="{{ route('dashboard') }}" id="searchForm" class="mb-6 p-4 bg-white shadow-sm sm:rounded-lg">
                         <h3 class="text-lg font-bold mb-4">Filter Products</h3>
                         <div class="space-y-4">
@@ -62,7 +62,6 @@
                             <thead class="bg-gray-50 font-medium text-gray-900 uppercase">
                                 <tr>
                                     <th class="px-6 py-4">Name</th>
-                                    <th class="px-6 py-4">IMEI</th>
                                     <th class="px-6 py-4">Stock</th>
                                     <th class="px-6 py-4">Action</th>
                                 </tr>
@@ -71,7 +70,6 @@
                                 @foreach($filteredProducts as $product)
                                 <tr class="border-b border-gray-200 hover:bg-gray-100 cursor-pointer">
                                     <td class="px-6 py-4">{{ $product->product_name }}</td>
-                                    <td class="px-6 py-4">{{ $product->product_code }}</td>
                                     <td class="px-6 py-4">{{ $product->product_qty }}</td>
                                     <td class="px-6 py-4">
                                         <button
@@ -91,7 +89,7 @@
                 </div>
 
                 <!-- Right Section (Cart Sidebar) -->
-                <div class="w-1/3 bg-white shadow-sm sm:rounded-lg p-4">
+                <div class="w-2/5 bg-white shadow-sm sm:rounded-lg p-4">
                     <h3 class="text-lg font-bold mb-4">Your Cart</h3>
                     <template x-if="Object.keys(cart).length > 0">
                         <table class="w-full text-sm text-left text-gray-500">
@@ -99,6 +97,7 @@
                                 <tr>
                                     <th class="px-6 py-4">Product</th>
                                     <th class="px-6 py-4">Qty</th>
+                                    <th class="px-6 py-4">Price</th>
                                     <th class="px-6 py-4">Action</th>
                                 </tr>
                             </thead>
@@ -108,11 +107,20 @@
                                         <td class="px-6 py-4" x-text="item.name"></td>
                                         <td class="px-6 py-4" x-text="item.qty"></td>
                                         <td class="px-6 py-4">
+                                            <span x-text="item.price * item.qty"></span>
+                                            <span x-text="item.currency_type == 0 ? 'THB' : 'MMK'"></span>
+                                        </td>
+                                        <td class="px-6 py-4">
                                             <button class="px-3 py-2 bg-red-500 text-white rounded" @click="removeFromCart(id)">-</button>
                                             <button class="px-3 py-2 bg-blue-500 text-white rounded ml-2"
                                                 @click="addToCart(id, item.name, item.stock)"
                                                 :disabled="item.qty >= item.stock"
                                                 :class="item.qty >= item.stock ? 'opacity-50 cursor-not-allowed' : ''">+</button>
+                                            <!-- Currency Convert Button -->
+                                            <button class="px-3 py-2 bg-green-500 text-white rounded ml-2"
+                                                @click="convertCurrency(id)">
+                                                Convert
+                                            </button>
                                         </td>
                                     </tr>
                                 </template>
@@ -130,8 +138,8 @@
                     <!-- Total Amount Preview -->
                     <template x-if="Object.keys(cart).length > 0">
                         <div class="mt-4">
-                            <p x-show="totalTHB > 0">Total THB: <span x-text="totalTHB"></span></p>
-                            <p x-show="totalMMK > 0">Total MMK: <span x-text="totalMMK"></span></p>
+                            <p x-show="totalTHB > 0">Total THB: <span x-text="totalTHB.toFixed(2)"></span></p>
+                            <p x-show="totalMMK > 0">Total MMK: <span x-text="totalMMK.toFixed(2)"></span></p>
 
                             <!-- Discount Checkboxes -->
                             <div x-show="totalTHB > 0" class="mt-2">
@@ -196,8 +204,8 @@
 
                                 <!-- Total and Discounts -->
                                 <div class="mt-4">
-                                    <p x-show="totalTHB > 0" class="font-bold text-blue-500">Total: <span x-text="totalTHB"></span> THB</p>
-                                    <p x-show="totalMMK > 0" class="font-bold text-blue-500">Total: <span x-text="totalMMK"></span> MMK</p>
+                                    <p x-show="totalTHB > 0" class="font-bold text-blue-500">Total: <span x-text="totalTHB.toFixed(2)"></span> THB</p>
+                                    <p x-show="totalMMK > 0" class="font-bold text-blue-500">Total: <span x-text="totalMMK.toFixed(2)"></span> MMK</p>
                                     <p x-show="discountTHB > 0" class="text-red-500">Discount: <span x-text="applyDiscountTHB ? discountTHB : 0"></span> THB</p>
                                     <p x-show="discountMMK > 0" class="text-red-500">Discount: <span x-text="applyDiscountMMK ? discountMMK : 0"></span> MMK</p>
                                     <p x-show="finalTotalTHB > 0" class="font-bold">Final Amount: <span x-text="finalTotalTHB"></span> THB</p>
@@ -214,9 +222,9 @@
 
                     <!-- Open Preview Modal -->
                     <template x-if="Object.keys(cart).length > 0">
-                        <button 
-                            @click="showOrderPreview = true" 
-                            :disabled="isPreviewButtonDisabled" 
+                        <button
+                            @click="showOrderPreview = true"
+                            :disabled="isPreviewButtonDisabled"
                             class="w-full mt-4 px-4 py-2 bg-blue-500 text-white rounded"
                             :class="isPreviewButtonDisabled ? 'opacity-50 cursor-not-allowed' : ''">
                             Preview Order
@@ -242,6 +250,45 @@
             applyDiscountMMK: false,
             showOrderPreview: false,
             errorMessage: '',
+            currencyRates: {
+                THB: "{{ $currecny_rate->thb_rate }}",
+                MMK: "{{ $currecny_rate->mmk_rate }}"
+            },
+
+            // Convert currency for a specific item in the cart
+            convertCurrency(productId) {
+                const item = this.cart[productId];
+                if (!item) return;
+
+                // Toggle currency type (0 = THB, 1 = MMK)
+                item.currency_type = item.currency_type == 0 ? 1 : 0;
+
+                // Convert the price based on the new currency type
+                if (item.currency_type == 1) {
+                    // Convert from THB to MMK
+                    item.price = item.price * this.currencyRates.MMK;
+                } else {
+                    // Convert from MMK to THB
+                    item.price = item.price / this.currencyRates.MMK;
+                }
+                item.price = item.price.toFixed(2);
+                // Recalculate totals
+                this.calculateTotals();
+            },
+
+            // Recalculate total amounts (THB and MMK)
+            calculateTotals() {
+                this.totalTHB = 0;
+                this.totalMMK = 0;
+
+                Object.values(this.cart).forEach(item => {
+                    if (item.currency_type == 0) {
+                        this.totalTHB += item.price * item.qty;
+                    } else {
+                        this.totalMMK += item.price * item.qty;
+                    }
+                });
+            },
 
             get finalTotalTHB() {
                 return this.totalTHB - (this.applyDiscountTHB ? this.discountTHB : 0);
@@ -320,7 +367,14 @@
                 fetch("{{ route('cart.get') }}")
                     .then(response => response.json())
                     .then(data => {
+                        // Ensure each item has a currency_type property (default to THB)
+                        Object.values(data.cart).forEach(item => {
+                            if (item.currency_type === undefined) {
+                                item.currency_type = 0; // 0 = THB, 1 = MMK
+                            }
+                        });
                         this.cart = data.cart;
+                        this.calculateTotals(); // Recalculate totals after fetching cart
                         this.totalMMK = data.total_mmk;
                         this.totalTHB = data.total_thb;
                     })
@@ -328,12 +382,12 @@
             },
 
             submitOrder() {
-                if (Object.keys(this.cart).length === 0) return;
-
-                // Validate discount before submitting
-                if (!this.validateDiscount()) {
-                    return; // Stop if validation fails
-                }
+                const cartWithProductId = Object.keys(this.cart).map(productId => {
+                    return {
+                        product_id: productId, // Include product_id
+                        ...this.cart[productId],
+                    };
+                });
 
                 fetch(orderCreateUrl, {
                         method: 'post',
@@ -342,7 +396,7 @@
                             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
                         },
                         body: JSON.stringify({
-                            cart: this.cart,
+                            cart: cartWithProductId, // Send cart with product_id
                             discount_thb_amount: this.applyDiscountTHB ? this.discountTHB : 0,
                             discount_mmk_amount: this.applyDiscountMMK ? this.discountMMK : 0,
                         })

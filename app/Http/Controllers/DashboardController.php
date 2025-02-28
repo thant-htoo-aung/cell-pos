@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CurrencyRate;
 use App\Models\MainCategory;
 use App\Models\Product;
 use App\Models\SubCategory;
@@ -17,6 +18,8 @@ class DashboardController extends Controller
         $main_categories = $mainCategoryModel->getAllMainCategories()->get();
         $subCategoryModel = new SubCategory();
         $sub_categories = $subCategoryModel->getAllSubCategories()->get();
+        $currencyRateModel = new CurrencyRate();
+        $currecny_rate = $currencyRateModel->getCurrencyRate(1);
 
         $filteredProducts = Product::query()
             ->leftJoin('t_main_category', 't_product.main_category_id', '=', 't_main_category.main_category_id')
@@ -50,6 +53,7 @@ class DashboardController extends Controller
             'main_categories' => $main_categories,
             'sub_categories' => $sub_categories,
             'filteredProducts' => $filteredProducts,
+            'currecny_rate' => $currecny_rate,
         ]);
     }
 }

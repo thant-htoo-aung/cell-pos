@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cart;
+use App\Models\CurrencyRate;
 use App\Models\Order;
 use App\Models\OrderDetail;
 use App\Models\Product;
@@ -18,13 +19,15 @@ class OrderController extends Controller
     public function create(Request $request)
     {
         $cart = $request->input('cart');
-        $discount_thb_amount = $request->input('discount_thb_amount');
-        $discount_mmk_amount = $request->input('discount_mmk_amount');
+        $discount_thb_amount = $request->input('discount_thb_amount', 0);
+        $discount_mmk_amount = $request->input('discount_mmk_amount', 0);
 
         $orderModel = new Order();
         $productModel = new Product();
         $cartModel = new Cart();
         $orderDetailModel = new OrderDetail();
+        $currencyRateModel = new CurrencyRate();
+        $currency_rate = $currencyRateModel->getCurrencyRate(1);
 
         if (!$cart || count($cart) == 0) {
             return response()->json(['success' => false, 'message' => 'Cart is empty'], 400);
@@ -35,9 +38,16 @@ class OrderController extends Controller
         try {
             $total_thb_amount = 0;
             $total_mmk_amount = 0;
+            $converted_total_price = 0;
+
             $orderItems = [];
 
-            foreach ($cart as $product_id => $item) {
+            // Get currency rates
+            $thb_rate = $currency_rate->thb_rate; // THB rate (e.g., 1 THB = 1 THB)
+            $mmk_rate = $currency_rate->mmk_rate; // MMK rate (e.g., 1 THB = 50 MMK)
+
+            foreach ($cart as $item) {
+                $product_id = $item['product_id']; // Get product_id from cart item
                 $qty = $item['qty'];
                 $stock = $item['stock'];
                 $product = $productModel->getInfoByProductId($product_id);
@@ -46,7 +56,27 @@ class OrderController extends Controller
                     return response()->json(['success' => false, 'message' => 'Invalid product or quantity'], 400);
                 }
 
+                $cart_currency_type = $item['currency_type']; // Currency type from cart
+                $db_currency_type = $product->currency_type; // Currency type from database
+
+                // Calculate total price based on the product's price in the database
                 $total_price = $product->product_price * $qty;
+
+                // Perform currency conversion only if cart currency type differs from database currency type
+                if ($cart_currency_type != $db_currency_type) {
+                    if ($cart_currency_type == 1) { // Cart currency is MMK, database currency is THB
+                        $converted_total_price = $total_price * $mmk_rate; // Convert THB to MMK
+                    } else { // Cart currency is THB, database currency is MMK
+                        $converted_total_price = $total_price / $thb_rate; // Convert MMK to THB
+                    }
+                }
+
+                // Add to the respective total amount based on the cart's currency type
+                if ($db_currency_type == 0) { // THB
+                    $total_thb_amount += $total_price;
+                } else { // MMK
+                    $total_mmk_amount += $total_price;
+                }
 
                 $orderItems[] = [
                     'product_id' => $product_id,
@@ -61,16 +91,11 @@ class OrderController extends Controller
                     'product_type' => $product->product_type,
                     'product_cost' => $product->product_cost,
                     'product_price' => $product->product_price,
-                    'currency_type' => $product->currency_type,
+                    'currency_type' => $db_currency_type,
                     'total' => $total_price,
+                    'updated_currency_type' => $cart_currency_type,
+                    'converted_total' => $converted_total_price,
                 ];
-
-                // Separate total amount calculation based on currency type
-                if ($product->currency_type == 0) { // THB
-                    $total_thb_amount += $total_price;
-                } else { // MMK
-                    $total_mmk_amount += $total_price;
-                }
 
                 // Update product stock
                 $updata['product_id'] = $product_id;
@@ -80,11 +105,14 @@ class OrderController extends Controller
                 $cartModel->deleteCart(Auth::id(), $product_id);
             }
 
+            // Apply discounts and calculate final totals
             $arr_data['user_id'] = Auth::id();
             $arr_data['discount_thb_amount'] = $discount_thb_amount;
             $arr_data['discount_mmk_amount'] = $discount_mmk_amount;
             $arr_data['total_thb_amount'] = $total_thb_amount - $discount_thb_amount;
             $arr_data['total_mmk_amount'] = $total_mmk_amount - $discount_mmk_amount;
+
+            // Create the order
             $order = $orderModel->createOrder($arr_data);
 
             // Save order details

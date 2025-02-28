@@ -26,7 +26,7 @@ return new class extends Migration
             $table->char('currency_type', 1)->default(0)->nullable(); //0=>THB, 1=>MMK
             $table->decimal('product_cost', 20, 2)->nullable();
             $table->decimal('product_price', 20, 2)->nullable();
-            $table->char('product_qty', 1)->default(1)->nullable();
+            $table->integer('product_qty')->default(1)->nullable();
             $table->timestamps();
             $table->softDeletes();
             $table->primary(['main_category_id','sub_category_id','product_id']);

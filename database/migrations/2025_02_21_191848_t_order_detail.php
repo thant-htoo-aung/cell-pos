@@ -28,6 +28,8 @@ return new class extends Migration
             $table->decimal('product_price', 20, 2)->nullable();
             $table->char('product_qty', 1)->default(1)->nullable();
             $table->decimal('total', 20, 2)->nullable();
+            $table->char('updated_currency_type', 1)->nullable();
+            $table->decimal('converted_total', 20, 2)->nullable();
             $table->timestamps();
             $table->softDeletes();
             $table->primary(['order_id','order_detail_id']);
