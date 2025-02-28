@@ -7,6 +7,6 @@
 @if(Route::currentRouteName() == 'product')
 <x-primary-button class="mt-2" onclick="window.location='{{ route('product.add') }}'">Add</x-primary-button>
 @endif
-@if(in_array(Route::currentRouteName(), ['report.daily', 'report.profit', 'report.inventory', 'report.top_selling']))
+@if(in_array(Route::currentRouteName(), ['report.daily', 'report.monthly', 'report.yearly', 'report.profit', 'report.inventory', 'report.top_selling']))
     <x-redirect-button class="mt-2" :route="route('report')">{{ __('Back') }}</x-redirect-button>
 @endif

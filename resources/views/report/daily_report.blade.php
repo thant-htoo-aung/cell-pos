@@ -23,7 +23,7 @@
             @if(isset($reportData))
             <div class="mt-6 bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6">
-                    <h3 class="text-lg font-semibold">Profit Report</h3>
+                    <h3 class="text-lg font-semibold">Daily Report</h3>
                     {{ $reportData->appends(request()->query())->links() }}
                     <table class="w-full border-collapse border border-gray-300 mt-4 mb-4">
                         <thead>

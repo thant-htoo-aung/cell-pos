@@ -15,6 +15,22 @@
                 </div>
             </a>
 
+            <a href="{{ route('report.monthly') }}">
+                <div class="mt-2 bg-white overflow-hidden shadow-sm sm:rounded-lg ring-1 ring-white/[0.05] transition duration-300 hover:ring-black/20">
+                    <div class="p-6">
+                        {{ __('Monthly Report') }}
+                    </div>
+                </div>
+            </a>
+
+            <a href="{{ route('report.yearly') }}">
+                <div class="mt-2 bg-white overflow-hidden shadow-sm sm:rounded-lg ring-1 ring-white/[0.05] transition duration-300 hover:ring-black/20">
+                    <div class="p-6">
+                        {{ __('Yearly Report') }}
+                    </div>
+                </div>
+            </a>
+
             <a href="{{ route('report.profit') }}">
                 <div class="mt-2 bg-white overflow-hidden shadow-sm sm:rounded-lg ring-1 ring-white/[0.05] transition duration-300 hover:ring-black/20">
                     <div class="p-6">

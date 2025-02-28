@@ -45,10 +45,6 @@ class ReportController extends Controller
                     'order_date' => $order->created_at->format('Y-m-d H:i:s'),
                     'total_sales_thb' => 0,
                     'total_sales_mmk' => 0,
-                    'total_cost_thb' => 0,
-                    'total_cost_mmk' => 0,
-                    'total_profit_thb' => 0,
-                    'total_profit_mmk' => 0,
                     'products' => [],
                 ];
             }
@@ -99,6 +95,135 @@ class ReportController extends Controller
             'reportData' => $paginatedData,
             'overallTotalSalesTHB' => number_format($overallTotalSalesTHB, 2) . ' THB',
             'overallTotalSalesMMK' => number_format($overallTotalSalesMMK, 2) . ' MMK',
+        ]);
+    }
+
+    public function monthlyReport(Request $request): View
+    {
+        $query = Order::with('orderDetail');
+
+        if ($request->has('month') && $request->month) {
+            $monthYear = explode('-', $request->month);
+            $query->whereMonth('created_at', $monthYear[1])->whereYear('created_at', $monthYear[0]);
+        }
+
+        $orders = $query->get();
+        $groupedReportData = [];
+
+        $overallTotalSalesTHB = 0;
+        $overallTotalSalesMMK = 0;
+
+        foreach ($orders as $order) {
+            $orderId = $order->order_id;
+
+            if (!isset($groupedReportData[$orderId])) {
+                $groupedReportData[$orderId] = [
+                    'order_id' => $orderId,
+                    'order_code' => $order->order_code,
+                    'order_date' => $order->created_at->format('Y-m-d H:i:s'),
+                    'total_sales_thb' => 0,
+                    'total_sales_mmk' => 0,
+                ];
+            }
+
+            foreach ($order->orderDetail as $item) {
+                $currencyType = $item->currency_type;
+                $totalSales = $item->product_price * $item->product_qty;
+
+                // Update totals based on currency type
+                if ($currencyType == 0) {  // THB
+                    $groupedReportData[$orderId]['total_sales_thb'] += $totalSales;
+                    $overallTotalSalesTHB += $totalSales;
+                } else {  // MMK
+                    $groupedReportData[$orderId]['total_sales_mmk'] += $totalSales;
+                    $overallTotalSalesMMK += $totalSales;
+                }
+            }
+
+            // Format totals per order
+            $groupedReportData[$orderId]['total_sales_thb'] = number_format($groupedReportData[$orderId]['total_sales_thb'], 2) . ' THB';
+            $groupedReportData[$orderId]['total_sales_mmk'] = number_format($groupedReportData[$orderId]['total_sales_mmk'], 2) . ' MMK';
+        }
+
+        // Convert to indexed array for pagination
+        $groupedReportData = array_values($groupedReportData);
+
+        // Paginate the report data
+        $perPage = 10;
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $currentItems = array_slice($groupedReportData, ($currentPage - 1) * $perPage, $perPage);
+        $paginatedData = new LengthAwarePaginator($currentItems, count($groupedReportData), $perPage, $currentPage, [
+            'path' => LengthAwarePaginator::resolveCurrentPath(),
+            'query' => $request->query(),
+        ]);
+
+        return view('report.monthly_report', [
+            'reportData' => $paginatedData,
+            'overallTotalSalesTHB' => number_format($overallTotalSalesTHB, 2) . ' THB',
+            'overallTotalSalesMMK' => number_format($overallTotalSalesMMK, 2) . ' MMK',
+        ]);
+    }
+
+
+    public function yearlyReport(Request $request): View
+    {
+        $query = Order::with('orderDetail');
+
+        $year = $request->year ?? Carbon::now()->year; // Default to current year
+        $query->whereYear('created_at', $year);
+
+        $orders = $query->get();
+        $monthlyReportData = [];
+
+        $annualTotalSalesTHB = 0;
+        $annualTotalSalesMMK = 0;
+        $annualTotalProfitTHB = 0;
+        $annualTotalProfitMMK = 0;
+
+        // Initialize each month in the report
+        for ($month = 1; $month <= 12; $month++) {
+            $monthlyReportData[$month] = [
+                'month' => Carbon::createFromDate($year, $month, 1)->format('F'),
+                'total_sales_thb' => 0,
+                'total_sales_mmk' => 0,
+                'total_profit_thb' => 0,
+                'total_profit_mmk' => 0,
+            ];
+        }
+
+        foreach ($orders as $order) {
+            $orderMonth = (int) $order->created_at->format('m'); // Extract month number
+
+            foreach ($order->orderDetail as $item) {
+                $currencyType = $item->currency_type;
+                $totalSales = $item->product_price * $item->product_qty;
+                $totalCost = $item->product_cost * $item->product_qty;
+                $totalProfit = $totalSales - $totalCost;
+
+                // Update totals based on currency type
+                if ($currencyType == 0) { // THB
+                    $monthlyReportData[$orderMonth]['total_sales_thb'] += $totalSales;
+                    $monthlyReportData[$orderMonth]['total_profit_thb'] += $totalProfit;
+
+                    $annualTotalSalesTHB += $totalSales;
+                    $annualTotalProfitTHB += $totalProfit;
+                } else { // MMK
+                    $monthlyReportData[$orderMonth]['total_sales_mmk'] += $totalSales;
+                    $monthlyReportData[$orderMonth]['total_profit_mmk'] += $totalProfit;
+
+                    $annualTotalSalesMMK += $totalSales;
+                    $annualTotalProfitMMK += $totalProfit;
+                }
+            }
+        }
+
+        return view('report.yearly_report', [
+            'year' => $year,
+            'monthlyReportData' => $monthlyReportData,
+            'annualTotalSalesTHB' => number_format($annualTotalSalesTHB, 2) . ' THB',
+            'annualTotalSalesMMK' => number_format($annualTotalSalesMMK, 2) . ' MMK',
+            'annualTotalProfitTHB' => number_format($annualTotalProfitTHB, 2) . ' THB',
+            'annualTotalProfitMMK' => number_format($annualTotalProfitMMK, 2) . ' MMK',
         ]);
     }
 
