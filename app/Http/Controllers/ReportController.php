@@ -26,11 +26,14 @@ class ReportController extends Controller
         $query = Order::with('orderDetail');
 
         $currentDate = Carbon::now();
-
-        $query->whereDate('created_at', $currentDate->toDateString());
+        $date = $request->input('date', $currentDate->toDateString());
+        $query->whereDate('created_at', $date);
 
         $orders = $query->get();
         $groupedReportData = [];
+
+        $overallTotalSalesTHB = 0;
+        $overallTotalSalesMMK = 0;
 
         foreach ($orders as $order) {
             $orderId = $order->order_id;
@@ -40,12 +43,12 @@ class ReportController extends Controller
                     'order_id' => $orderId,
                     'order_code' => $order->order_code,
                     'order_date' => $order->created_at->format('Y-m-d H:i:s'),
-                    'total_sales_thb' => 0,  // Separate total for THB
-                    'total_sales_mmk' => 0,  // Separate total for MMK
-                    'total_cost_thb' => 0,   // Separate total for THB
-                    'total_cost_mmk' => 0,   // Separate total for MMK
-                    'total_profit_thb' => 0, // Separate total for THB
-                    'total_profit_mmk' => 0, // Separate total for MMK
+                    'total_sales_thb' => 0,
+                    'total_sales_mmk' => 0,
+                    'total_cost_thb' => 0,
+                    'total_cost_mmk' => 0,
+                    'total_profit_thb' => 0,
+                    'total_profit_mmk' => 0,
                     'products' => [],
                 ];
             }
@@ -53,10 +56,8 @@ class ReportController extends Controller
             foreach ($order->orderDetail as $item) {
                 $currencyType = $item->currency_type;
                 $totalSales = $item->product_price * $item->product_qty;
-                $totalCost = $item->product_cost * $item->product_qty;
-                $totalProfit = $totalSales - $totalCost;
 
-                // Add product details to the report
+                // Add product details
                 $groupedReportData[$orderId]['products'][] = [
                     'product_id'    => $item->product_id,
                     'product_name'  => $item->product_name ?? 'Unknown Product',
@@ -65,29 +66,21 @@ class ReportController extends Controller
                     'product_cost'  => $item->product_cost,
                     'product_price' => $item->product_price,
                     'total_sales'   => number_format($totalSales, 2),
-                    'total_cost'    => number_format($totalCost, 2),
-                    'total_profit'  => number_format($totalProfit, 2),
                 ];
 
-                // Update total values based on currency type
+                // Update totals based on currency type
                 if ($currencyType == 0) {  // THB
                     $groupedReportData[$orderId]['total_sales_thb'] += $totalSales;
-                    $groupedReportData[$orderId]['total_cost_thb'] += $totalCost;
-                    $groupedReportData[$orderId]['total_profit_thb'] += $totalProfit;
+                    $overallTotalSalesTHB += $totalSales;
                 } else {  // MMK
                     $groupedReportData[$orderId]['total_sales_mmk'] += $totalSales;
-                    $groupedReportData[$orderId]['total_cost_mmk'] += $totalCost;
-                    $groupedReportData[$orderId]['total_profit_mmk'] += $totalProfit;
+                    $overallTotalSalesMMK += $totalSales;
                 }
             }
 
-            // Add currency labels to the totals
+            // Format totals per order
             $groupedReportData[$orderId]['total_sales_thb'] = number_format($groupedReportData[$orderId]['total_sales_thb'], 2) . ' THB';
             $groupedReportData[$orderId]['total_sales_mmk'] = number_format($groupedReportData[$orderId]['total_sales_mmk'], 2) . ' MMK';
-            $groupedReportData[$orderId]['total_cost_thb'] = number_format($groupedReportData[$orderId]['total_cost_thb'], 2) . ' THB';
-            $groupedReportData[$orderId]['total_cost_mmk'] = number_format($groupedReportData[$orderId]['total_cost_mmk'], 2) . ' MMK';
-            $groupedReportData[$orderId]['total_profit_thb'] = number_format($groupedReportData[$orderId]['total_profit_thb'], 2) . ' THB';
-            $groupedReportData[$orderId]['total_profit_mmk'] = number_format($groupedReportData[$orderId]['total_profit_mmk'], 2) . ' MMK';
         }
 
         // Convert to indexed array for pagination
@@ -104,6 +97,8 @@ class ReportController extends Controller
 
         return view('report.daily_report', [
             'reportData' => $paginatedData,
+            'overallTotalSalesTHB' => number_format($overallTotalSalesTHB, 2) . ' THB',
+            'overallTotalSalesMMK' => number_format($overallTotalSalesMMK, 2) . ' MMK',
         ]);
     }
 

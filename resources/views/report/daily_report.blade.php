@@ -7,6 +7,18 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <form method="GET" action="{{ route('report.daily') }}">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Date Picker -->
+                    <div>
+                        <label for="date" class="block font-medium text-gray-700">Select Date</label>
+                        <input type="date" id="date" name="date" class="w-full mt-1 p-2 border rounded-md"
+                            value="{{ request('date') ?? now()->toDateString() }}">
+                    </div>
+                </div>
+
+                <button type="submit" class="mt-4 px-4 py-2 bg-blue-500 text-white rounded-md">Generate Report</button>
+            </form>
             <!-- Daily Report Table -->
             @if(isset($reportData))
             <div class="mt-6 bg-white overflow-hidden shadow-sm sm:rounded-lg">
@@ -21,8 +33,6 @@
                                 <th class="border border-gray-300 p-2">Product Name</th>
                                 <th class="border border-gray-300 p-2">Quantity</th>
                                 <th class="border border-gray-300 p-2">Total Sales</th>
-                                <th class="border border-gray-300 p-2">Total Cost</th>
-                                <th class="border border-gray-300 p-2">Total Profit</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -34,26 +44,21 @@
 
                                 @foreach ($order['products'] as $index => $product)
                                 @php
-                                    if($product['currency_type'] == 0){
-                                        $currency = 'THB';
-                                    }else{
-                                        $currency = 'MMK';
-                                    }
+                                if($product['currency_type'] == 0){
+                                $currency = 'THB';
+                                }else{
+                                $currency = 'MMK';
+                                }
                                 @endphp
                                 @if($index > 0)
-                                <tr> @endif
-                                    <td class="border border-gray-300 p-2">{{ $product['product_name'] }}</td>
-                                    <td class="border border-gray-300 p-2">{{ $product['product_qty'] }}</td>
-                                    <td class="border border-gray-300 p-2">
-                                        {{ $product['total_sales'] }} {{ $currency }}
-                                    </td>
-                                    <td class="border border-gray-300 p-2">
-                                        {{ $product['total_cost'] }} {{ $currency }}
-                                    <td class="border border-gray-300 p-2">
-                                        {{ $product['total_profit'] }} {{ $currency }}
-                                    </td>
-                                </tr>
-                                @endforeach
+                            <tr> @endif
+                                <td class="border border-gray-300 p-2">{{ $product['product_name'] }}</td>
+                                <td class="border border-gray-300 p-2">{{ $product['product_qty'] }}</td>
+                                <td class="border border-gray-300 p-2">
+                                    {{ $product['total_sales'] }} {{ $currency }}
+                                </td>
+                            </tr>
+                            @endforeach
 
                             <tr class="bg-gray-200 font-semibold">
                                 <td colspan="2" class="border border-gray-300 p-2 text-right">Total:</td>
@@ -61,18 +66,17 @@
                                     <p>{{ $order['total_sales_thb'] ?? '0.00 THB' }}</p>
                                     <p>{{ $order['total_sales_mmk'] ?? '0.00 MMK' }}</p>
                                 </td>
-                                <td class="border border-gray-300 p-2">
-                                    <p>{{ $order['total_cost_thb'] ?? '0.00 THB' }}</p>
-                                    <p>{{ $order['total_cost_mmk'] ?? '0.00 MMK' }}</p>
-                                </td>
-                                <td class="border border-gray-300 p-2">
-                                    <p>{{ $order['total_profit_thb'] ?? '0.00 THB' }}</p>
-                                    <p>{{ $order['total_profit_mmk'] ?? '0.00 MMK' }}</p>
-                                </td>
                             </tr>
                             @endforeach
                         </tbody>
                     </table>
+                    @if(isset($overallTotalSalesTHB) && isset($overallTotalSalesMMK))
+                    <div class="mt-4 p-4 bg-gray-200 rounded-md text-right">
+                        <h3 class="text-lg font-semibold">Overall Total Sales</h3>
+                        <p>Total Sales (THB): {{ $overallTotalSalesTHB }}</p>
+                        <p>Total Sales (MMK): {{ $overallTotalSalesMMK }}</p>
+                    </div>
+                    @endif
                     {{ $reportData->appends(request()->query())->links() }}
                 </div>
             </div>

@@ -52,29 +52,29 @@
                                 <td rowspan="{{ $rowspan + 1 }}" class="border border-gray-300 p-2">{{ $order['order_code'] }}</td>
                                 <td rowspan="{{ $rowspan + 1 }}" class="border border-gray-300 p-2">{{ $order['order_date'] }}</td>
 
-                                @foreach ($order['products'] as $index => $product)
-                                @php
-                                    if($product['currency_type'] == 0){
-                                        $currency = 'THB';
-                                    }else{
-                                        $currency = 'MMK';
-                                    }
-                                @endphp
-                                @if($index > 0)
-                                <tr> @endif
-                                    <td class="border border-gray-300 p-2">{{ $product['product_name'] }}</td>
-                                    <td class="border border-gray-300 p-2">{{ $product['product_qty'] }}</td>
-                                    <td class="border border-gray-300 p-2">
-                                        {{ $product['total_sales'] }} {{ $currency }}
-                                    </td>
-                                    <td class="border border-gray-300 p-2">
-                                        {{ $product['total_cost'] }} {{ $currency }}
-                                    </td>
-                                    <td class="border border-gray-300 p-2">
-                                        {{ $product['total_profit'] }} {{ $currency }}
-                                    </td>
-                                </tr>
-                                @endforeach
+                            @foreach ($order['products'] as $index => $product)
+                            @php
+                                if($product['currency_type'] == 0){
+                                    $currency = 'THB';
+                                }else{
+                                    $currency = 'MMK';
+                                }
+                            @endphp
+                            @if($index > 0)
+                            <tr> @endif
+                                <td class="border border-gray-300 p-2">{{ $product['product_name'] }}</td>
+                                <td class="border border-gray-300 p-2">{{ $product['product_qty'] }}</td>
+                                <td class="border border-gray-300 p-2">
+                                    {{ $product['total_sales'] }} {{ $currency }}
+                                </td>
+                                <td class="border border-gray-300 p-2">
+                                    {{ $product['total_cost'] }} {{ $currency }}
+                                </td>
+                                <td class="border border-gray-300 p-2">
+                                    {{ $product['total_profit'] }} {{ $currency }}
+                                </td>
+                            </tr>
+                            @endforeach
 
                             <tr class="bg-gray-200 font-semibold">
                                 <td colspan="2" class="border border-gray-300 p-2 text-right">Total:</td>
