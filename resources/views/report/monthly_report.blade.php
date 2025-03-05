@@ -7,17 +7,15 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <form method="GET" action="{{ route('report.monthly') }}">
+            <form method="GET" action="{{ route('report.monthly') }}" id="searchForm">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <!-- Month Picker -->
                     <div>
                         <label for="month" class="block font-medium text-gray-700">Select Month</label>
                         <input type="month" id="month" name="month" class="w-full mt-1 p-2 border rounded-md"
-                               value="{{ request('month') ?? now()->format('Y-m') }}">
+                               value="{{ request('month') ?? now()->format('Y-m') }}"  onchange="document.getElementById('searchForm').submit();">
                     </div>
                 </div>
-
-                <button type="submit" class="mt-4 px-4 py-2 bg-blue-500 text-white rounded-md">Generate Report</button>
             </form>
             <!-- Daily Report Table -->
             @if(isset($reportData))

@@ -7,17 +7,15 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <form method="GET" action="{{ route('report.daily') }}">
+            <form method="GET" action="{{ route('report.daily') }}" id="searchForm">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <!-- Date Picker -->
                     <div>
                         <label for="date" class="block font-medium text-gray-700">Select Date</label>
                         <input type="date" id="date" name="date" class="w-full mt-1 p-2 border rounded-md"
-                            value="{{ request('date') ?? now()->toDateString() }}">
+                            value="{{ request('date') ?? now()->toDateString() }}" onchange="document.getElementById('searchForm').submit();">
                     </div>
                 </div>
-
-                <button type="submit" class="mt-4 px-4 py-2 bg-blue-500 text-white rounded-md">Generate Report</button>
             </form>
             <!-- Daily Report Table -->
             @if(isset($reportData))
