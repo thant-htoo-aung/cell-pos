@@ -17,6 +17,10 @@
                     </div>
                 </div>
             </form>
+
+            <!-- Export CSV Button -->
+            <a href="#" class="inline-block bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mt-4" id="export-daily-report">Export CSV</a>
+
             <!-- Daily Report Table -->
             @if(isset($reportData))
             <div class="mt-6 bg-white overflow-hidden shadow-sm sm:rounded-lg">
@@ -42,11 +46,7 @@
 
                                 @foreach ($order['products'] as $index => $product)
                                 @php
-                                if($product['currency_type'] == 0){
-                                $currency = 'THB';
-                                }else{
-                                $currency = 'MMK';
-                                }
+                                $currency = $product['currency_type'] == 0 ? 'THB' : 'MMK';
                                 @endphp
                                 @if($index > 0)
                             <tr> @endif
@@ -82,3 +82,21 @@
         </div>
     </div>
 </x-app-layout>
+
+<script>
+    $(document).ready(function() {
+        $("#export-daily-report").click(function(e) {
+            e.preventDefault(); // Prevent default link behavior
+
+            let selectedDate = $("#date").val(); // Get the selected date
+
+            if (!selectedDate) {
+                alert("Please select a date first.");
+                return;
+            }
+
+            let exportUrl = "{{ route('daily_report_csv') }}" + "?date=" + selectedDate;
+            window.location.href = exportUrl; // Redirect to download CSV
+        });
+    });
+</script>

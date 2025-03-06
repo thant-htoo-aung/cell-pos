@@ -4,6 +4,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\ConfigController;
 use App\Http\Controllers\CurrencyRateController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\MainCategoryController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
@@ -79,6 +80,10 @@ Route::middleware('auth')->group(function () {
             Route::post('/add', [CartController::class, 'addToCart'])->name('cart.add');
             Route::post('/remove', [CartController::class, 'removeFromCart'])->name('cart.remove');
             Route::get('/get', [CartController::class, 'getCart'])->name('cart.get');
+        });
+
+        Route::prefix('export')->group(function () {
+            Route::get('/daily-report-csv', [ExportController::class, 'exportDailyReportCSV'])->name('daily_report_csv');
         });
     });
 });
