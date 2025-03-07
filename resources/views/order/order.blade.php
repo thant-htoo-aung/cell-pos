@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-12" id="printable-area">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white shadow-sm sm:rounded-lg p-6">
                 <h3 class="text-2xl font-bold mb-4 text-center">Order Summary</h3>
@@ -38,10 +38,10 @@
                         <tr>
                             <td class="border border-gray-300 px-4 py-2">
                                 @if($item->product_type == 0)
-                                {{ $item->product_brand }}, 
-                                {{ $item->product_model }}, 
-                                {{ $item->product_color }}, 
-                                {{ $item->product_ram }}, 
+                                {{ $item->product_brand }},
+                                {{ $item->product_model }},
+                                {{ $item->product_color }},
+                                {{ $item->product_ram }},
                                 {{ $item->product_rom }}<br>
                                 {{ $item->product_code }}
                                 @else
@@ -106,7 +106,7 @@
 
                 <!-- Print Button -->
                 <div class="mt-6 text-center">
-                    <button onclick="window.print()" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                    <button id="print-btn" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
                         Print Voucher
                     </button>
                 </div>
@@ -114,3 +114,16 @@
         </div>
     </div>
 </x-app-layout>
+<script>
+    $(document).ready(function() {
+        $("#print-btn").click(function() {
+            var printContent = $("#printable-area").html();
+            var originalContent = $("body").html();
+
+            $("body").html(printContent);
+            window.print();
+            $("body").html(originalContent);
+            location.reload(); // Restore the page after printing
+        });
+    });
+</script>

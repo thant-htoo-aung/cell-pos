@@ -136,7 +136,7 @@ class OrderController extends Controller
         $orderModel = new Order();
         $order = $orderModel->getInfoByOrderId($order_id);
         $user = User::find($order->user_id);
-        $order->order_detail = $order->orderDetail();
+        $order->order_detail = $order->orderDetail;
         return view('order.order', [
             'order' => $order,
             'user' => $user,

@@ -331,7 +331,7 @@ class ReportController extends Controller
         $reportData = [];
 
         foreach ($orders as $order) {
-            foreach ($order->orderDetail() as $item) {
+            foreach ($order->orderDetail as $item) {
                 $productId = $item->product_id;
                 $productName = $item->product_name ?? 'Unknown Product';
                 $productQuantity = $item->product_qty;
