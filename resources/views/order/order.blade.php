@@ -53,13 +53,17 @@
                             <td class="border border-gray-300 px-4 py-2 text-right">
                                 {{ number_format($item->total, 2) }} THB
                                 <br>
-                                <span class="text-red-500">{{ number_format($item->converted_total, 2) }} MMK</span>
+                                @if(!empty($item->converted_total) && $item->converted_total != 0)
+                                <span class="text-red-500">{{ number_format($item->converted_total, 2) }} THB</span>
+                                @endif
                             </td>
                         </tr>
                         @endforeach
                     </tbody>
                 </table>
+                @if(!empty($order->discount_mmk_amount) && $order->discount_mmk_amount != 0)
                 <p class="mt-2 flex justify-end text-red-500"><strong>Discount Amount (THB):</strong> {{ number_format($order->discount_thb_amount, 2) }} THB</p>
+                @endif
                 <p class="mt-2 flex justify-end"><strong>Net Amount (THB):</strong> {{ number_format($order->total_thb_amount, 2) }} THB</p>
                 @endif
 
@@ -95,12 +99,20 @@
                             </td>
                             <td class="border border-gray-300 px-4 py-2 text-center">{{ $item->product_qty }}</td>
                             <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item->product_price, 2) }} MMK</td>
-                            <td class="border border-gray-300 px-4 py-2 text-right">{{ number_format($item->total, 2) }} MMK</td>
+                            <td class="border border-gray-300 px-4 py-2 text-right">
+                                {{ number_format($item->total, 2) }} MMK
+                                <br>
+                                @if(!empty($item->converted_total) && $item->converted_total != 0)
+                                <span class="text-red-500">{{ number_format($item->converted_total, 2) }} MMK</span>
+                                @endif
+                            </td>
                         </tr>
                         @endforeach
                     </tbody>
                 </table>
+                @if(!empty($order->discount_mmk_amount) && $order->discount_mmk_amount != 0)
                 <p class="mt-2 flex justify-end text-red-500"><strong>Discount Amount (MMK):</strong> {{ number_format($order->discount_mmk_amount, 2) }} MMK</p>
+                @endif
                 <p class="mt-2 flex justify-end"><strong>Net Amount (MMK):</strong> {{ number_format($order->total_mmk_amount, 2) }} MMK</p>
                 @endif
 
