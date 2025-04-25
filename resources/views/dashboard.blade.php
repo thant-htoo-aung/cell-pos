@@ -53,23 +53,14 @@
                                 <x-primary-button class="mt-1">Search</x-primary-button>
                             </div>
 
-                            <!-- barcode scanner section -->
-                            <div class="mb-6 p-4 bg-white shadow-sm sm:rounded-lg">
-                                <h3 class="text-lg font-bold mb-4">Barcode Scanner</h3>
-                                <div class="flex items-center space-x-2">
-                                    <x-text-input
-                                        id="barcodeInput"
-                                        type="text"
-                                        class="block w-full"
-                                        placeholder="Scan barcode here"
-                                        autofocus
-                                        x-ref="barcodeInput"
-                                        @keydown.enter.prevent="handleBarcodeScan($event.target.value); $event.target.value = ''" />
-                                    <x-primary-button @click="handleBarcodeScan($refs.barcodeInput.value); $refs.barcodeInput.value = ''">
-                                        Search
-                                    </x-primary-button>
-                                </div>
-                            </div>
+                            <!-- Hidden barcode scanner input -->
+                            <input
+                                type="text"
+                                id="barcodeInput"
+                                x-ref="barcodeInput"
+                                class="absolute opacity-0 w-0 h-0"
+                                autofocus
+                                @keydown.enter.prevent="handleBarcodeScan($event.target.value); $event.target.value = ''">
                         </div>
                     </form>
 
@@ -431,6 +422,7 @@
                     .catch(error => console.error(error));
             },
 
+            // Modified barcode handling
             handleBarcodeScan(barcode) {
                 if (!barcode.trim()) return;
 
@@ -452,23 +444,53 @@
                                 data.product.product_name,
                                 data.product.product_qty
                             );
-                            this.$refs.barcodeInput.focus(); // Refocus the scanner input
+
+                            // Show visual feedback instead of alert
+                            this.showScanFeedback('Product added: ' + data.product.product_name);
                         } else {
-                            alert('Product not found for barcode: ' + barcode);
+                            this.showScanFeedback('Product not found', true);
                         }
+                        this.$refs.barcodeInput.focus();
                     })
                     .catch(error => {
                         console.error('Error:', error);
-                        alert('Error processing barcode');
+                        this.showScanFeedback('Scan error', true);
+                        this.$refs.barcodeInput.focus();
                     });
+            },
+
+            showScanFeedback(message, isError = false) {
+                // Create or reuse a feedback element
+                let feedback = document.getElementById('scanFeedback');
+
+                if (!feedback) {
+                    feedback = document.createElement('div');
+                    feedback.id = 'scanFeedback';
+                    feedback.className = 'fixed bottom-4 right-4 p-4 rounded-lg shadow-lg z-50';
+                    document.body.appendChild(feedback);
+                }
+
+                feedback.textContent = message;
+                feedback.className = `fixed bottom-4 right-4 p-4 rounded-lg shadow-lg z-50 ${isError ? 'bg-red-500 text-white' : 'bg-green-500 text-white'}`;
+
+                // Auto-hide after 2 seconds
+                setTimeout(() => {
+                    feedback.classList.add('opacity-0', 'transition-opacity', 'duration-500');
+                    setTimeout(() => feedback.remove(), 500);
+                }, 2000);
             },
 
             init() {
                 this.fetchCart();
 
-                // Auto-focus barcode input on page load
+                // Focus the hidden input on page load
                 this.$nextTick(() => {
                     this.$refs.barcodeInput.focus();
+
+                    // Re-focus when clicking anywhere if focus is lost
+                    document.addEventListener('click', () => {
+                        this.$refs.barcodeInput.focus();
+                    });
                 });
             }
         };
