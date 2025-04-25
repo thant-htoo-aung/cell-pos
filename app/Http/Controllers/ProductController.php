@@ -169,4 +169,23 @@ class ProductController extends Controller
 
         return $roms;
     }
+
+    public function scanProductCode(Request $request)
+    {
+
+        $request->validate(['product_code' => 'required|string']);
+        $product = Product::where('product_code', $request->product_code)->first();
+        
+        if (!$product) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Product not found'
+            ]);
+        }
+        
+        return response()->json([
+            'success' => true,
+            'product' => $product
+        ]);
+    }
 }

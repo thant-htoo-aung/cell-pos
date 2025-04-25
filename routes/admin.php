@@ -50,6 +50,7 @@ Route::middleware('auth')->group(function () {
             Route::patch('/create', [ProductController::class, 'create'])->name('product.create');
             Route::patch('/update/{product_id}', [ProductController::class, 'update'])->name('product.update');
             Route::delete('/delete/{product_id}', [ProductController::class, 'destroy'])->name('product.destroy');
+            Route::post('/scan-product-code', [ProductController::class, 'scanProductCode'])->name('product.scan');
         });
 
         Route::prefix('report')->group(function () {

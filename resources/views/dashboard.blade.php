@@ -52,6 +52,24 @@
                             <div>
                                 <x-primary-button class="mt-1">Search</x-primary-button>
                             </div>
+
+                            <!-- barcode scanner section -->
+                            <div class="mb-6 p-4 bg-white shadow-sm sm:rounded-lg">
+                                <h3 class="text-lg font-bold mb-4">Barcode Scanner</h3>
+                                <div class="flex items-center space-x-2">
+                                    <x-text-input
+                                        id="barcodeInput"
+                                        type="text"
+                                        class="block w-full"
+                                        placeholder="Scan barcode here"
+                                        autofocus
+                                        x-ref="barcodeInput"
+                                        @keydown.enter.prevent="handleBarcodeScan($event.target.value); $event.target.value = ''" />
+                                    <x-primary-button @click="handleBarcodeScan($refs.barcodeInput.value); $refs.barcodeInput.value = ''">
+                                        Search
+                                    </x-primary-button>
+                                </div>
+                            </div>
                         </div>
                     </form>
 
@@ -413,8 +431,45 @@
                     .catch(error => console.error(error));
             },
 
+            handleBarcodeScan(barcode) {
+                if (!barcode.trim()) return;
+
+                fetch("{{ route('product.scan') }}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        body: JSON.stringify({
+                            product_code: barcode
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success && data.product) {
+                            this.addToCart(
+                                data.product.product_id,
+                                data.product.product_name,
+                                data.product.product_qty
+                            );
+                            this.$refs.barcodeInput.focus(); // Refocus the scanner input
+                        } else {
+                            alert('Product not found for barcode: ' + barcode);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Error processing barcode');
+                    });
+            },
+
             init() {
                 this.fetchCart();
+
+                // Auto-focus barcode input on page load
+                this.$nextTick(() => {
+                    this.$refs.barcodeInput.focus();
+                });
             }
         };
     }
