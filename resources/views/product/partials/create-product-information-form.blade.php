@@ -50,7 +50,7 @@
 
         <div id="product_code_div">
             <x-input-label for="product_code" :value="__('Product Code')" />
-            <x-text-input id="product_code" name="product_code" type="text" class="mt-1 block w-full" required autofocus autocomplete="product_code" placeholder="Enter code" />
+            <x-text-input id="product_code" name="product_code" type="text" class="mt-1 block w-full" required autofocus autocomplete="off" placeholder="Scan barcode or enter manually" />
             <x-input-error class="mt-2" :messages="$errors->get('product_code')" />
         </div>
 
@@ -130,6 +130,39 @@
 </section>
 <script>
     $(document).ready(function() {
+        // Barcode scanner functionality
+        let lastScanTime = 0;
+        let scanData = '';
+
+        $('#product_code').on('keypress', function(e) {
+            const currentTime = new Date().getTime();
+
+            // If time between keypresses is short (less than 50ms), assume it's a scanner
+            if (currentTime - lastScanTime < 50) {
+                scanData += String.fromCharCode(e.which);
+            } else {
+                scanData = String.fromCharCode(e.which);
+            }
+
+            lastScanTime = currentTime;
+        });
+
+        $('#product_code').on('keydown', function(e) {
+            // When Enter key is pressed (scanners typically send an Enter after the barcode)
+            if (e.which === 13) {
+                e.preventDefault();
+
+                // Only process if we have scan data (to distinguish from manual Enter press)
+                if (scanData.length > 0) {
+                    $(this).val(scanData.trim());
+                    scanData = '';
+
+                    // Optionally move focus to next field
+                    $('#product_name').focus();
+                }
+            }
+        });
+
         function togglePhoneFields() {
             var productType = $("#product_type").val();
             if (productType == "0") {
@@ -149,9 +182,6 @@
         }
 
         togglePhoneFields();
-
-        $("#product_type").change(function() {
-            togglePhoneFields();
-        });
+        $("#product_type").change(togglePhoneFields);
     });
 </script>
