@@ -131,17 +131,17 @@
         function togglePhoneFields() {
             var productType = $("#product_type").val();
             if (productType == "0") {
-                $("#product_code_div, #product_brand_div, #product_model_div, #product_color_div, #product_ram_div, #product_rom_div").show();
+                $("#product_brand_div, #product_model_div, #product_color_div, #product_ram_div, #product_rom_div").show();
                 $("#product_qty_div").hide();
 
-                $("#product_code, #product_brand, #product_model, #product_color, #product_ram, #product_rom").attr("required", true);
+                $("#product_brand, #product_model, #product_color, #product_ram, #product_rom").attr("required", true);
                 $("#product_qty").removeAttr("required");
 
             } else {
-                $("#product_code_div, #product_brand_div, #product_model_div, #product_color_div, #product_ram_div, #product_rom_div").hide();
+                $("#product_brand_div, #product_model_div, #product_color_div, #product_ram_div, #product_rom_div").hide();
                 $("#product_qty_div").show();
 
-                $("#product_code, #product_brand, #product_model, #product_color, #product_ram, #product_rom").removeAttr("required");
+                $("#product_brand, #product_model, #product_color, #product_ram, #product_rom").removeAttr("required");
                 $("#product_qty").attr("required", true);
             }
         }
