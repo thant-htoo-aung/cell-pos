@@ -126,7 +126,7 @@
                                                 :disabled="item.qty >= item.stock"
                                                 :class="item.qty >= item.stock ? 'opacity-50 cursor-not-allowed' : ''">+</button>
                                             <!-- Currency Convert Button -->
-                                            <button class="px-3 py-2 bg-green-500 text-white rounded ml-2"
+                                            <button class="px-3 py-2 bg-green-500 text-white rounded mt-2"
                                                 @click="convertCurrency(id)">
                                                 Convert
                                             </button>
