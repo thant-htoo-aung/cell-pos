@@ -487,10 +487,10 @@
                 this.$nextTick(() => {
                     this.$refs.barcodeInput.focus();
 
-                    // Re-focus when clicking anywhere if focus is lost
-                    document.addEventListener('click', () => {
-                        this.$refs.barcodeInput.focus();
-                    });
+                    // // Re-focus when clicking anywhere if focus is lost
+                    // document.addEventListener('click', () => {
+                    //     this.$refs.barcodeInput.focus();
+                    // });
                 });
             }
         };
