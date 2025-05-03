@@ -8,13 +8,23 @@
     <div class="py-12" id="printable-area">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white shadow-sm sm:rounded-lg p-6">
-                <h3 class="text-2xl font-bold mb-4 text-center">Order Summary</h3>
+                <h3 class="text-2xl font-bold mb-4 text-center">{{ $setting->shop_name }}</h3>
 
                 <!-- Order Details -->
-                <div class="border p-4 mb-4 rounded-lg">
-                    <p><strong>Order Code:</strong> {{ $order->order_code }}</p>
-                    <p><strong>Order Date:</strong> {{ $order->created_at->format('d M Y, H:i A') }}</p>
-                    <p><strong>Cashier:</strong> {{ $user->name }}</p>
+                <div class="border p-4 mb-4 rounded-lg flex justify-between gap-4">
+                    <!-- Left Column -->
+                    <div class="w-full md:w-1/2">
+                        <p><strong>Email:</strong> {{ $setting->email }}</p>
+                        <p><strong>Phone:</strong> {{ $setting->shop_ph1 }}</p>
+                        <p><strong>Address:</strong> {{ $setting->shop_address }}</p>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="w-full md:w-1/2">
+                        <p><strong>Order Code:</strong> {{ $order->order_code }}</p>
+                        <p><strong>Order Date:</strong> {{ $order->created_at->format('d M Y, H:i A') }}</p>
+                        <p><strong>Cashier:</strong> {{ $user->name }}</p>
+                    </div>
                 </div>
 
                 <!-- THB Products -->

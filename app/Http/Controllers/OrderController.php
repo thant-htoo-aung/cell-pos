@@ -7,6 +7,7 @@ use App\Models\CurrencyRate;
 use App\Models\Order;
 use App\Models\OrderDetail;
 use App\Models\Product;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -134,12 +135,15 @@ class OrderController extends Controller
     public function view(Request $request, $order_id): View
     {
         $orderModel = new Order();
+        $settingModel = new Setting();
+        $setting = $settingModel->getSettingInfo(1);
         $order = $orderModel->getInfoByOrderId($order_id);
         $user = User::find($order->user_id);
         $order->order_detail = $order->orderDetail;
         return view('order.order', [
             'order' => $order,
             'user' => $user,
+            'setting' => $setting,
         ]);
     }
 }
