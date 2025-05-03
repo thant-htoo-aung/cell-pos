@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\CartController;
-use App\Http\Controllers\ConfigController;
 use App\Http\Controllers\CurrencyRateController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExportController;
@@ -10,8 +9,8 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SubCategoryController;
-use App\Http\Controllers\SystemController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->group(function () {
@@ -63,8 +62,9 @@ Route::middleware('auth')->group(function () {
             Route::get('/top-selling', [ReportController::class, 'topSellingReport'])->name('report.top_selling');
         });
 
-        Route::prefix('config')->group(function () {
-            Route::get('/', [ConfigController::class, 'index'])->name('config');
+        Route::prefix('setting')->group(function () {
+            Route::get('/', [SettingController::class, 'index'])->name('setting');
+            Route::patch('/update', [SettingController::class, 'update'])->name('setting.update');
         });
 
         Route::prefix('order')->group(function () {

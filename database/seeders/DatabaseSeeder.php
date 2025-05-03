@@ -50,5 +50,12 @@ class DatabaseSeeder extends Seeder
             'created_at' => now(),
             'updated_at' => now(),
         ]);
+
+        DB::table('t_setting')->insert([
+            'setting_id' => 1,
+            'shop_name' => 'CellPos',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
     }
 }

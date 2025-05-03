@@ -30,7 +30,7 @@
                     <x-nav-link :href="route('report')" :active="request()->routeIs('report')">
                         {{ __('Report') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('config')" :active="request()->routeIs('config')">
+                    <x-nav-link :href="route('setting')" :active="request()->routeIs('setting')">
                         {{ __('Setting') }}
                     </x-nav-link>
                 </div>
@@ -100,7 +100,7 @@
             <x-responsive-nav-link :href="route('report')" :active="request()->routeIs('report')">
                 {{ __('Report') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('config')" :active="request()->routeIs('config')">
+            <x-responsive-nav-link :href="route('setting')" :active="request()->routeIs('setting')">
                 {{ __('Setting') }}
             </x-responsive-nav-link>
         </div>
