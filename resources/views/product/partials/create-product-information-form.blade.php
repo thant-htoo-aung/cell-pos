@@ -27,9 +27,6 @@
             <x-input-label for="sub_category_id" :value="__('Select Sub Category')" />
             <x-select-input id="sub_category_id" name="sub_category_id">
                 <option value="" selected>------</option>
-                @foreach($sub_categories as $sub_category)
-                <option value="{{ $sub_category->sub_category_id }}">{{ $sub_category->sub_category_name }}</option>
-                @endforeach
             </x-select-input>
         </div>
 
@@ -183,5 +180,25 @@
 
         togglePhoneFields();
         $("#product_type").change(togglePhoneFields);
+
+        $('#main_category_id').on('change', function() {
+            var mainCategoryId = $(this).val();
+            var url = "{{ route('product.get-subcategories', ['main_category_id' => '__ID__']) }}".replace('__ID__', mainCategoryId);
+
+            if (mainCategoryId) {
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    success: function(data) {
+                        $('#sub_category_id').empty().append('<option value="">------</option>');
+                        $.each(data, function(key, value) {
+                            $('#sub_category_id').append('<option value="' + value.sub_category_id + '">' + value.sub_category_name + '</option>');
+                        });
+                    }
+                });
+            } else {
+                $('#sub_category_id').empty().append('<option value="">------</option>');
+            }
+        });
     });
 </script>

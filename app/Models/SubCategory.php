@@ -14,12 +14,18 @@ class SubCategory extends Model
     protected $primaryKey = ['sub_category_id'];
     protected $fillable   = [
         'sub_category_id',
+        'main_category_id',
         'sub_category_name',
     ];
 
     public function getAllSubCategories()
     {
         return SubCategory::orderBy('sub_category_id', 'asc');
+    }
+
+    public function getAllSubCategoriesByMain($main_category_id)
+    {
+        return SubCategory::where('main_category_id', $main_category_id)->orderBy('sub_category_id', 'asc');
     }
 
     public function getInfoBySubCategoryId($sub_category_id)
@@ -33,6 +39,7 @@ class SubCategory extends Model
         try {
             $sub_category = new SubCategory([
                 'sub_category_id' => $this->getNextSubCategoryId(),
+                'main_category_id' => $arr_data['main_category_id'],
                 'sub_category_name' => $arr_data['sub_category_name'] ?? null,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()

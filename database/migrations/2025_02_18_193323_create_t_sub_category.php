@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('t_sub_category', function (Blueprint $table) {
             $table->integer('sub_category_id');
+            $table->integer('main_category_id');
             $table->string('sub_category_name', 255)->nullable();
             $table->timestamps();
             $table->softDeletes();

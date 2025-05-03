@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SubCategoryUpdateRequest;
+use App\Models\MainCategory;
 use App\Models\SubCategory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -33,8 +34,10 @@ class SubCategoryController extends Controller
 
     public function add(Request $request): View
     {
+        $mainCategoryModel =  new MainCategory();
+        $main_categories = $mainCategoryModel->getAllMainCategories()->get();
         return view('sub_category.sub_category_add', [
-
+            'main_categories' => $main_categories,
         ]);
     }
 
@@ -42,8 +45,11 @@ class SubCategoryController extends Controller
     {
         $user_id = $request->user()->id;
         $sub_category = $this->getSubCategoryInfo($sub_category_id);
+        $mainCategoryModel =  new MainCategory();
+        $main_categories = $mainCategoryModel->getAllMainCategories()->get();
         return view('sub_category.sub_category_edit', [
             'sub_category' => $sub_category,
+            'main_categories' => $main_categories,
         ]);
     }
 
@@ -73,6 +79,7 @@ class SubCategoryController extends Controller
 
         // Update the sub category with the validated data
         $up_data['sub_category_id'] = $sub_category['sub_category_id'];
+        $up_data['main_category_id'] = $arr_data['main_category_id'];
         $up_data['sub_category_name'] = $arr_data['sub_category_name'];
         $result = $subCategoryModel->updateSubCategory($up_data);
 

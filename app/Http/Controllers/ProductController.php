@@ -56,7 +56,7 @@ class ProductController extends Controller
         $mainCategoryModel =  new MainCategory();
         $main_categories = $mainCategoryModel->getAllMainCategories()->get();
         $subCategoryModel =  new SubCategory();
-        $sub_categories = $subCategoryModel->getAllSubCategories()->get();
+        $sub_categories = $subCategoryModel->getAllSubCategoriesByMain($product->main_category_id)->get();
         $rams = $this->getRams();
         $roms = $this->getRoms();
         return view('product.product_edit', [
@@ -187,5 +187,11 @@ class ProductController extends Controller
             'success' => true,
             'product' => $product
         ]);
+    }
+
+    public function getSubcategories($mainCategoryId)
+    {
+        $subcategories = SubCategory::where('main_category_id', $mainCategoryId)->get();
+        return response()->json($subcategories);
     }
 }

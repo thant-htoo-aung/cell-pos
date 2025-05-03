@@ -14,6 +14,16 @@
         @method('patch')
 
         <div>
+            <x-input-label for="main_category_id" :value="__('Select Main Category')" />
+            <x-select-input id="main_category_id" name="main_category_id">
+                <option value="" selected>------</option>
+                @foreach($main_categories as $main_category)
+                    <option value="{{ $main_category->main_category_id }}" {{ $sub_category->main_category_id  == $main_category->main_category_id ? 'selected' : '' }}>{{ $main_category->main_category_name }}</option>
+                @endforeach
+            </x-select-input>
+        </div>
+
+        <div>
             <x-input-label for="sub_category_name" :value="__('Sub Category Name')" />
             <x-text-input id="sub_category_name" name="sub_category_name" type="text" class="mt-1 block w-full" :value="old('sub_category_name', $sub_category->sub_category_name)" required autofocus autocomplete="sub_category_name" placeholder="Enter sub category" />
             <x-input-error class="mt-2" :messages="$errors->get('sub_category_name')" />
