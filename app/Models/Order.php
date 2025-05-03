@@ -36,10 +36,11 @@ class Order extends Model
     public function createOrder($arr_data)
     {
         try {
+            $order_id = $this->getNextOrderId();
             $order = new Order([
                 'user_id' => $arr_data['user_id'],
-                'order_id' => $this->getNextOrderId(),
-                'order_code' => 'ORD-' . strtoupper(Str::random(8)),
+                'order_id' => $order_id,
+                'order_code' => 'ORD-' . str_pad($order_id, 6, '0', STR_PAD_LEFT), // e.g., ORD-000123
                 'discount_thb_amount' => $arr_data['discount_thb_amount'] ?? null,
                 'discount_mmk_amount' => $arr_data['discount_mmk_amount'] ?? null,
                 'total_thb_amount' => $arr_data['total_thb_amount'] ?? null,
