@@ -17,7 +17,6 @@ class DashboardController extends Controller
         $mainCategoryModel = new MainCategory();
         $main_categories = $mainCategoryModel->getAllMainCategories()->get();
         $subCategoryModel = new SubCategory();
-        $sub_categories = $subCategoryModel->getAllSubCategories()->get();
         $currencyRateModel = new CurrencyRate();
         $currecny_rate = $currencyRateModel->getCurrencyRate(1);
 
@@ -31,6 +30,9 @@ class DashboardController extends Controller
         // Filter by main category ID
         if ($request->has('main_category_id') && $request->main_category_id) {
             $filteredProducts->where('t_main_category.main_category_id', $request->main_category_id);
+            $sub_categories = $subCategoryModel->getAllSubCategoriesByMain($request->main_category_id)->get();
+        }else{
+            $sub_categories = $subCategoryModel->getAllSubCategories()->get();
         }
 
         // Filter by subcategory ID
@@ -42,7 +44,8 @@ class DashboardController extends Controller
         if ($request->has('search_word') && $request->search_word) {
             $search_word = strtolower($request->search_word);
             $filteredProducts->where(function ($query) use ($search_word) {
-                $query->whereRaw('LOWER(t_product.product_code) LIKE ?', ['%' . $search_word . '%']);
+                $query->whereRaw('LOWER(t_product.product_name) LIKE ?', ['%' . $search_word . '%'])
+                ->orWhereRaw('LOWER(t_product.product_code) LIKE ?', ['%' . $search_word . '%']);
             });
         }
 
