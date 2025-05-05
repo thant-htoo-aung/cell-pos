@@ -47,6 +47,7 @@
                                 @foreach ($order['products'] as $index => $product)
                                 @php
                                 $currency = $product['currency_type'] == 0 ? 'THB' : 'MMK';
+                                $converted_currency = $product['currency_type'] == 0 ? 'MMK' : 'THB';
                                 @endphp
                                 @if($index > 0)
                             <tr> @endif
@@ -54,6 +55,10 @@
                                 <td class="border border-gray-300 p-2">{{ $product['product_qty'] }}</td>
                                 <td class="border border-gray-300 p-2">
                                     {{ $product['total_sales'] }} {{ $currency }}
+                                    <br>
+                                    @if(!empty($product['converted_total']) && $product['converted_total'] != 0)
+                                    <span class="text-red-500">{{ $product['converted_total'] }} {{ $converted_currency }}</span>
+                                    @endif
                                 </td>
                             </tr>
                             @endforeach

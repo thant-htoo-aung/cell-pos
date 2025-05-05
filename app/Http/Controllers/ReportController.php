@@ -61,6 +61,7 @@ class ReportController extends Controller
                     'currency_type' => $item->currency_type,
                     'product_cost'  => $item->product_cost,
                     'product_price' => $item->product_price,
+                    'converted_total' => $item->converted_total,
                     'total_sales'   => number_format($totalSales, 2),
                 ];
 
