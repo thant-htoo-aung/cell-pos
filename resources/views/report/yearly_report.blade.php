@@ -34,18 +34,14 @@
                                 <th class="border border-gray-300 p-2">Month</th>
                                 <th class="border border-gray-300 p-2 text-right">Total Sales (THB)</th>
                                 <th class="border border-gray-300 p-2 text-right">Total Sales (MMK)</th>
-                                <th class="border border-gray-300 p-2 text-right">Total Profit (THB)</th>
-                                <th class="border border-gray-300 p-2 text-right">Total Profit (MMK)</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($monthlyReportData as $data)
                                 <tr>
                                     <td class="border border-gray-300 p-2">{{ $data['month'] }}</td>
-                                    <td class="border border-gray-300 p-2 text-right">{{ number_format($data['total_sales_thb'], 2) }} THB</td>
-                                    <td class="border border-gray-300 p-2 text-right">{{ number_format($data['total_sales_mmk'], 2) }} MMK</td>
-                                    <td class="border border-gray-300 p-2 text-right">{{ number_format($data['total_profit_thb'], 2) }} THB</td>
-                                    <td class="border border-gray-300 p-2 text-right">{{ number_format($data['total_profit_mmk'], 2) }} MMK</td>
+                                    <td class="border border-gray-300 p-2 text-right">{{ $data['total_sales_thb'] }}</td>
+                                    <td class="border border-gray-300 p-2 text-right">{{ $data['total_sales_mmk'] }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -56,8 +52,6 @@
                         <h3 class="text-lg font-semibold">Overall Annual Totals</h3>
                         <p class="font-semibold">Total Sales (THB): {{ $annualTotalSalesTHB }}</p>
                         <p class="font-semibold">Total Sales (MMK): {{ $annualTotalSalesMMK }}</p>
-                        <p class="font-semibold mt-2">Total Profit (THB): {{ $annualTotalProfitTHB }}</p>
-                        <p class="font-semibold">Total Profit (MMK): {{ $annualTotalProfitMMK }}</p>
                     </div>
                 </div>
             </div>

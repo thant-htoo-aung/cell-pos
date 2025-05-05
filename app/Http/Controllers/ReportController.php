@@ -148,62 +148,47 @@ class ReportController extends Controller
     public function yearlyReport(Request $request): View
     {
         $query = Order::with('orderDetail');
-
+    
         $year = $request->year ?? Carbon::now()->year;
         $query->whereYear('created_at', $year);
-
+    
         $orders = $query->get();
         $monthlyReportData = [];
-
+    
         $annualTotalSalesTHB = 0;
         $annualTotalSalesMMK = 0;
-        $annualTotalProfitTHB = 0;
-        $annualTotalProfitMMK = 0;
-
-        // Initialize each month in the report
+    
+        // Initialize each month
         for ($month = 1; $month <= 12; $month++) {
             $monthlyReportData[$month] = [
                 'month' => Carbon::createFromDate($year, $month, 1)->format('F'),
                 'total_sales_thb' => 0,
                 'total_sales_mmk' => 0,
-                'total_profit_thb' => 0,
-                'total_profit_mmk' => 0,
             ];
         }
-
+    
         foreach ($orders as $order) {
-            $orderMonth = (int) $order->created_at->format('m'); // Extract month number
-
-            foreach ($order->orderDetail as $item) {
-                $currencyType = $item->currency_type;
-                $totalSales = $item->product_price * $item->product_qty;
-                $totalCost = $item->product_cost * $item->product_qty;
-                $totalProfit = $totalSales - $totalCost;
-
-                // Update totals based on currency type
-                if ($currencyType == 0) { // THB
-                    $monthlyReportData[$orderMonth]['total_sales_thb'] += $totalSales;
-                    $monthlyReportData[$orderMonth]['total_profit_thb'] += $totalProfit;
-
-                    $annualTotalSalesTHB += $totalSales;
-                    $annualTotalProfitTHB += $totalProfit;
-                } else { // MMK
-                    $monthlyReportData[$orderMonth]['total_sales_mmk'] += $totalSales;
-                    $monthlyReportData[$orderMonth]['total_profit_mmk'] += $totalProfit;
-
-                    $annualTotalSalesMMK += $totalSales;
-                    $annualTotalProfitMMK += $totalProfit;
-                }
-            }
+            $month = (int)$order->created_at->format('m');
+    
+            // Get total sales directly from order table
+            $monthlyReportData[$month]['total_sales_thb'] += $order->total_thb_amount ?? 0;
+            $monthlyReportData[$month]['total_sales_mmk'] += $order->total_mmk_amount ?? 0;
+    
+            $annualTotalSalesTHB += $order->total_thb_amount ?? 0;
+            $annualTotalSalesMMK += $order->total_mmk_amount ?? 0;
         }
-
+    
+        // Format the output
+        foreach ($monthlyReportData as $month => $data) {
+            $monthlyReportData[$month]['total_sales_thb'] = number_format($data['total_sales_thb'], 2) . ' THB';
+            $monthlyReportData[$month]['total_sales_mmk'] = number_format($data['total_sales_mmk'], 2) . ' MMK';
+        }
+    
         return view('report.yearly_report', [
             'year' => $year,
             'monthlyReportData' => $monthlyReportData,
             'annualTotalSalesTHB' => number_format($annualTotalSalesTHB, 2) . ' THB',
             'annualTotalSalesMMK' => number_format($annualTotalSalesMMK, 2) . ' MMK',
-            'annualTotalProfitTHB' => number_format($annualTotalProfitTHB, 2) . ' THB',
-            'annualTotalProfitMMK' => number_format($annualTotalProfitMMK, 2) . ' MMK',
         ]);
     }
 
