@@ -64,7 +64,7 @@
                                 {{ number_format($item->total, 2) }} THB
                                 <br>
                                 @if(!empty($item->converted_total) && $item->converted_total != 0)
-                                <span class="text-red-500">{{ number_format($item->converted_total, 2) }} THB</span>
+                                <span class="text-red-500">{{ number_format($item->converted_total, 2) }} MMK</span>
                                 @endif
                             </td>
                         </tr>
@@ -113,7 +113,7 @@
                                 {{ number_format($item->total, 2) }} MMK
                                 <br>
                                 @if(!empty($item->converted_total) && $item->converted_total != 0)
-                                <span class="text-red-500">{{ number_format($item->converted_total, 2) }} MMK</span>
+                                <span class="text-red-500">{{ number_format($item->converted_total, 2) }} THB</span>
                                 @endif
                             </td>
                         </tr>
