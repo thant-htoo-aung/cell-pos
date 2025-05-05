@@ -57,7 +57,7 @@
                                     {{ $product['total_sales'] }} {{ $currency }}
                                     <br>
                                     @if(!empty($product['converted_total']) && $product['converted_total'] != 0)
-                                    <span class="text-red-500">{{ $product['converted_total'] }} {{ $converted_currency }} (Converted)</span>
+                                    <span class="text-blue-500">{{ $product['converted_total'] }} {{ $converted_currency }} (Converted)</span>
                                     @endif
                                 </td>
                             </tr>

@@ -37,8 +37,10 @@
                                 <td class="border border-gray-300 p-2">{{ $order['order_code'] }}</td>
                                 <td class="border border-gray-300 p-2">{{ $order['order_date'] }}</td>
                                 <td class="border border-gray-300 p-2 text-right">
-                                    <p>{{ $order['total_sales_thb'] ?? '0.00 THB' }}</p>
-                                    <p>{{ $order['total_sales_mmk'] ?? '0.00 MMK' }}</p>
+                                    <p>{{ $order['total_thb_amount'] ?? '0.00 THB' }}</p>
+                                    <p>{{ $order['total_mmk_amount'] ?? '0.00 MMK' }}</p>
+                                    <p class="text-red-500">{{ $order['discount_thb_amount'] ?? '0.00' }} Discount</p>
+                                    <p class="text-red-500">{{ $order['discount_mmk_amount'] ?? '0.00' }} Discount</p>
                                 </td>
                             </tr>
                             @endforeach

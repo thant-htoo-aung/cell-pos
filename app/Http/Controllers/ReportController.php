@@ -108,33 +108,21 @@ class ReportController extends Controller
         foreach ($orders as $order) {
             $orderId = $order->order_id;
 
+            // Calculate total sales directly from order table
+            $overallTotalSalesTHB += $order->total_thb_amount ?? 0;
+            $overallTotalSalesMMK += $order->total_mmk_amount ?? 0;
+
             if (!isset($groupedReportData[$orderId])) {
                 $groupedReportData[$orderId] = [
                     'order_id' => $orderId,
                     'order_code' => $order->order_code,
                     'order_date' => $order->created_at->format('Y-m-d H:i:s'),
-                    'total_sales_thb' => 0,
-                    'total_sales_mmk' => 0,
+                    'discount_thb_amount' => number_format((float)$order->discount_thb_amount, 2). ' THB',
+                    'discount_mmk_amount' => number_format((float)$order->discount_mmk_amount, 2). ' MMK',
+                    'total_thb_amount' => number_format((float)$order->total_thb_amount, 2). ' THB',
+                    'total_mmk_amount' => number_format((float)$order->total_mmk_amount, 2). ' MMk',
                 ];
             }
-
-            foreach ($order->orderDetail as $item) {
-                $currencyType = $item->currency_type;
-                $totalSales = $item->product_price * $item->product_qty;
-
-                // Update totals based on currency type
-                if ($currencyType == 0) {  // THB
-                    $groupedReportData[$orderId]['total_sales_thb'] += $totalSales;
-                    $overallTotalSalesTHB += $totalSales;
-                } else {  // MMK
-                    $groupedReportData[$orderId]['total_sales_mmk'] += $totalSales;
-                    $overallTotalSalesMMK += $totalSales;
-                }
-            }
-
-            // Format totals per order
-            $groupedReportData[$orderId]['total_sales_thb'] = number_format($groupedReportData[$orderId]['total_sales_thb'], 2) . ' THB';
-            $groupedReportData[$orderId]['total_sales_mmk'] = number_format($groupedReportData[$orderId]['total_sales_mmk'], 2) . ' MMK';
         }
 
         // Convert to indexed array for pagination
