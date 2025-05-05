@@ -12,6 +12,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
@@ -140,6 +141,100 @@ class OrderController extends Controller
         $order = $orderModel->getInfoByOrderId($order_id);
         $user = User::find($order->user_id);
         $order->order_detail = $order->orderDetail;
+    
+        // 📁 Create directory
+        $dateFolder = now()->format('Y-m-d');
+        $fileName = $order->order_code . '.csv';
+        $directory = storage_path("app/orders/{$dateFolder}");
+        if (!File::exists($directory)) {
+            File::makeDirectory($directory, 0755, true);
+        }
+        $csvPath = "{$directory}/{$fileName}";
+    
+        // Start writing CSV
+        $csvData = [];
+    
+        // Order 
+    
+        $csvData[] = ['Order Code', $order->order_code];
+        $csvData[] = ['Order Date', $order->created_at];
+        $csvData[] = ['Cashier', $user->name];
+        $csvData[] = [];
+    
+        // THB Products
+        $thbItems = $order->order_detail->where('currency_type', 0);
+        if ($thbItems->isNotEmpty()) {
+            $csvData[] = ['THB Products'];
+            $csvData[] = ['#', 'Product', 'Quantity', 'Price (THB)', 'Total (THB)', 'Converted Total (THB)'];
+    
+            foreach ($thbItems as $index => $item) {
+                $productName = $item->product_type == 0
+                    ? "{$item->product_brand}, {$item->product_model}, {$item->product_color}, {$item->product_ram}, {$item->product_rom} | {$item->product_code}"
+                    : $item->product_name;
+    
+                $csvData[] = [
+                    $index + 1,
+                    $productName,
+                    $item->product_qty,
+                    number_format($item->product_price, 2),
+                    number_format($item->total, 2),
+                    $item->converted_total ? number_format($item->converted_total, 2) : '-'
+                ];
+            }
+    
+            // THB Discounts and Totals
+            $csvData[] = [];
+            if ($order->discount_thb_amount != 0) {
+                $csvData[] = ['Discount (THB)', number_format($order->discount_thb_amount, 2)];
+            }
+            $csvData[] = ['Net Total (THB)', number_format($order->total_thb_amount, 2)];
+            $csvData[] = [];
+        }
+    
+        // MMK Products
+        $mmkItems = $order->order_detail->where('currency_type', 1);
+        if ($mmkItems->isNotEmpty()) {
+            $csvData[] = ['MMK Products'];
+            $csvData[] = ['#', 'Product', 'Quantity', 'Price (MMK)', 'Total (MMK)', 'Converted Total (MMK)'];
+    
+            foreach ($mmkItems as $index => $item) {
+                $productLines = [];
+                $productLines[] = "Name: {$item->product_name}";
+                if ($item->product_type == 0) {
+                    $productLines[] = "IMEI: {$item->product_code}";
+                    $productLines[] = "Brand: {$item->product_brand}";
+                    $productLines[] = "Model: {$item->product_model}";
+                    $productLines[] = "Color: {$item->product_color}";
+                    $productLines[] = "Ram: {$item->product_ram}";
+                    $productLines[] = "Storage: {$item->product_rom}";
+                }
+                $productDesc = implode(" | ", $productLines);
+    
+                $csvData[] = [
+                    $index + 1,
+                    $productDesc,
+                    $item->product_qty,
+                    number_format($item->product_price, 2),
+                    number_format($item->total, 2),
+                    $item->converted_total ? number_format($item->converted_total, 2) : '-'
+                ];
+            }
+    
+            // MMK Discounts and Totals
+            $csvData[] = [];
+            if ($order->discount_mmk_amount != 0) {
+                $csvData[] = ['Discount (MMK)', number_format($order->discount_mmk_amount, 2)];
+            }
+            $csvData[] = ['Net Total (MMK)', number_format($order->total_mmk_amount, 2)];
+        }
+    
+        // Write CSV
+        $handle = fopen($csvPath, 'w');
+        foreach ($csvData as $row) {
+            fputcsv($handle, $row);
+        }
+        fclose($handle);
+    
         return view('order.order', [
             'order' => $order,
             'user' => $user,
