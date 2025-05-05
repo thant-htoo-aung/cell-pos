@@ -79,8 +79,10 @@
                             <tr class="bg-gray-200 font-semibold">
                                 <td colspan="2" class="border border-gray-300 p-2 text-right">Total:</td>
                                 <td class="border border-gray-300 p-2">
-                                    <p>{{ $order['total_sales_thb'] ?? '0.00 THB' }}</p>
-                                    <p>{{ $order['total_sales_mmk'] ?? '0.00 MMK' }}</p>
+                                    <p>{{ $order['total_thb_amount'] ?? '0.00 THB' }}</p>
+                                    <p>{{ $order['total_mmk_amount'] ?? '0.00 MMK' }}</p>
+                                    <p class="text-red-500">{{ $order['discount_thb_amount'] ?? '0.00' }} THB</p>
+                                    <p class="text-red-500">{{ $order['discount_mmk_amount'] ?? '0.00' }} THB</p>
                                 </td>
                                 <td class="border border-gray-300 p-2">
                                     <p>{{ $order['total_cost_thb'] ?? '0.00 THB' }}</p>

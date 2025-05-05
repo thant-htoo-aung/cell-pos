@@ -213,8 +213,10 @@ class ReportController extends Controller
                     'order_id' => $orderId,
                     'order_code' => $order->order_code,
                     'order_date' => $order->created_at->format('Y-m-d H:i:s'),
-                    'total_sales_thb' => 0,  // Separate total for THB
-                    'total_sales_mmk' => 0,  // Separate total for MMK
+                    'total_thb_amount' => number_format((float)$order->total_thb_amount, 2). ' THB',
+                    'total_mmk_amount' => number_format((float)$order->total_mmk_amount, 2). ' MMk',
+                    'discount_thb_amount' => $order->discount_thb_amount,
+                    'discount_mmk_amount' => $order->discount_mmk_amount,
                     'total_cost_thb' => 0,   // Separate total for THB
                     'total_cost_mmk' => 0,   // Separate total for MMK
                     'total_profit_thb' => 0, // Separate total for THB
@@ -244,23 +246,19 @@ class ReportController extends Controller
 
                 // Update total values based on currency type
                 if ($currencyType == 0) {  // THB
-                    $groupedReportData[$orderId]['total_sales_thb'] += $totalSales;
                     $groupedReportData[$orderId]['total_cost_thb'] += $totalCost;
                     $groupedReportData[$orderId]['total_profit_thb'] += $totalProfit;
                 } else {  // MMK
-                    $groupedReportData[$orderId]['total_sales_mmk'] += $totalSales;
                     $groupedReportData[$orderId]['total_cost_mmk'] += $totalCost;
                     $groupedReportData[$orderId]['total_profit_mmk'] += $totalProfit;
                 }
             }
 
             // Add currency labels to the totals
-            $groupedReportData[$orderId]['total_sales_thb'] = number_format($groupedReportData[$orderId]['total_sales_thb'], 2) . ' THB';
-            $groupedReportData[$orderId]['total_sales_mmk'] = number_format($groupedReportData[$orderId]['total_sales_mmk'], 2) . ' MMK';
             $groupedReportData[$orderId]['total_cost_thb'] = number_format($groupedReportData[$orderId]['total_cost_thb'], 2) . ' THB';
             $groupedReportData[$orderId]['total_cost_mmk'] = number_format($groupedReportData[$orderId]['total_cost_mmk'], 2) . ' MMK';
-            $groupedReportData[$orderId]['total_profit_thb'] = number_format($groupedReportData[$orderId]['total_profit_thb'], 2) . ' THB';
-            $groupedReportData[$orderId]['total_profit_mmk'] = number_format($groupedReportData[$orderId]['total_profit_mmk'], 2) . ' MMK';
+            $groupedReportData[$orderId]['total_profit_thb'] = number_format($groupedReportData[$orderId]['total_profit_thb'] - $groupedReportData[$orderId]['discount_thb_amount'], 2) . ' THB';
+            $groupedReportData[$orderId]['total_profit_mmk'] = number_format($groupedReportData[$orderId]['total_profit_mmk'] - $groupedReportData[$orderId]['discount_mmk_amount'], 2) . ' MMK';
         }
 
         // Convert to indexed array for pagination
