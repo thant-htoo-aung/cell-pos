@@ -24,36 +24,41 @@ class ReportController extends Controller
     public function dailyReport(Request $request): View
     {
         $query = Order::with('orderDetail');
-
+    
         $currentDate = Carbon::now();
         $date = $request->input('date', $currentDate->toDateString());
         $query->whereDate('created_at', $date);
-
+    
         $orders = $query->get();
         $groupedReportData = [];
-
+    
         $overallTotalSalesTHB = 0;
         $overallTotalSalesMMK = 0;
-
+    
         foreach ($orders as $order) {
             $orderId = $order->order_id;
-
+    
+            // Calculate total sales directly from order table
+            $overallTotalSalesTHB += $order->total_thb_amount ?? 0;
+            $overallTotalSalesMMK += $order->total_mmk_amount ?? 0;
+    
             if (!isset($groupedReportData[$orderId])) {
                 $groupedReportData[$orderId] = [
                     'order_id' => $orderId,
                     'order_code' => $order->order_code,
                     'order_date' => $order->created_at->format('Y-m-d H:i:s'),
-                    'total_sales_thb' => 0,
-                    'total_sales_mmk' => 0,
+                    'discount_thb_amount' => number_format((float)$order->discount_thb_amount, 2). ' THB',
+                    'discount_mmk_amount' => number_format((float)$order->discount_mmk_amount, 2). ' MMK',
+                    'total_thb_amount' => number_format((float)$order->total_thb_amount, 2). ' THB',
+                    'total_mmk_amount' => number_format((float)$order->total_mmk_amount, 2). ' MMk',
                     'products' => [],
                 ];
             }
-
+    
             foreach ($order->orderDetail as $item) {
                 $currencyType = $item->currency_type;
                 $totalSales = $item->product_price * $item->product_qty;
-
-                // Add product details
+    
                 $groupedReportData[$orderId]['products'][] = [
                     'product_id'    => $item->product_id,
                     'product_name'  => $item->product_name ?? 'Unknown Product',
@@ -62,27 +67,14 @@ class ReportController extends Controller
                     'product_cost'  => $item->product_cost,
                     'product_price' => $item->product_price,
                     'converted_total' => $item->converted_total,
-                    'total_sales'   => number_format($totalSales, 2),
+                    'total_sales'   => number_format((float)$totalSales, 2),
                 ];
-
-                // Update totals based on currency type
-                if ($currencyType == 0) {  // THB
-                    $groupedReportData[$orderId]['total_sales_thb'] += $totalSales;
-                    $overallTotalSalesTHB += $totalSales;
-                } else {  // MMK
-                    $groupedReportData[$orderId]['total_sales_mmk'] += $totalSales;
-                    $overallTotalSalesMMK += $totalSales;
-                }
             }
-
-            // Format totals per order
-            $groupedReportData[$orderId]['total_sales_thb'] = number_format($groupedReportData[$orderId]['total_sales_thb'], 2) . ' THB';
-            $groupedReportData[$orderId]['total_sales_mmk'] = number_format($groupedReportData[$orderId]['total_sales_mmk'], 2) . ' MMK';
         }
-
+    
         // Convert to indexed array for pagination
         $groupedReportData = array_values($groupedReportData);
-
+    
         // Paginate the report data
         $perPage = 10;
         $currentPage = LengthAwarePaginator::resolveCurrentPage();
@@ -91,11 +83,11 @@ class ReportController extends Controller
             'path' => LengthAwarePaginator::resolveCurrentPath(),
             'query' => $request->query(),
         ]);
-
+    
         return view('report.daily_report', [
             'reportData' => $paginatedData,
-            'overallTotalSalesTHB' => number_format($overallTotalSalesTHB, 2) . ' THB',
-            'overallTotalSalesMMK' => number_format($overallTotalSalesMMK, 2) . ' MMK',
+            'overallTotalSalesTHB' => number_format((float)$overallTotalSalesTHB, 2) . ' THB',
+            'overallTotalSalesMMK' => number_format((float)$overallTotalSalesMMK, 2) . ' MMK',
         ]);
     }
 
