@@ -126,6 +126,8 @@
                 <p class="mt-2 flex justify-end"><strong>Net Amount (MMK):</strong> {{ number_format($order->total_mmk_amount, 2) }} MMK</p>
                 @endif
 
+                <h3 class="text-2xl font-bold mb-4 text-center">{{ $setting->shop_text }}</h3>
+
                 <!-- Print Button -->
                 <div class="mt-6 text-center">
                     <button id="print-btn" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
