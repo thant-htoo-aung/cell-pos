@@ -67,6 +67,8 @@
                     <div class="bg-white shadow-sm sm:rounded-lg p-4">
                         <h3 class="text-lg font-bold">Product List</h3>
                         {{ $filteredProducts->appends(request()->query())->links() }}
+
+                        <!-- Table headers placed above categories -->
                         <table class="w-full text-sm text-left text-gray-500 mt-4 mb-4">
                             <thead class="bg-gray-50 font-medium text-gray-900 uppercase">
                                 <tr>
@@ -75,24 +77,42 @@
                                     <th class="px-6 py-4">Action</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                @foreach($filteredProducts as $product)
-                                <tr class="border-b border-gray-200 hover:bg-gray-100 cursor-pointer">
-                                    <td class="px-6 py-4">{{ $product->product_name }}</td>
-                                    <td class="px-6 py-4">{{ $product->product_qty }}</td>
-                                    <td class="px-6 py-4">
-                                        <button
-                                            class="px-3 py-2 bg-blue-500 text-white rounded"
-                                            @click="addToCart({{ $product->product_id }}, '{{ $product->product_name }}', {{ $product->product_qty }})"
-                                            :disabled="cart[{{ $product->product_id }}]?.qty >= 1"
-                                            :class="cart[{{ $product->product_id }}]?.qty >= 1 ? 'opacity-50 cursor-not-allowed' : ''">
-                                            Add
-                                        </button>
-                                    </td>
-                                </tr>
-                                @endforeach
-                            </tbody>
                         </table>
+
+                        <!-- Group products by main category -->
+                        @foreach($main_categories as $main_category)
+                        @php
+                        $categoryProducts = $filteredProducts->where('main_category_id', $main_category->main_category_id);
+                        @endphp
+
+                        @if($categoryProducts->count() > 0)
+                        <div class="mt-2 mb-6">
+                            <h4 class="font-bold text-lg bg-gray-100 p-2 rounded">
+                                {{ $main_category->main_category_name }}
+                            </h4>
+                            <table class="w-full text-sm text-left text-gray-500 mt-2">
+                                <tbody>
+                                    @foreach($categoryProducts as $product)
+                                    <tr class="border-b border-gray-200 hover:bg-gray-100 cursor-pointer">
+                                        <td class="px-6 py-4">{{ $product->product_name }}</td>
+                                        <td class="px-6 py-4">{{ $product->product_qty }}</td>
+                                        <td class="px-6 py-4">
+                                            <button
+                                                class="px-3 py-2 bg-blue-500 text-white rounded"
+                                                @click="addToCart({{ $product->product_id }}, '{{ $product->product_name }}', {{ $product->product_qty }})"
+                                                :disabled="cart[{{ $product->product_id }}]?.qty >= 1"
+                                                :class="cart[{{ $product->product_id }}]?.qty >= 1 ? 'opacity-50 cursor-not-allowed' : ''">
+                                                Add
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                        @endif
+                        @endforeach
+
                         {{ $filteredProducts->appends(request()->query())->links() }}
                     </div>
                 </div>
