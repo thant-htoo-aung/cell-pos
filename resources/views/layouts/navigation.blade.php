@@ -15,6 +15,7 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    @if($auth_user->authority_level == 9 || $auth_user->authority_level == 1)
                     <x-nav-link :href="route('main_category')" :active="request()->routeIs('main_category')">
                         {{ __('Main Category') }}
                     </x-nav-link>
@@ -33,6 +34,7 @@
                     <x-nav-link :href="route('setting')" :active="request()->routeIs('setting')">
                         {{ __('Setting') }}
                     </x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -88,6 +90,7 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            @if($auth_user->authority_level == 9 || $auth_user->authority_level == 1)
             <x-responsive-nav-link :href="route('main_category')" :active="request()->routeIs('main_category')">
                 {{ __('Main Category') }}
             </x-responsive-nav-link>
@@ -103,6 +106,7 @@
             <x-responsive-nav-link :href="route('setting')" :active="request()->routeIs('setting')">
                 {{ __('Setting') }}
             </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->

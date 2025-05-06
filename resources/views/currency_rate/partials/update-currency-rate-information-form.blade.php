@@ -15,7 +15,7 @@
 
         <div>
             <x-input-label for="thb_rate" :value="__('THB Rate')" />
-            <x-text-input id="thb_rate" name="thb_rate" type="number" class="mt-1 block w-full" :value="old('thb_rate', $currency_rate->thb_rate)"  required autofocus autocomplete="thb_rate" placeholder="Enter THB Rate" />
+            <x-text-input id="thb_rate" name="thb_rate" type="number" class="mt-1 block w-full" :value="old('thb_rate', $currency_rate->thb_rate)"  required autofocus autocomplete="thb_rate" placeholder="Enter THB Rate" readonly/>
             <x-input-error class="mt-2" :messages="$errors->get('thb_rate')" />
         </div>
 
