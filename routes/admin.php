@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BackupController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CurrencyRateController;
 use App\Http\Controllers\DashboardController;
@@ -87,5 +88,7 @@ Route::middleware('auth')->group(function () {
         Route::prefix('export')->middleware('authority:9,1')->group(function () {
             Route::get('/daily-report-csv', [ExportController::class, 'exportDailyReportCSV'])->name('daily_report_csv');
         });
+
+        Route::get('/backup', [BackupController::class, 'createBackup'])->name('backup.create');
     });
 });

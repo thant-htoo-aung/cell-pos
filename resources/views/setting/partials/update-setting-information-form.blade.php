@@ -68,4 +68,90 @@
             @endif
         </div>
     </form>
+
+    <div class="mt-8">
+        <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">
+            {{ __('Database Backup') }}
+        </h3>
+
+        <div class="mt-4">
+            <button id="backupBtn" type="button"
+                class="inline-flex items-center px-4 py-2 bg-green-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-green-700 focus:bg-green-700 active:bg-green-900 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition ease-in-out duration-150">
+                {{ __('Create Database Backup') }}
+            </button>
+
+            <div id="backupStatus" class="mt-2 hidden">
+                <div id="backupLoading" class="flex items-center hidden">
+                    <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span class="text-sm text-gray-600 dark:text-gray-400">{{ __('Creating backup...') }}</span>
+                </div>
+                <div id="backupSuccess" class="hidden text-sm text-green-600 dark:text-green-400"></div>
+                <div id="backupError" class="hidden text-sm text-red-600 dark:text-red-400"></div>
+            </div>
+        </div>
+    </div>
 </section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const backupBtn = document.getElementById('backupBtn');
+        const backupStatus = document.getElementById('backupStatus');
+        const backupLoading = document.getElementById('backupLoading');
+        const backupSuccess = document.getElementById('backupSuccess');
+        const backupError = document.getElementById('backupError');
+
+        backupBtn.addEventListener('click', function() {
+            // Reset status messages
+            backupStatus.classList.remove('hidden');
+            backupLoading.classList.remove('hidden');
+            backupSuccess.classList.add('hidden');
+            backupError.classList.add('hidden');
+
+            // Disable button during backup
+            backupBtn.disabled = true;
+            backupBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            // Make AJAX request
+            fetch('{{ route("backup.create") }}', {
+                    method: 'GET',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    backupLoading.classList.add('hidden');
+
+                    if (data.success) {
+                        backupSuccess.textContent = data.message;
+                        backupSuccess.classList.remove('hidden');
+
+                        // Reload the page after 2 seconds
+                        setTimeout(() => {
+                            window.location.reload();
+                        }, 2000);
+                    } else {
+                        throw new Error(data.message || 'Backup failed');
+                    }
+                })
+                .catch(error => {
+                    backupLoading.classList.add('hidden');
+                    backupError.textContent = error.message;
+                    backupError.classList.remove('hidden');
+                })
+                .finally(() => {
+                    backupBtn.disabled = false;
+                    backupBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                });
+        });
+    });
+</script>
