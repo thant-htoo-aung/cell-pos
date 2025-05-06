@@ -70,7 +70,7 @@
     </form>
 
     <div class="mt-8">
-        <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">
+        <h3 class="text-lg font-medium text-gray-900">
             {{ __('Database Backup') }}
         </h3>
 

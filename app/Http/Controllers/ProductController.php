@@ -19,8 +19,11 @@ class ProductController extends Controller
         $user = $request->user();
         $productModel = new Product();
         $products = $productModel->getAllProducts();
+        $mainCategoryModel =  new MainCategory();
+        $main_categories = $mainCategoryModel->getAllMainCategories()->get();
         return view('product.product', [
             'products' => $products,
+            'main_categories' => $main_categories,
         ]);
     }
 

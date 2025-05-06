@@ -11,10 +11,20 @@
             {{ $products->links() }}
 
             <div x-data="{ selectedProduct: null }" class="bg-white overflow-hidden shadow-sm sm:rounded-lg mt-2 mb-2">
-                @forelse($products as $product)
+                @foreach($main_categories as $main_category)
+                @php
+                $categoryProducts = $products->where('main_category_id', $main_category->main_category_id);
+                @endphp
+
+                @if($categoryProducts->count() > 0)
+                <div class="p-4 bg-gray-100 border-b border-gray-200">
+                    <h3 class="font-semibold text-lg">{{ $main_category->main_category_name }}</h3>
+                </div>
+
+                @foreach($categoryProducts as $product)
                 <div class="p-6 text-gray-900 flex justify-between items-center border-b border-gray-200">
                     <div class="w-50">
-                        {{$product->product_name}}
+                        {{ $product->product_name }}
                     </div>
                     <div>
                         <a href="{{ route('product.edit', ['product_id' => $product->product_id]) }}">
@@ -25,11 +35,15 @@
                         </x-danger-button>
                     </div>
                 </div>
-                @empty
+                @endforeach
+                @endif
+                @endforeach
+
+                @if($products->count() === 0)
                 <div class="p-6 text-gray-500">
                     No products found.
                 </div>
-                @endforelse
+                @endif
 
                 <x-modal name="confirm-product-deletion" :show="$errors->productDeletion->isNotEmpty()" focusable>
                     <form method="post" x-bind:action="'{{ route('product.destroy', '') }}/' + selectedProduct?.product_id" class="p-6">
