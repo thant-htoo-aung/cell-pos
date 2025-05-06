@@ -72,9 +72,9 @@
                         <table class="w-full text-sm text-left text-gray-500 mt-4 mb-4">
                             <thead class="bg-gray-50 font-medium text-gray-900 uppercase">
                                 <tr>
-                                    <th class="px-6 py-4">Name</th>
-                                    <th class="px-6 py-4">Stock</th>
-                                    <th class="px-6 py-4">Action</th>
+                                    <th class="px-6 py-4 text-start">Name</th>
+                                    <th class="px-6 py-4 text-center">Stock</th>
+                                    <th class="px-6 py-4 text-end">Action</th>
                                 </tr>
                             </thead>
                         </table>
@@ -94,15 +94,18 @@
                                 <tbody>
                                     @foreach($categoryProducts as $product)
                                     <tr class="border-b border-gray-200 hover:bg-gray-100 cursor-pointer">
-                                        <td class="px-6 py-4">{{ $product->product_name }}</td>
-                                        <td class="px-6 py-4">{{ $product->product_qty }}</td>
-                                        <td class="px-6 py-4">
+                                        <td class="px-6 py-4 text-start">{{ $product->product_name }}</td>
+                                        <td class="px-6 py-4 text-center">{{ $product->product_qty }}</td>
+                                        <td class="px-6 py-4 text-end">
                                             <button
                                                 class="px-3 py-2 bg-blue-500 text-white rounded"
                                                 @click="addToCart({{ $product->product_id }}, '{{ $product->product_name }}', {{ $product->product_qty }})"
                                                 :disabled="cart[{{ $product->product_id }}]?.qty >= 1"
                                                 :class="cart[{{ $product->product_id }}]?.qty >= 1 ? 'opacity-50 cursor-not-allowed' : ''">
                                                 Add
+                                            </button>
+                                            <button class="px-3 py-2 bg-green-500 text-white rounded" onclick="window.location='{{ route('product.view', ['product_id' => $product->product_id]) }}'">
+                                                View
                                             </button>
                                         </td>
                                     </tr>
