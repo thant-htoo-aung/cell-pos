@@ -149,11 +149,18 @@ class ProductController extends Controller
     public function getRams()
     {
         $rams = [
-            '0' => '2 GB',
-            '1' => '4 GB',
-            '2' => '6 GB',
-            '3' => '8 GB',
-            '4' => '12 GB',
+            '0' => '1 GB',
+            '1' => '2 GB',
+            '2' => '3 GB',
+            '3' => '4 GB',
+            '4' => '5 GB',
+            '5' => '6 GB',
+            '6' => '7 GB',
+            '7' => '8 GB',
+            '8' => '9 GB',
+            '9' => '10 GB',
+            '10' => '11 GB',
+            '11' => '12 GB',
         ];
 
         return $rams;
