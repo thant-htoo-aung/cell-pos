@@ -1,0 +1,56 @@
+<?php
+
+return [
+    'dashboard' => 'Dashboard',
+    'main_category' => 'Main Cateogry',
+    'sub_category' => 'Sub Category',
+    'product' => 'Product',
+    'currency_rate' => 'Currency Rate',
+    'report' => 'Report',
+    'setting' => 'Setting',
+    'profile' => 'Profile',
+
+    'filter_product' => 'Filter Products',
+    'select_main_category' => 'Select Main Category',
+    'select_sub_category' => 'Select Sub Category',
+    'search_by_name_or_keyword' => 'Search by name or keyword',
+    'product_list' => 'Product List',
+
+    'name' => 'Name',
+    'stock' => 'Stock',
+    'action' => 'Action',
+    'cart' => 'Cart',
+    'qty' => 'Qty',
+    'price' => 'Price',
+
+    'empty_cart' => 'Cart is empty.',
+    'empty_main_category' => 'No main categories found.',
+    'empty_sub_category' => 'No sub categories found.',
+    'empty_product' => 'No products found.',
+
+    'want_to_delete' => 'Are you sure you want to delete',
+    'delete_main_category' => 'Delete Main Category',
+    'delete_sub_category' => 'Delete Sub Category',
+    'delete_product' => 'Delete Product',
+
+    'add' => 'Add',
+    'view' => 'View',
+    'edit' => 'Edit',
+    'delete' => 'Delete',
+    'cancel' => 'Cancel',
+    'back' => 'Back',
+    'log_out' => 'Log Out',
+    'search' => 'Search',
+    'convert' => 'Convert',
+    'save' => 'Save',
+    'saved' => 'Saved.',
+
+    'main_category_information' => 'Main Category Information',
+    'sub_category_information' => 'Sub Category Information',
+    'update_your_main_category_information' => 'Update your main category information.',
+    'update_your_sub_category_information' => 'Update your sub category information.',
+    'main_category_name' => 'Main Category Name',
+    'sub_category_name' => 'Sub Category Name',
+    'enter_main_category_name' => 'Enter Main Category Name',
+    'enter_sub_category_name' => 'Enter Sub Category Name',
+];

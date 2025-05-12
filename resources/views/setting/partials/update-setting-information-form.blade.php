@@ -9,6 +9,29 @@
         </p>
     </header>
 
+    <!-- Language Switcher -->
+    <div class="mb-6">
+        <x-input-label :value="__('Language')" />
+        <div class="flex gap-2 mt-2">
+            @foreach(['en', 'th', 'my'] as $lang)
+            <button
+                type="button"
+                onclick="window.location.href='{{ route('switch-language', $lang) }}'"
+                class="px-4 py-2 text-sm font-medium rounded-md transition-colors duration-200
+                        {{ app()->getLocale() === $lang 
+                            ? 'bg-indigo-600 text-white hover:bg-indigo-700' 
+                            : 'bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600' }}">
+                {{ match($lang) {
+                        'en' => 'English',
+                        'th' => 'ไทย',
+                        'my' => 'မြန်မာ',
+                        default => strtoupper($lang)
+                    } }}
+            </button>
+            @endforeach
+        </div>
+    </div>
+
     <form method="post" action="{{ route('setting.update') }}" class="mt-6 space-y-6">
         @csrf
         @method('patch')

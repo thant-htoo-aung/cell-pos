@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl primary-font-color leading-tight">
-            {{ __('Main Category') }}
+            {{ __('admin.main_category') }}
         </h2>
     </x-slot>
 
@@ -18,16 +18,16 @@
                     </div>
                     <div>
                         <a href="{{ route('main_category.edit', ['main_category_id' => $main_category->main_category_id]) }}">
-                            <x-primary-button>Edit</x-primary-button>
+                            <x-primary-button>{{ __('admin.edit') }}</x-primary-button>
                         </a>
                         <x-danger-button x-on:click.prevent="selectedMainCategory = {{ json_encode($main_category) }}; $dispatch('open-modal', 'confirm-main-category-deletion');">
-                            {{ __('Delete') }}
+                            {{ __('admin.delete') }}
                         </x-danger-button>
                     </div>
                 </div>
                 @empty
                 <div class="p-6 text-gray-500">
-                    No main categories found.
+                    {{ __('admin.empty_main_category') }}
                 </div>
                 @endforelse
 
@@ -37,17 +37,17 @@
                         @method('delete')
 
                         <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-                            {{ __('Are you sure you want to delete ') }}
+                            {{ __('admin.want_to_delete') }}
                             <span x-text="selectedMainCategory?.main_category_name"></span>?
                         </h2>
 
                         <div class="mt-6 flex justify-end">
                             <x-secondary-button x-on:click="$dispatch('close')">
-                                {{ __('Cancel') }}
+                                {{ __('admin.cancel') }}
                             </x-secondary-button>
 
                             <x-danger-button class="ms-3">
-                                {{ __('Delete Main Category') }}
+                                {{ __('admin.delete_main_category') }}
                             </x-danger-button>
                         </div>
                     </form>

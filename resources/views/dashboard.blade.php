@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
+            {{ __('admin.dashboard') }}
         </h2>
     </x-slot>
 
@@ -11,14 +11,14 @@
                 <!-- Left Section (Product Table) -->
                 <div class="w-3/5 pr-4">
                     <form method="GET" action="{{ route('dashboard') }}" id="searchForm" class="mb-6 p-4 bg-white shadow-sm sm:rounded-lg">
-                        <h3 class="text-lg font-bold mb-4">Filter Products</h3>
+                        <h3 class="text-lg font-bold mb-4">{{ __('admin.filter_product') }}</h3>
                         <div class="space-y-4">
                             <!-- Main Category Select -->
                             <div>
                                 <x-input-label for="main_category_select" :value="__('Select Main Category')" />
                                 <x-select-input name="main_category_id" id="main_category_select" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm"
                                     onchange="document.getElementById('searchForm').submit();">
-                                    <option value="">-- Select Main Category --</option>
+                                    <option value="">-- {{ __('admin.select_main_category') }} --</option>
                                     @foreach($main_categories as $main_category)
                                     <option value="{{ $main_category->main_category_id }}" {{ request('main_category_id') == $main_category->main_category_id ? 'selected' : '' }}>
                                         {{ $main_category->main_category_name }}
@@ -32,7 +32,7 @@
                                 <x-input-label for="sub_category_select" :value="__('Select Sub Category')" />
                                 <x-select-input name="sub_category_id" id="sub_category_select" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm"
                                     onchange="document.getElementById('searchForm').submit();">
-                                    <option value="">-- Select Sub Category --</option>
+                                    <option value="">-- {{ __('admin.select_sub_category') }} --</option>
                                     @foreach($sub_categories as $sub_category)
                                     <option value="{{ $sub_category->sub_category_id }}" {{ request('sub_category_id') == $sub_category->sub_category_id ? 'selected' : '' }}>
                                         {{ $sub_category->sub_category_name }}
@@ -43,14 +43,14 @@
 
                             <!-- Search Box -->
                             <div>
-                                <x-input-label for="search_word" :value="__('Search')" />
+                                <x-input-label for="search_word" :value="__('admin.search')" />
                                 <x-text-input id="search_word" name="search_word" type="text" class="mt-1 block w-full"
-                                    placeholder="Search by name or keyword" value="{{ request('search_word') }}" />
+                                    placeholder="{{ __('admin.search_by_name_or_keyword') }}" value="{{ request('search_word') }}" />
                             </div>
 
                             <!-- Submit Button -->
                             <div>
-                                <x-primary-button class="mt-1">Search</x-primary-button>
+                                <x-primary-button class="mt-1">{{ __('admin.search') }}</x-primary-button>
                             </div>
 
                             <!-- Hidden barcode scanner input -->
@@ -65,16 +65,16 @@
                     </form>
 
                     <div class="bg-white shadow-sm sm:rounded-lg p-4">
-                        <h3 class="text-lg font-bold">Product List</h3>
+                        <h3 class="text-lg font-bold">{{ __('admin.product_list') }}</h3>
                         {{ $filteredProducts->appends(request()->query())->links() }}
 
                         <!-- Table headers placed above categories -->
                         <table class="w-full text-sm text-left text-gray-500 mt-4 mb-4">
                             <thead class="bg-gray-50 font-medium text-gray-900 uppercase">
                                 <tr>
-                                    <th class="px-6 py-4 text-start">Name</th>
-                                    <th class="px-6 py-4 text-center">Stock</th>
-                                    <th class="px-6 py-4 text-end">Action</th>
+                                    <th class="px-6 py-4 text-start">{{ __('admin.name') }}</th>
+                                    <th class="px-6 py-4 text-center">{{ __('admin.stock') }}</th>
+                                    <th class="px-6 py-4 text-end">{{ __('admin.action') }}</th>
                                 </tr>
                             </thead>
                         </table>
@@ -102,10 +102,10 @@
                                                 @click="addToCart({{ $product->product_id }}, '{{ $product->product_name }}', {{ $product->product_qty }})"
                                                 :disabled="cart[{{ $product->product_id }}]?.qty >= 1"
                                                 :class="cart[{{ $product->product_id }}]?.qty >= 1 ? 'opacity-50 cursor-not-allowed' : ''">
-                                                Add
+                                                {{ __('admin.add') }}
                                             </button>
                                             <button class="px-3 py-2 bg-green-500 text-white rounded" onclick="window.location='{{ route('product.view', ['product_id' => $product->product_id]) }}'">
-                                                View
+                                                {{ __('admin.view') }}
                                             </button>
                                         </td>
                                     </tr>
@@ -122,15 +122,15 @@
 
                 <!-- Right Section (Cart Sidebar) -->
                 <div class="w-2/5 bg-white shadow-sm sm:rounded-lg p-4">
-                    <h3 class="text-lg font-bold mb-4">Your Cart</h3>
+                    <h3 class="text-lg font-bold mb-4">{{ __('admin.cart') }}</h3>
                     <template x-if="Object.keys(cart).length > 0">
                         <table class="w-full text-sm text-left text-gray-500">
                             <thead class="bg-gray-50 font-medium text-gray-900 uppercase">
                                 <tr>
-                                    <th class="px-6 py-4">Product</th>
-                                    <th class="px-6 py-4">Qty</th>
-                                    <th class="px-6 py-4">Price</th>
-                                    <th class="px-6 py-4">Action</th>
+                                    <th class="px-6 py-4">{{ __('admin.product') }}</th>
+                                    <th class="px-6 py-4">{{ __('admin.qty') }}</th>
+                                    <th class="px-6 py-4">{{ __('admin.price') }}</th>
+                                    <th class="px-6 py-4">{{ __('admin.action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -151,7 +151,7 @@
                                             <!-- Currency Convert Button -->
                                             <button class="px-3 py-2 bg-green-500 text-white rounded mt-2"
                                                 @click="convertCurrency(id)">
-                                                Convert
+                                                {{ __('admin.convert') }}
                                             </button>
                                         </td>
                                     </tr>
@@ -159,7 +159,7 @@
                             </tbody>
                         </table>
                     </template>
-                    <p x-show="Object.keys(cart).length === 0" class="text-gray-500 text-center">Cart is empty.</p>
+                    <p x-show="Object.keys(cart).length === 0" class="text-gray-500 text-center">{{ __('admin.empty_cart') }}</p>
 
                     <template x-if="errorMessage">
                         <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">

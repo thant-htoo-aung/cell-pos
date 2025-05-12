@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl primary-font-color leading-tight">
-            {{ __('Product') }}
+            {{ __('admin.product') }}
         </h2>
     </x-slot>
 
@@ -28,10 +28,10 @@
                     </div>
                     <div>
                         <a href="{{ route('product.edit', ['product_id' => $product->product_id]) }}">
-                            <x-primary-button>Edit</x-primary-button>
+                            <x-primary-button>{{ __('admin.edit') }}</x-primary-button>
                         </a>
                         <x-danger-button x-on:click.prevent="selectedProduct = {{ json_encode($product) }}; $dispatch('open-modal', 'confirm-product-deletion');">
-                            {{ __('Delete') }}
+                            {{ __('admin.delete') }}
                         </x-danger-button>
                     </div>
                 </div>
@@ -41,7 +41,7 @@
 
                 @if($products->count() === 0)
                 <div class="p-6 text-gray-500">
-                    No products found.
+                    {{ __('admin.empty_product') }}
                 </div>
                 @endif
 
@@ -51,17 +51,17 @@
                         @method('delete')
 
                         <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-                            {{ __('Are you sure you want to delete ') }}
+                            {{ __('admin.want_to_delete') }}
                             <span x-text="selectedProduct?.product_name"></span>?
                         </h2>
 
                         <div class="mt-6 flex justify-end">
                             <x-secondary-button x-on:click="$dispatch('close')">
-                                {{ __('Cancel') }}
+                                {{ __('admin.cancel') }}
                             </x-secondary-button>
 
                             <x-danger-button class="ms-3">
-                                {{ __('Delete Product') }}
+                                {{ __('admin.delete_product') }}
                             </x-danger-button>
                         </div>
                     </form>

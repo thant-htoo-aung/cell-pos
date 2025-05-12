@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('user_name')->unique()->nullable();
             $table->char('authority_level', 1)->default(0)->nullable(); //0=>Cashier, 3=>Supervisor, 9=>owner
+            $table->string('locale', 5)->default('en')->nullable();
             $table->string('email')->unique()->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
