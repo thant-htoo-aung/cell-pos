@@ -26,7 +26,7 @@
                         {{ __('admin.product') }}
                     </x-nav-link>
                     <x-nav-link :href="route('currency_rate')" :active="request()->routeIs('currency_rate')">
-                        {{ __('admin.currecny_rate') }}
+                        {{ __('admin.currency_rate') }}
                     </x-nav-link>
                     <x-nav-link :href="route('report')" :active="request()->routeIs('report')">
                         {{ __('admin.report') }}

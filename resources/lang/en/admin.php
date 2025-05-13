@@ -13,6 +13,11 @@ return [
     'filter_product' => 'Filter Products',
     'select_main_category' => 'Select Main Category',
     'select_sub_category' => 'Select Sub Category',
+    'select_type' => 'Select Type',
+    'select_ram' => 'Select Ram',
+    'select_rom' => 'Select Rom',
+    'select_currency_type' => 'Select Currency Type',
+
     'search_by_name_or_keyword' => 'Search by name or keyword',
     'product_list' => 'Product List',
 
@@ -20,8 +25,15 @@ return [
     'stock' => 'Stock',
     'action' => 'Action',
     'cart' => 'Cart',
-    'qty' => 'Qty',
+    'qty' => 'Quantity',
     'price' => 'Price',
+    'brand' => 'Brand',
+    'model' => 'Model',
+    'color' => 'Color',
+    'cost' => 'Cost',
+    'sell_price' => 'Sell Price',
+    'thb' => 'THB',
+    'mmk' => 'MMK',
 
     'empty_cart' => 'Cart is empty.',
     'empty_main_category' => 'No main categories found.',
@@ -47,10 +59,31 @@ return [
 
     'main_category_information' => 'Main Category Information',
     'sub_category_information' => 'Sub Category Information',
+    'product_information' => 'Product Information',
+
     'update_your_main_category_information' => 'Update your main category information.',
     'update_your_sub_category_information' => 'Update your sub category information.',
+    'update_your_product_information' => 'Update your product information.',
+
     'main_category_name' => 'Main Category Name',
     'sub_category_name' => 'Sub Category Name',
+    'product_name' => 'Product Name',
+    'product_code' => 'Product Code',
+
     'enter_main_category_name' => 'Enter Main Category Name',
     'enter_sub_category_name' => 'Enter Sub Category Name',
+    'enter_product_name' => 'Enter Product Name',
+    'enter_product_name' => 'Enter Product Name',
+    'enter_brand' => 'Enter Brand',
+    'enter_model' => 'Enter Model',
+    'enter_color' => 'Enter Color',
+    'enter_cost' => 'Enter Cost',
+    'enter_price' => 'Enter Price',
+    'enter_qty' => 'Enter Quantity',
+
+    'scan_barcode_or_enter_manually' => 'Scan Barcode Or Enter Manually',
+
+    'phone_type' => 'Phone Type',
+    'accessory_type' => 'Accessory Type',
+    'other_type' => 'Other Type',
 ];

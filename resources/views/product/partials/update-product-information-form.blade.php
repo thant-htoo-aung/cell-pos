@@ -1,11 +1,11 @@
 <section">
     <header>
         <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-            {{ __('Product Information') }}
+            {{ __('admin.product_information') }}
         </h2>
 
         <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            {{ __("Update your product information.") }}
+            {{ __("admin.update_your_product_information") }}
         </p>
     </header>
 
@@ -14,7 +14,7 @@
         @method('patch')
 
         <div>
-            <x-input-label for="main_category_id" :value="__('Select Main Category')" />
+            <x-input-label for="main_category_id" :value="__('admin.select_main_category')" />
             <x-select-input id="main_category_id" name="main_category_id">
                 <option value="" selected>------</option>
                 @foreach($main_categories as $main_category)
@@ -24,7 +24,7 @@
         </div>
 
         <div>
-            <x-input-label for="sub_category_id" :value="__('Select Sub Category')" />
+            <x-input-label for="sub_category_id" :value="__('admin.select_sub_category')" />
             <x-select-input id="sub_category_id" name="sub_category_id">
                 <option value="" selected>------</option>
                 @foreach($sub_categories as $sub_category)
@@ -34,46 +34,46 @@
         </div>
 
         <div>
-            <x-input-label for="product_type" :value="__('Select Type')" />
+            <x-input-label for="product_type" :value="__('admin.select_type')" />
             <x-select-input id="product_type" name="product_type">
-                <option value="0" {{ $product->product_type  == 0 ? 'selected' : '' }}>{{ __('Phone Type') }}</option>
-                <option value="1" {{ $product->product_type  == 1 ? 'selected' : '' }}>{{ __('Accessories Type') }}</option>
-                <option value="2" {{ $product->product_type  == 2 ? 'selected' : '' }}>{{ __('Other Type') }}</option>
+                <option value="0" {{ $product->product_type  == 0 ? 'selected' : '' }}>{{ __("admin.phone_type") }}</option>
+                <option value="1" {{ $product->product_type  == 1 ? 'selected' : '' }}>{{ __("admin.accessory_type") }}</option>
+                <option value="2" {{ $product->product_type  == 2 ? 'selected' : '' }}>{{ __("admin.other_type") }}</option>
             </x-select-input>
         </div>
 
         <div>
-            <x-input-label for="product_name" :value="__('Product Name')" />
-            <x-text-input id="product_name" name="product_name" type="text" class="mt-1 block w-full" :value="old('product_name', $product->product_name)" required autofocus autocomplete="product_name" placeholder="Enter product" />
+            <x-input-label for="product_name" :value="__('admin.product_name')" />
+            <x-text-input id="product_name" name="product_name" type="text" class="mt-1 block w-full" :value="old('product_name', $product->product_name)" required autofocus autocomplete="product_name" placeholder="{{ __('admin.enter_product_name') }}" />
             <x-input-error class="mt-2" :messages="$errors->get('product_name')" />
         </div>
 
         <div id="product_code_div">
-            <x-input-label for="product_code" :value="__('Product Code')" />
-            <x-text-input id="product_code" name="product_code" type="text" class="mt-1 block w-full" :value="old('product_code', $product->product_code)" required autocomplete="off" placeholder="Scan barcode or enter manually" />
+            <x-input-label for="product_code" :value="__('admin.product_code')" />
+            <x-text-input id="product_code" name="product_code" type="text" class="mt-1 block w-full" :value="old('product_code', $product->product_code)" required autocomplete="off" placeholder="{{ __('admin.scan_barcode_or_enter_manually') }}" />
             <x-input-error class="mt-2" :messages="$errors->get('product_code')" />
         </div>
 
         <div id="product_brand_div">
-            <x-input-label for="product_brand" :value="__('Brand')" />
-            <x-text-input id="product_brand" name="product_brand" type="text" class="mt-1 block w-full" :value="old('product_brand', $product->product_brand)"  required autofocus autocomplete="product_brand" placeholder="Enter brand" />
+            <x-input-label for="product_brand" :value="__('admin.brand')" />
+            <x-text-input id="product_brand" name="product_brand" type="text" class="mt-1 block w-full" :value="old('product_brand', $product->product_brand)"  required autofocus autocomplete="product_brand" placeholder="{{ __('admin.enter_brand') }}" />
             <x-input-error class="mt-2" :messages="$errors->get('product_brand')" />
         </div>
 
         <div id="product_model_div">
-            <x-input-label for="product_model" :value="__('Model')" />
-            <x-text-input id="product_model" name="product_model" type="text" class="mt-1 block w-full" :value="old('product_model', $product->product_model)"  required autofocus autocomplete="product_model" placeholder="Enter model" />
+            <x-input-label for="product_model" :value="__('admin.model')" />
+            <x-text-input id="product_model" name="product_model" type="text" class="mt-1 block w-full" :value="old('product_model', $product->product_model)"  required autofocus autocomplete="product_model" placeholder="{{ __('admin.enter_model') }}" />
             <x-input-error class="mt-2" :messages="$errors->get('product_model')" />
         </div>
 
         <div id="product_color_div">
-            <x-input-label for="product_color" :value="__('Color')" />
-            <x-text-input id="product_color" name="product_color" type="text" class="mt-1 block w-full" :value="old('product_color', $product->product_color)"  required autofocus autocomplete="product_color" placeholder="Enter color" />
+            <x-input-label for="product_color" :value="__('admin.color')" />
+            <x-text-input id="product_color" name="product_color" type="text" class="mt-1 block w-full" :value="old('product_color', $product->product_color)"  required autofocus autocomplete="product_color" placeholder="{{ __('admin.enter_color') }}" />
             <x-input-error class="mt-2" :messages="$errors->get('product_color')" />
         </div>
 
         <div id="product_ram_div">
-            <x-input-label for="product_ram" :value="__('Select Ram')" />
+            <x-input-label for="product_ram" :value="__('admin.select_ram')" />
             <x-select-input id="product_ram" name="product_ram">
                 @foreach ($rams as $ram)
                 <option value="{{ $ram }}" {{ $product->product_ram  == $ram ? 'selected' : '' }}>{{ $ram }}</option>
@@ -82,7 +82,7 @@
         </div>
 
         <div id="product_rom_div">
-            <x-input-label for="product_rom" :value="__('Select Rom')" />
+            <x-input-label for="product_rom" :value="__('admin.select_rom')" />
             <x-select-input id="product_rom" name="product_rom">
                 @foreach ($roms as $rom)
                 <option value="{{ $rom }}" {{ $product->product_rom  == $rom ? 'selected' : '' }}>{{ $rom }}</option>
@@ -91,7 +91,7 @@
         </div>
 
         <div id="currency_type_div">
-            <x-input-label for="currency_type" :value="__('Select Currency Type')" />
+            <x-input-label for="currency_type" :value="__('admin.select_currency_type')" />
             <x-select-input id="currency_type" name="currency_type" x-model="currency_type">
                 <option value="0" {{ $product->currency_type  == 0 ? 'selected' : '' }}>{{ __('THB') }}</option>
                 <option value="1" {{ $product->currency_type  == 1 ? 'selected' : '' }}>{{ __('MMK') }}</option>
@@ -99,29 +99,29 @@
         </div>
 
         <div id="product_cost_div">
-            <x-input-label for="product_cost" :value="__('Cost')" />
-            <x-text-input id="product_cost" name="product_cost" type="number" class="mt-1 block w-full" :value="old('product_cost', $product->product_cost)"  required autofocus autocomplete="product_cost" placeholder="Enter cost" />
+            <x-input-label for="product_cost" :value="__('admin.cost')" />
+            <x-text-input id="product_cost" name="product_cost" type="number" class="mt-1 block w-full" :value="old('product_cost', $product->product_cost)"  required autofocus autocomplete="product_cost" placeholder="{{ __('admin.enter_cost') }}" />
             <x-input-error class="mt-2" :messages="$errors->get('product_cost')" />
         </div>
 
         <div id="product_price_div">
-            <x-input-label for="product_price" :value="__('Sell Price')" />
-            <x-text-input id="product_price" name="product_price" type="number" class="mt-1 block w-full" :value="old('product_price', $product->product_price)"  required autofocus autocomplete="product_price" placeholder="Enter price" />
+            <x-input-label for="product_price" :value="__('admin.sell_price')" />
+            <x-text-input id="product_price" name="product_price" type="number" class="mt-1 block w-full" :value="old('product_price', $product->product_price)"  required autofocus autocomplete="product_price" placeholder="{{ __('admin.enter_price') }}" />
             <x-input-error class="mt-2" :messages="$errors->get('product_price')" />
         </div>
 
         <div id="product_qty_div">
-            <x-input-label for="product_qty" :value="__('Quantity')" />
-            <x-text-input id="product_qty" name="product_qty" type="number" class="mt-1 block w-full" :value="old('product_qty', $product->product_qty)"  required autofocus autocomplete="product_qty" placeholder="Enter quality" />
+            <x-input-label for="product_qty" :value="__('admin.qty')" />
+            <x-text-input id="product_qty" name="product_qty" type="number" class="mt-1 block w-full" :value="old('product_qty', $product->product_qty)"  required autofocus autocomplete="product_qty" placeholder="{{ __('admin.enter_qty') }}" />
             <x-input-error class="mt-2" :messages="$errors->get('product_qty')" />
         </div>
 
         <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
-            <x-redirect-button :route="route('product')">{{ __('Back') }}</x-redirect-button>
+            <x-primary-button>{{ __('admin.save') }}</x-primary-button>
+            <x-redirect-button :route="route('product')">{{ __('admin.back') }}</x-redirect-button>
 
             @if (session('status') === 'product-saved')
-            <p x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 2000)" class="text-sm text-gray-600 dark:text-gray-400">{{ __('Saved.') }}</p>
+            <p x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 2000)" class="text-sm text-gray-600 dark:text-gray-400">{{ __('admin.saved') }}</p>
             @endif
         </div>
     </form>
