@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl primary-font-color leading-tight">
-            {{ __('Daily Report') }}
+            {{ __('admin.daily_report') }}
         </h2>
     </x-slot>
 
@@ -11,7 +11,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <!-- Date Picker -->
                     <div>
-                        <label for="date" class="block font-medium text-gray-700">Select Date</label>
+                        <label for="date" class="block font-medium text-gray-700">{{ __('admin.select_date') }}</label>
                         <input type="date" id="date" name="date" class="w-full mt-1 p-2 border rounded-md"
                             value="{{ request('date') ?? now()->toDateString() }}" onchange="document.getElementById('searchForm').submit();">
                     </div>
@@ -19,22 +19,22 @@
             </form>
 
             <!-- Export CSV Button -->
-            <a href="#" class="inline-block bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mt-4" id="export-daily-report">Export CSV</a>
+            <a href="#" class="inline-block bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mt-4" id="export-daily-report">{{ __('admin.export_csv') }}</a>
 
             <!-- Daily Report Table -->
             @if(isset($reportData))
             <div class="mt-6 bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6">
-                    <h3 class="text-lg font-semibold">Daily Report</h3>
+                    <h3 class="text-lg font-semibold">{{ __('admin.daily_report') }}</h3>
                     {{ $reportData->appends(request()->query())->links() }}
                     <table class="w-full border-collapse border border-gray-300 mt-4 mb-4">
                         <thead>
                             <tr class="bg-gray-100">
-                                <th class="border border-gray-300 p-2">Order Code</th>
-                                <th class="border border-gray-300 p-2">Order Date</th>
-                                <th class="border border-gray-300 p-2">Product Name</th>
-                                <th class="border border-gray-300 p-2">Quantity</th>
-                                <th class="border border-gray-300 p-2">Total Sales</th>
+                                <th class="border border-gray-300 p-2">{{ __('admin.order_code') }}</th>
+                                <th class="border border-gray-300 p-2">{{ __('admin.order_date') }}</th>
+                                <th class="border border-gray-300 p-2">{{ __('admin.product_name') }}</th>
+                                <th class="border border-gray-300 p-2">{{ __('admin.qty') }}</th>
+                                <th class="border border-gray-300 p-2">{{ __('admin.total_sale') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -57,14 +57,14 @@
                                     {{ $product['total_sales'] }} {{ $currency }}
                                     <br>
                                     @if(!empty($product['converted_total']) && $product['converted_total'] != 0)
-                                    <span class="text-blue-500">{{ $product['converted_total'] }} {{ $converted_currency }} (Converted)</span>
+                                    <span class="text-blue-500">{{ $product['converted_total'] }} {{ $converted_currency }} ({{ __('admin.converted') }})</span>
                                     @endif
                                 </td>
                             </tr>
                             @endforeach
 
                             <tr class="bg-gray-200 font-semibold">
-                                <td colspan="2" class="border border-gray-300 p-2 text-right">Total:</td>
+                                <td colspan="2" class="border border-gray-300 p-2 text-right">{{ __('admin.total') }}:</td>
                                 <td class="border border-gray-300 p-2">
                                     <p>{{ $order['total_thb_amount'] ?? '0.00 THB' }}</p>
                                     <p>{{ $order['total_mmk_amount'] ?? '0.00 MMK' }}</p>
@@ -77,9 +77,9 @@
                     </table>
                     @if(isset($overallTotalSalesTHB) && isset($overallTotalSalesMMK))
                     <div class="mt-4 p-4 bg-gray-200 rounded-md text-right">
-                        <h3 class="text-lg font-semibold">Overall Total Sales</h3>
-                        <p>Total Sales (THB): {{ $overallTotalSalesTHB }}</p>
-                        <p>Total Sales (MMK): {{ $overallTotalSalesMMK }}</p>
+                        <h3 class="text-lg font-semibold">{{ __('admin.overall_total_sale') }}</h3>
+                        <p>{{ __('admin.total_sale') }} (THB): {{ $overallTotalSalesTHB }}</p>
+                        <p>{{ __('admin.total_sale') }} (MMK): {{ $overallTotalSalesMMK }}</p>
                     </div>
                     @endif
                     {{ $reportData->appends(request()->query())->links() }}

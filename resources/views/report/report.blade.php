@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl primary-font-color leading-tight">
-            {{ __('Report') }}
+            {{ __('admin.report') }}
         </h2>
     </x-slot>
 
@@ -10,7 +10,7 @@
             <a href="{{ route('report.daily') }}">
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg ring-1 ring-white/[0.05] transition duration-300 hover:ring-black/20">
                     <div class="p-6">
-                        {{ __('Daily Report') }}
+                        {{ __('admin.daily_report') }}
                     </div>
                 </div>
             </a>
@@ -18,7 +18,7 @@
             <a href="{{ route('report.monthly') }}">
                 <div class="mt-2 bg-white overflow-hidden shadow-sm sm:rounded-lg ring-1 ring-white/[0.05] transition duration-300 hover:ring-black/20">
                     <div class="p-6">
-                        {{ __('Monthly Report') }}
+                        {{ __('admin.monthly_report') }}
                     </div>
                 </div>
             </a>
@@ -26,7 +26,7 @@
             <a href="{{ route('report.yearly') }}">
                 <div class="mt-2 bg-white overflow-hidden shadow-sm sm:rounded-lg ring-1 ring-white/[0.05] transition duration-300 hover:ring-black/20">
                     <div class="p-6">
-                        {{ __('Yearly Report') }}
+                        {{ __('admin.yearly_report') }}
                     </div>
                 </div>
             </a>
@@ -35,7 +35,7 @@
             <a href="{{ route('report.profit') }}">
                 <div class="mt-2 bg-white overflow-hidden shadow-sm sm:rounded-lg ring-1 ring-white/[0.05] transition duration-300 hover:ring-black/20">
                     <div class="p-6">
-                        {{ __('Profit Report') }}
+                        {{ __('admin.profit_report') }}
                     </div>
                 </div>
             </a>
@@ -44,7 +44,7 @@
             <a href="{{ route('report.inventory') }}">
                 <div class="mt-2 bg-white overflow-hidden shadow-sm sm:rounded-lg ring-1 ring-white/[0.05] transition duration-300 hover:ring-black/20">
                     <div class="p-6">
-                        {{ __('Inventory Report') }}
+                        {{ __('admin.inventory_report') }}
                     </div>
                 </div>
             </a>
@@ -52,7 +52,7 @@
             <a href="{{ route('report.top_selling') }}">
                 <div class="mt-2 bg-white overflow-hidden shadow-sm sm:rounded-lg ring-1 ring-white/[0.05] transition duration-300 hover:ring-black/20">
                     <div class="p-6">
-                        {{ __('Top Selling Report') }}
+                        {{ __('admin.top_selling_report') }}
                     </div>
                 </div>
             </a>

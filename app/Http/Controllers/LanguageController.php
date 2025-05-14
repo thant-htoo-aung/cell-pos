@@ -9,7 +9,7 @@ class LanguageController extends Controller
 {
     public function switchLocale(Request $request, $locale) 
     {
-        $validLocales = ['en', 'th', 'my'];
+        $validLocales = ['en', 'th', 'my', 'ja'];
         
         if(!in_array($locale, $validLocales)) {
             return redirect()->back()->with('error', __('Invalid language selection'));
