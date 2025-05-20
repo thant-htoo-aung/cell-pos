@@ -67,6 +67,7 @@ return [
     'shop_text' => 'ข้อความกำหนดเอง',
     'shop_address' => 'ที่อยู่',
     'database_backup' => 'สำรองข้อมูล',
+    'product_description' => 'รายละเอียดสินค้า',
 
     'empty_cart' => 'ตะกร้าว่างเปล่า',
     'empty_main_category' => 'ไม่พบหมวดหมู่หลัก',
@@ -125,6 +126,7 @@ return [
     'enter_secondary_phone_number' => 'กรอกเบอร์โทรศัพท์สำรอง',
     'enter_custom_shop_text' => 'กรอกข้อความกำหนดเอง',
     'enter_shop_address' => 'กรอกที่อยู่ร้าน',
+    'enter_product_description' => 'ป้อนคำอธิบายผลิตภัณฑ์',
 
     'scan_barcode_or_enter_manually' => 'สแกนบาร์โค้ดหรือกรอกด้วยตนเอง',
 

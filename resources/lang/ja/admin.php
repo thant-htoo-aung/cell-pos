@@ -67,6 +67,7 @@ return [
     'shop_text' => 'カスタムテキスト',
     'shop_address' => '住所',
     'database_backup' => 'データベースバックアップ',
+    'product_description' => '製品説明',
 
     'empty_cart' => 'カートは空です。',
     'empty_main_category' => 'メインカテゴリーが見つかりません。',
@@ -125,6 +126,7 @@ return [
     'enter_secondary_phone_number' => '副電話番号を入力',
     'enter_custom_shop_text' => 'カスタムテキストを入力',
     'enter_shop_address' => '住所を入力',
+    'enter_product_description' => '製品説明を入力してください',
 
     'scan_barcode_or_enter_manually' => 'バーコードをスキャンまたは手動で入力',
 

@@ -13,33 +13,6 @@
                     <form method="GET" action="{{ route('dashboard') }}" id="searchForm" class="mb-6 p-4 bg-white shadow-sm sm:rounded-lg">
                         <h3 class="text-lg font-bold mb-4">{{ __('admin.filter_product') }}</h3>
                         <div class="space-y-4">
-                            <!-- Main Category Select -->
-                            <div>
-                                <x-input-label for="main_category_select" :value="__('Select Main Category')" />
-                                <x-select-input name="main_category_id" id="main_category_select" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm"
-                                    onchange="document.getElementById('searchForm').submit();">
-                                    <option value="">-- {{ __('admin.select_main_category') }} --</option>
-                                    @foreach($main_categories as $main_category)
-                                    <option value="{{ $main_category->main_category_id }}" {{ request('main_category_id') == $main_category->main_category_id ? 'selected' : '' }}>
-                                        {{ $main_category->main_category_name }}
-                                    </option>
-                                    @endforeach
-                                </x-select-input>
-                            </div>
-
-                            <!-- Sub Category Select -->
-                            <div class="mt-2">
-                                <x-input-label for="sub_category_select" :value="__('Select Sub Category')" />
-                                <x-select-input name="sub_category_id" id="sub_category_select" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm"
-                                    onchange="document.getElementById('searchForm').submit();">
-                                    <option value="">-- {{ __('admin.select_sub_category') }} --</option>
-                                    @foreach($sub_categories as $sub_category)
-                                    <option value="{{ $sub_category->sub_category_id }}" {{ request('sub_category_id') == $sub_category->sub_category_id ? 'selected' : '' }}>
-                                        {{ $sub_category->sub_category_name }}
-                                    </option>
-                                    @endforeach
-                                </x-select-input>
-                            </div>
 
                             <!-- Search Box -->
                             <div>

@@ -31,15 +31,6 @@
         </div>
 
         <div>
-            <x-input-label for="product_type" :value="__('admin.select_type')" />
-            <x-select-input id="product_type" name="product_type">
-                <option value="0" selected>{{ __("admin.phone_type") }}</option>
-                <option value="1">{{ __("admin.accessory_type") }}</option>
-                <option value="2">{{ __("admin.other_type") }}</option>
-            </x-select-input>
-        </div>
-
-        <div>
             <x-input-label for="product_name" :value="__('admin.product_name')" />
             <x-text-input id="product_name" name="product_name" type="text" class="mt-1 block w-full" required autofocus autocomplete="product_name" placeholder="{{ __('admin.enter_product_name') }}" />
             <x-input-error class="mt-2" :messages="$errors->get('product_name')" />
@@ -51,42 +42,12 @@
             <x-input-error class="mt-2" :messages="$errors->get('product_code')" />
         </div>
 
-        <div id="product_brand_div">
-            <x-input-label for="product_brand" :value="__('admin.brand')" />
-            <x-text-input id="product_brand" name="product_brand" type="text" class="mt-1 block w-full" required autofocus autocomplete="product_brand" placeholder="{{ __('admin.enter_brand') }}" />
-            <x-input-error class="mt-2" :messages="$errors->get('product_brand')" />
-        </div>
-
-        <div id="product_model_div">
-            <x-input-label for="product_model" :value="__('admin.model')" />
-            <x-text-input id="product_model" name="product_model" type="text" class="mt-1 block w-full" required autofocus autocomplete="product_model" placeholder="{{ __('admin.enter_model') }}" />
-            <x-input-error class="mt-2" :messages="$errors->get('product_model')" />
-        </div>
-
-        <div id="product_color_div">
-            <x-input-label for="product_color" :value="__('admin.color')" />
-            <x-text-input id="product_color" name="product_color" type="text" class="mt-1 block w-full" required autofocus autocomplete="product_color" placeholder="{{ __('admin.enter_color') }}" />
-            <x-input-error class="mt-2" :messages="$errors->get('product_color')" />
-        </div>
-
-        <div id="product_ram_div">
-            <x-input-label for="product_ram" :value="__('admin.select_ram')" />
-            <x-select-input id="product_ram" name="product_ram">
-                <option value="" selected>------</option>
-                @foreach ($rams as $key => $ram)
-                <option value="{{ $ram }}">{{ $ram }}</option>
-                @endforeach
-            </x-select-input>
-        </div>
-
-        <div id="product_rom_div">
-            <x-input-label for="product_rom" :value="__('admin.select_rom')" />
-            <x-select-input id="product_rom" name="product_rom">
-                <option value="" selected>------</option>
-                @foreach ($roms as $key => $rom)
-                <option value="{{ $rom }}">{{ $rom }}</option>
-                @endforeach
-            </x-select-input>
+        <div>
+            <x-input-label for="product_description" :value="__('admin.product_description')" />
+            <textarea id="product_description" name="product_description" rows="4"
+                class="mt-1 block w-full rounded-md shadow-sm border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                placeholder="{{ __('admin.enter_product_description') }}"></textarea>
+            <x-input-error class="mt-2" :messages="$errors->get('product_description')" />
         </div>
 
         <div id="currency_type_div">
@@ -159,27 +120,6 @@
                 }
             }
         });
-
-        function togglePhoneFields() {
-            var productType = $("#product_type").val();
-            if (productType == "0") {
-                $("#product_brand_div, #product_model_div, #product_color_div, #product_ram_div, #product_rom_div").show();
-                $("#product_qty_div").hide();
-
-                $("#product_brand, #product_model, #product_color, #product_ram, #product_rom").attr("required", true);
-                $("#product_qty").removeAttr("required").val(null);
-
-            } else {
-                $("#product_brand_div, #product_model_div, #product_color_div, #product_ram_div, #product_rom_div").hide();
-                $("#product_qty_div").show();
-
-                $("#product_brand, #product_model, #product_color, #product_ram, #product_rom").removeAttr("required");
-                $("#product_qty").attr("required", true);
-            }
-        }
-
-        togglePhoneFields();
-        $("#product_type").change(togglePhoneFields);
 
         $('#main_category_id').on('change', function() {
             var mainCategoryId = $(this).val();

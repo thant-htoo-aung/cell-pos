@@ -99,14 +99,9 @@ class ProductController extends Controller
         $up_data['main_category_id'] = $arr_data['main_category_id'];
         $up_data['sub_category_id'] = $arr_data['sub_category_id'];
         $up_data['product_id'] = $product['product_id'];
-        $up_data['product_type'] = $arr_data['product_type'];
         $up_data['product_name'] = $arr_data['product_name'];
         $up_data['product_code'] = $arr_data['product_code'] ?? null;
-        $up_data['product_brand'] = $arr_data['product_brand'] ?? null;
-        $up_data['product_model'] = $arr_data['product_model'] ?? null;
-        $up_data['product_color'] = $arr_data['product_color'] ?? null;
-        $up_data['product_ram'] = $arr_data['product_ram'] ?? null;
-        $up_data['product_rom'] = $arr_data['product_rom'] ?? null;
+        $up_data['product_description'] = $arr_data['product_description'] ?? null;
         $up_data['currency_type'] = $arr_data['currency_type'] ?? 1;
         $up_data['product_cost'] = $arr_data['product_cost'] ?? null;
         $up_data['product_price'] = $arr_data['product_price'] ?? null;

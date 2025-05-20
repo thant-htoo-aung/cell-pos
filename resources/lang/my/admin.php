@@ -67,6 +67,7 @@ return [
     'shop_text' => 'စိတ်ကြိုက်စာသား',
     'shop_address' => 'လိပ်စာ',
     'database_backup' => 'ဒေတာဘေ့စ်အကုန်လုံးသိမ်းဆည်းခြင်း',
+    'product_description' => 'ကုန်ပစ္စည်းအကြောင်းအရာ',
 
     'empty_cart' => 'ခြင်းတောင်းထဲတွင်ဘာမှမရှိပါ။',
     'empty_main_category' => 'အဓိကအမျိုးအစားများမတွေ့ရှိပါ။',
@@ -125,6 +126,7 @@ return [
     'enter_secondary_phone_number' => 'ဒုတိယဖုန်းနံပါတ်ထည့်ပါ',
     'enter_custom_shop_text' => 'စိတ်ကြိုက်ဆိုင်စာသားထည့်ပါ',
     'enter_shop_address' => 'ဆိုင်လိပ်စာထည့်ပါ',
+    'enter_product_description' => 'ထုတ်ကုန်ဖော်ပြချက်ကို ထည့်သွင်းပါ။',
 
     'scan_barcode_or_enter_manually' => 'ဘားကုဒ်ဖတ်ရန် သို့မဟုတ် ကိုယ်တိုင်ရိုက်ထည့်ပါ',
 

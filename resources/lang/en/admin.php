@@ -67,6 +67,7 @@ return [
     'shop_text' => 'Custome Text',
     'shop_address' => 'Adress',
     'database_backup' => 'Database Backup',
+    'product_description' => 'Description',
 
     'empty_cart' => 'Cart is empty.',
     'empty_main_category' => 'No main categories found.',
@@ -125,6 +126,7 @@ return [
     'enter_secondary_phone_number' => 'Enter Secondary Phone Numebr',
     'enter_custom_shop_text' => 'Enter Custom Shop Text',
     'enter_shop_address' => 'Enter Shop Address',
+    'enter_product_description' => 'Enter Product Description',
 
     'scan_barcode_or_enter_manually' => 'Scan Barcode Or Enter Manually',
 
