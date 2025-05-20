@@ -29,39 +29,7 @@
                         Brand
                     </th>
                     <td class="px-6 py-4">
-                        {{ $product->product_brand }}
-                    </td>
-                </tr>
-                <tr class="bg-white border-b border-gray-200">
-                    <th scope="row" class="px-6 py-4 font-medium text-gray-900 bg-gray-100">
-                        Model
-                    </th>
-                    <td class="px-6 py-4">
-                        {{ $product->product_model }}
-                    </td>
-                </tr>
-                <tr class="bg-white border-b border-gray-200">
-                    <th scope="row" class="px-6 py-4 font-medium text-gray-900 bg-gray-100">
-                        Color
-                    </th>
-                    <td class="px-6 py-4">
-                        {{ $product->product_color }}
-                    </td>
-                </tr>
-                <tr class="bg-white border-b border-gray-200">
-                    <th scope="row" class="px-6 py-4 font-medium text-gray-900 bg-gray-100">
-                        Ram
-                    </th>
-                    <td class="px-6 py-4">
-                        {{ $product->product_ram }}
-                    </td>
-                </tr>
-                <tr class="bg-white border-b border-gray-200">
-                    <th scope="row" class="px-6 py-4 font-medium text-gray-900 bg-gray-100">
-                        Rom
-                    </th>
-                    <td class="px-6 py-4">
-                        {{ $product->product_rom }}
+                        {{ $product->product_description }}
                     </td>
                 </tr>
                 <tr class="bg-white border-b border-gray-200">
