@@ -54,6 +54,9 @@ Route::middleware('auth')->group(function () {
             Route::delete('/delete/{product_id}', [ProductController::class, 'destroy'])->name('product.destroy');
             Route::post('/scan-product-code', [ProductController::class, 'scanProductCode'])->name('product.scan');
             Route::get('/get-subcategories/{main_category_id}', [ProductController::class, 'getSubcategories'])->name('product.get-subcategories');
+            Route::get('/import', [ProductController::class, 'showImportForm'])->name('product.import');
+            Route::post('/import', [ProductController::class, 'processImport'])->name('product.import.process');
+            Route::get('/import/template', [ProductController::class, 'downloadTemplate'])->name('product.import.template');
         });
 
         Route::prefix('report')->middleware('authority:9,1')->group(function () {
