@@ -133,4 +133,18 @@ return [
     'phone_type' => 'Phone Type',
     'accessory_type' => 'Accessory Type',
     'other_type' => 'Other Type',
+
+    'import_csv' => 'Import CSV',
+    'import_products' => 'Import Products',
+    'import_results' => 'Import Results',
+    'total_rows' => 'Total rows processed',
+    'new_products' => 'New products created',
+    'updated_products' => 'Existing products updated',
+    'skipped_rows' => 'Skipped rows',
+    'errors' => 'Errors',
+    'row' => 'Row',
+    'csv_file' => 'CSV File',
+    'upload_csv_instructions' => 'Upload a CSV file with product data.',
+    'download_template' => 'Download template',
+    'import' => 'Import',
 ];

@@ -5,13 +5,14 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Validator;
 
 class Product extends Model
 {
     use SoftDeletes;
     public $incrementing  = FALSE;
     protected $table      = 't_product';
-    protected $primaryKey = ['main_category_id','sub_category_id','product_id'];
+    protected $primaryKey = ['main_category_id', 'sub_category_id', 'product_id'];
     protected $fillable   = [
         'main_category_id',
         'sub_category_id',
@@ -33,7 +34,6 @@ class Product extends Model
     public function getInfoByProductId($product_id)
     {
         return Product::where('product_id', $product_id)->first();
-
     }
 
     public function createProduct($arr_data)
@@ -68,7 +68,6 @@ class Product extends Model
             $product = Product::where('product_id', $arr_data['product_id'])->update($arr_data);
             return $product;
         } catch (\Exception $e) {
-            // Handle the exception and return an error response
             return ['error' => $e->getMessage()];
         }
     }
@@ -85,6 +84,128 @@ class Product extends Model
 
     public function getNextProductId()
     {
-        return Product::withTrashed()->max('product_id')+1;
+        return Product::withTrashed()->max('product_id') + 1;
+    }
+
+    // Validation rules for CSV import
+    public static $importRules = [
+        'main_category_id' => 'required|integer|exists:t_main_category,main_category_id',
+        'sub_category_id' => 'required|integer|exists:t_sub_category,sub_category_id',
+        'product_id' => 'sometimes|integer', // Only required for updates
+        'product_code' => 'required|string|max:50',
+        'product_name' => 'required|string|max:255',
+        'product_description' => 'nullable|string|max:255',
+        'product_cost' => 'required|numeric|min:0',
+        'product_price' => 'required|numeric|min:0',
+        'product_qty' => 'required|integer|min:0',
+        'currency_type' => 'required|integer|between:1,3',
+        'product_type' => 'nullable|integer',
+    ];
+
+    public static function validateImportData(array $data)
+    {
+        return Validator::make($data, self::$importRules);
+    }
+
+    public static function processImport($filePath, $hasHeaders = true)
+    {
+        $results = [
+            'total' => 0,
+            'created' => 0,
+            'updated' => 0,
+            'skipped' => 0,
+            'errors' => []
+        ];
+
+        $file = fopen($filePath, 'r');
+
+        if ($hasHeaders) {
+            $headers = fgetcsv($file);
+            // Convert headers to snake_case if needed
+            $headers = array_map(function ($header) {
+                return str_replace(' ', '_', strtolower(trim($header)));
+            }, $headers);
+        }
+
+        while (($row = fgetcsv($file)) !== false) {
+            $results['total']++;
+
+            try {
+                if ($hasHeaders) {
+                    if (count($headers) != count($row)) {
+                        $results['errors'][$results['total']] = ['Header and row column count mismatch'];
+                        $results['skipped']++;
+                        continue;
+                    }
+                    $data = array_combine($headers, $row);
+                } else {
+                    $data = $row;
+                }
+
+                // Clean and prepare data
+                $data = array_map(function ($value) {
+                    return is_string($value) ? trim($value) : $value;
+                }, $data);
+
+                // Remove empty values
+                $data = array_filter($data, function ($value) {
+                    return $value !== '';
+                });
+
+                // Validate data
+                $validator = self::validateImportData($data);
+
+                if ($validator->fails()) {
+                    $results['errors'][$results['total']] = $validator->errors()->all();
+                    $results['skipped']++;
+                    continue;
+                }
+
+                $validated = $validator->validated();
+
+                // Check if product exists (using composite key: main_category_id, sub_category_id, product_code)
+                $existingProduct = self::where('product_code', $validated['product_code'])->first();
+
+                if ($existingProduct) {
+                    // Update existing product if product_id is provided in CSV
+                    if (!empty($validated['product_id'])) {
+                        $validated['product_id'] = $existingProduct->product_id;
+                    }
+                    $existingProduct->updateProduct($validated);
+                    $results['updated']++;
+                } else {
+                    // Create new product
+                    $product = new self();
+                    $product->createProduct($validated);
+                    $results['created']++;
+                }
+            } catch (\Exception $e) {
+                $results['errors'][$results['total']] = [$e->getMessage()];
+                $results['skipped']++;
+            }
+        }
+
+        fclose($file);
+        return $results;
+    }
+
+    /**
+     * Get the expected CSV headers for import
+     */
+    public static function getCsvHeaders()
+    {
+        return [
+            'main_category_id',
+            'sub_category_id',
+            'product_id',
+            'product_code',
+            'product_name',
+            'product_description',
+            'product_cost',
+            'product_price',
+            'product_qty',
+            'currency_type',
+            'product_type',
+        ];
     }
 }

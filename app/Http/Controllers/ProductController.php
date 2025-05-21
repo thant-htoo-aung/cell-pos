@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProductController extends Controller
@@ -198,5 +199,79 @@ class ProductController extends Controller
     {
         $subcategories = SubCategory::where('main_category_id', $mainCategoryId)->get();
         return response()->json($subcategories);
+    }
+
+    public function showImportForm(): View
+    {
+        return view('product.import');
+    }
+
+    public function processImport(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'csv_file' => 'required|file|mimes:csv,txt|max:2048'
+        ]);
+
+        $file = $request->file('csv_file');
+        $path = $file->storeAs('csv_imports', 'import_' . time() . '.csv');
+
+        try {
+            $results = Product::processImport(storage_path('app/private/' . $path), true);
+
+            // Delete the file after processing
+            Storage::delete($path);
+
+            return redirect()->route('product.import')
+                ->with('import_results', $results)
+                ->with('success', 'CSV import processed successfully.');
+        } catch (\Exception $e) {
+            Storage::delete($path);
+            return back()->with('error', 'Error processing CSV: ' . $e->getMessage());
+        }
+    }
+
+    public function downloadTemplate()
+    {
+        $headers = [
+            'Content-Type' => 'text/csv',
+        ];
+
+        $callback = function () {
+            $file = fopen('php://output', 'w');
+
+            // Add headers
+            fputcsv($file, [
+                'main_category_id',
+                'sub_category_id',
+                'product_id', // Leave empty for new products
+                'product_code',
+                'product_name',
+                'product_description',
+                'product_cost',
+                'product_price',
+                'product_qty',
+                'currency_type',
+                'product_type',
+            ]);
+
+            // Add example row
+            fputcsv($file, [
+                '1', // main_category_id
+                '1', // sub_category_id
+                '', // product_id (empty for new)
+                'PROD-001', // product_code
+                'Sample Product', // product_name
+                'Sample Description', // product_description
+                '100.00', // product_cost
+                '150.00', // product_price
+                '10', // product_qty
+                '1', // currency_type
+                '1', // product_type
+            ]);
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
     }
 }
