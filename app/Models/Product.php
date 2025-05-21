@@ -98,10 +98,7 @@ class Product extends Model
     {
         try {
             $arr_data['updated_at'] = Carbon::now();
-            $product = Product::where('product_id', $arr_data['product_id'])
-                ->where('main_category_id', $arr_data['main_category_id'])
-                ->where('sub_category_id', $arr_data['sub_category_id'])
-                ->update($arr_data);
+            $product = Product::where('product_id', $arr_data['product_id'])->update($arr_data);
             return $product;
         } catch (\Exception $e) {
             return ['error' => $e->getMessage()];
@@ -179,10 +176,7 @@ class Product extends Model
                 $validated = $validator->validated();
 
                 // Check if product exists (using composite key: main_category_id, sub_category_id, product_code)
-                $existingProduct = self::where('product_code', $validated['product_code'])
-                    ->where('main_category_id', $validated['main_category_id'])
-                    ->where('sub_category_id', $validated['sub_category_id'])
-                    ->first();
+                $existingProduct = self::where('product_code', $validated['product_code'])->first();
 
                 if ($existingProduct) {
                     // Update existing product if product_id is provided in CSV
