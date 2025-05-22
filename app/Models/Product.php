@@ -171,6 +171,11 @@ class Product extends Model
                     if (!empty($validated['product_id'])) {
                         $validated['product_id'] = $existingProduct->product_id;
                     }
+
+                    if (isset($validated['product_qty'])) {
+                        $validated['product_qty'] += $existingProduct->product_qty;
+                    }
+
                     $existingProduct->updateProduct($validated);
                     $results['updated']++;
                 } else {
@@ -187,25 +192,5 @@ class Product extends Model
 
         fclose($file);
         return $results;
-    }
-
-    /**
-     * Get the expected CSV headers for import
-     */
-    public static function getCsvHeaders()
-    {
-        return [
-            'main_category_id',
-            'sub_category_id',
-            'product_id',
-            'product_code',
-            'product_name',
-            'product_description',
-            'product_cost',
-            'product_price',
-            'product_qty',
-            'currency_type',
-            'product_type',
-        ];
     }
 }

@@ -24,7 +24,7 @@
                 @foreach($categoryProducts as $product)
                 <div class="p-6 text-gray-900 flex justify-between items-center border-b border-gray-200">
                     <div class="w-50">
-                        {{ $product->product_name }}
+                        {{ $product->product_id }} - {{ $product->product_name }}
                     </div>
                     <div>
                         <a href="{{ route('product.edit', ['product_id' => $product->product_id]) }}">
