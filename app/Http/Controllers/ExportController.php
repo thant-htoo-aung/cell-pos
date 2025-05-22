@@ -12,6 +12,7 @@ class ExportController extends Controller
     public function exportDailyReportCSV(Request $request)
     {
         $query = Order::with('orderDetail');
+
         $currentDate = Carbon::now();
         $date = $request->input('date', $currentDate->toDateString());
         $query->whereDate('created_at', $date);
@@ -21,52 +22,107 @@ class ExportController extends Controller
 
         $overallTotalSalesTHB = 0;
         $overallTotalSalesMMK = 0;
+        $overallDiscountTHB = 0;
+        $overallDiscountMMK = 0;
 
         foreach ($orders as $order) {
+            $orderId = $order->order_id;
+
+            // Calculate totals from order table (same as dailyReport)
+            $overallTotalSalesTHB += $order->total_thb_amount ?? 0;
+            $overallTotalSalesMMK += $order->total_mmk_amount ?? 0;
+            $overallDiscountTHB += $order->discount_thb_amount ?? 0;
+            $overallDiscountMMK += $order->discount_mmk_amount ?? 0;
+
+            if (!isset($groupedReportData[$orderId])) {
+                $groupedReportData[$orderId] = [
+                    'order_id' => $orderId,
+                    'order_code' => $order->order_code,
+                    'order_date' => $order->created_at->format('Y-m-d H:i:s'),
+                    'discount_thb_amount' => $order->discount_thb_amount,
+                    'discount_mmk_amount' => $order->discount_mmk_amount,
+                    'total_thb_amount' => $order->total_thb_amount,
+                    'total_mmk_amount' => $order->total_mmk_amount,
+                    'products' => [],
+                ];
+            }
+
             foreach ($order->orderDetail as $item) {
                 $totalSales = $item->product_price * $item->product_qty;
                 $currency = $item->currency_type == 0 ? 'THB' : 'MMK';
 
-                // Accumulate overall totals based on currency type
-                if ($currency === 'THB') {
-                    $overallTotalSalesTHB += $totalSales;
-                } else {
-                    $overallTotalSalesMMK += $totalSales;
-                }
-
-                $groupedReportData[] = [
-                    'Order Code'   => $order->order_code,
-                    'Order Date'   => $order->created_at->format('Y-m-d H:i:s'),
-                    'Product Name' => $item->product_name ?? 'Unknown Product',
-                    'Quantity'     => $item->product_qty,
-                    'Total Sales'  => number_format($totalSales, 2),
-                    'Currency'     => $currency,
+                $groupedReportData[$orderId]['products'][] = [
+                    'product_id' => $item->product_id,
+                    'product_name' => $item->product_name ?? 'Unknown Product',
+                    'product_qty' => $item->product_qty,
+                    'currency_type' => $currency,
+                    'product_cost' => $item->product_cost,
+                    'product_price' => $item->product_price,
+                    'converted_total' => $item->converted_total,
+                    'total_sales' => $totalSales,
                 ];
             }
         }
 
         $filename = "daily_report_{$date}.csv";
 
-        // Set response headers for download
         header('Content-Type: text/csv');
         header('Content-Disposition: attachment; filename="' . $filename . '"');
 
-        // Create CSV directly in memory
         $handle = fopen('php://output', 'w');
 
-        // Add CSV header
-        fputcsv($handle, ['Order Code', 'Order Date', 'Product Name', 'Quantity', 'Total Sales', 'Currency']);
+        // Write CSV headers
+        fputcsv($handle, [
+            'Order ID',
+            'Order Code',
+            'Order Date',
+            'Product ID',
+            'Product Name',
+            'Quantity',
+            'Currency',
+            'Unit Cost',
+            'Unit Price',
+            'Converted Total',
+            'Total Sales',
+            'Discount (THB)',
+            'Discount (MMK)',
+            'Order Total (THB)',
+            'Order Total (MMK)'
+        ]);
 
-        // Add data rows
-        foreach ($groupedReportData as $row) {
-            fputcsv($handle, $row);
+        // Write data rows
+        foreach ($groupedReportData as $order) {
+            $firstProduct = true;
+
+            foreach ($order['products'] as $product) {
+                $row = [
+                    $firstProduct ? $order['order_id'] : '',
+                    $firstProduct ? $order['order_code'] : '',
+                    $firstProduct ? $order['order_date'] : '',
+                    $product['product_id'],
+                    $product['product_name'],
+                    $product['product_qty'],
+                    $product['currency_type'],
+                    $product['product_cost'],
+                    $product['product_price'],
+                    $product['converted_total'],
+                    number_format($product['total_sales'], 2),
+                    $firstProduct ? number_format($order['discount_thb_amount'], 2) : '',
+                    $firstProduct ? number_format($order['discount_mmk_amount'], 2) : '',
+                    $firstProduct ? number_format($order['total_thb_amount'], 2) : '',
+                    $firstProduct ? number_format($order['total_mmk_amount'], 2) : '',
+                ];
+
+                fputcsv($handle, $row);
+                $firstProduct = false;
+            }
         }
 
-        // Add overall totals row at the end
-        fputcsv($handle, ['', '', 'Overall Total Sales', '', number_format($overallTotalSalesTHB, 2), 'THB']);
-        fputcsv($handle, ['', '', 'Overall Total Sales', '', number_format($overallTotalSalesMMK, 2), 'MMK']);
+        // Add summary rows
+        fputcsv($handle, ['', '', '', '', '', '', '', '', '', '', '', '', 'Total Discount:', number_format($overallDiscountTHB, 2), number_format($overallDiscountMMK, 2)]);
+        fputcsv($handle, ['', '', '', '', '', '', '', '', '', '', '', '', 'Grand Total:', number_format($overallTotalSalesTHB, 2), number_format($overallTotalSalesMMK, 2)]);
 
         fclose($handle);
-        exit; // Stop further execution to ensure proper download
+        exit;
     }
 }

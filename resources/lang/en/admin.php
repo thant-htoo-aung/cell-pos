@@ -50,6 +50,7 @@ return [
     'mmk_rate' => 'MMK Rate',
     'order_code' => 'Order Code',
     'order_date' => 'Order Date',
+    'total' => 'Total',
     'total_sale' => 'Total Sales',
     'overall_total_sale' => 'Overall Total Sales',
     'discount' => 'Discount',
