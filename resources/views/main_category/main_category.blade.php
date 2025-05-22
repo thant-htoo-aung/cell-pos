@@ -14,7 +14,7 @@
                 @forelse($main_categories as $main_category)
                 <div class="p-6 text-gray-900 flex justify-between items-center border-b border-gray-200">
                     <div class="w-50">
-                        {{$main_category->main_category_name}}
+                        {{$main_category->main_category_id}} - {{$main_category->main_category_name}}
                     </div>
                     <div>
                         <a href="{{ route('main_category.edit', ['main_category_id' => $main_category->main_category_id]) }}">

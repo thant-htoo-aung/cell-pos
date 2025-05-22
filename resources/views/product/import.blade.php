@@ -39,8 +39,15 @@
                                     <input id="csv_file" name="csv_file" type="file" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" required>
                                     <p class="mt-1 text-sm text-gray-500">
                                         {{ __('admin.upload_csv_instructions') }}
-                                        <a href="{{ route('product.import.template') }}" class="text-blue-600 hover:text-blue-800">
-                                            {{ __('admin.download_template') }}
+                                    </p>
+                                    <p class="mt-1 text-sm text-gray-500">
+                                        <a href="{{ route('product.import.template0') }}" class="text-blue-600 hover:text-blue-800">
+                                            {{ __('admin.download_template0') }}
+                                        </a>
+                                    </p>
+                                    <p class="mt-1 text-sm text-gray-500">
+                                        <a href="{{ route('product.import.template1') }}" class="text-blue-600 hover:text-blue-800">
+                                            {{ __('admin.download_template1') }}
                                         </a>
                                     </p>
                                 </div>

@@ -235,7 +235,7 @@ class ProductController extends Controller
         }
     }
 
-    public function downloadTemplate()
+    public function downloadTemplateForType0()
     {
         $headers = [
             'Content-Type' => 'text/csv',
@@ -275,6 +275,49 @@ class ProductController extends Controller
                 'Black', // product_color
                 '8GB', // product_ram
                 '256GB', // product_rom
+                '100.00', // product_cost
+                '150.00', // product_price
+                '10', // product_qty
+                '1', // currency_type
+                '0', // product_type
+            ]);
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+        public function downloadTemplateForType1And2()
+    {
+        $headers = [
+            'Content-Type' => 'text/csv',
+        ];
+
+        $callback = function () {
+            $file = fopen('php://output', 'w');
+
+            // Add headers
+            fputcsv($file, [
+                'main_category_id',
+                'sub_category_id',
+                'product_id', // Leave empty for new products
+                'product_code',
+                'product_name',
+                'product_cost',
+                'product_price',
+                'product_qty',
+                'currency_type',
+                'product_type',
+            ]);
+
+            // Add example row
+            fputcsv($file, [
+                '1', // main_category_id
+                '1', // sub_category_id
+                '', // product_id (empty for new)
+                'PROD-001', // product_code
+                'Sample Product', // product_name
                 '100.00', // product_cost
                 '150.00', // product_price
                 '10', // product_qty

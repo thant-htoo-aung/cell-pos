@@ -143,6 +143,7 @@ return [
     'row' => 'Row',
     'csv_file' => 'CSV File',
     'upload_csv_instructions' => 'Upload a CSV file with product data.',
-    'download_template' => 'Download template',
+    'download_template0' => 'Download template for Phone Type',
+    'download_template1' => 'Download template for Other Type',
     'import' => 'Import',
 ];

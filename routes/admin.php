@@ -56,7 +56,8 @@ Route::middleware('auth')->group(function () {
             Route::get('/get-subcategories/{main_category_id}', [ProductController::class, 'getSubcategories'])->name('product.get-subcategories');
             Route::get('/import', [ProductController::class, 'showImportForm'])->name('product.import');
             Route::post('/import', [ProductController::class, 'processImport'])->name('product.import.process');
-            Route::get('/import/template', [ProductController::class, 'downloadTemplate'])->name('product.import.template');
+            Route::get('/import/template0', [ProductController::class, 'downloadTemplateForType0'])->name('product.import.template0');
+            Route::get('/import/template1', [ProductController::class, 'downloadTemplateForType1And2'])->name('product.import.template1');
         });
 
         Route::prefix('report')->middleware('authority:9,1')->group(function () {
